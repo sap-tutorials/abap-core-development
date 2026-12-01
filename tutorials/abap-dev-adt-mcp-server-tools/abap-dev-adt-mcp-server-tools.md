@@ -20,7 +20,7 @@ The [Model Context Protocol (MCP)](https://modelcontextprotocol.io/docs/2026-07-
 
 The **ABAP Development Tools for Visual Studio Code** (ADT) extension contains the **ADT MCP server** as a local HTTP server that runs inside the ADT extension. It implements the Model Context Protocol (MCP) to call ADT MCP tools in a structured, authenticated way and exposes ABAP development capabilities as ADT MCP Tools. 
 
-This means, the ADT MCP server exposes a set of ABAP development tools (so-called ADT MCP Tools) to any MCP-compatible AI assistant. This allows you to create packages, to create transport requests, to generate complete RAP applications, activate objects, and more through natural language prompts. 
+This means that  the ADT MCP server exposes a set of ABAP development tools (so-called ADT MCP Tools) to any MCP-compatible AI assistant. This allows you to create packages, to create transport requests, to generate complete RAP applications, activate objects, and more through natural language prompts. 
 
 ## Quick Overview 
 
