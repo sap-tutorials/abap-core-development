@@ -40,7 +40,7 @@ You will use your coding agent in **Agent** mode together with the ADT MCP Tools
 
 ## Prerequisites
 
-To work with agentic-based ABAP development, you need to install a supported coding agent extension and to purchase a license for it.
+You have installed a supported coding agent extension and have purchased a license for it
 
 You have installed Visual Studio Code and the [**ABAP Development Tools for Visual Studio Code**](https://developers.sap.com/tutorials/abap-environment-adt-vscode/) extenstion into your VS Code installation.
  
