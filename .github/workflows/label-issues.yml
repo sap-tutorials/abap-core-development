@@ -7,13 +7,7 @@ jobs:
   Label-New-Issues:
     runs-on: ubuntu-latest
     steps:
-    - name: SAP task issue labeler
-      uses: sap-tutorials/tutorial-actions@main        
-      with:
+      - name: SAP task issue labeler
+        uses: sap-tutorials/tutorial-actions@538065eee0c5ae18cc88e430da2241a0668b9b79 # reviewed main commit
+        with:
           token: ${{ secrets.GITHUB_TOKEN }}
-
-
-
-
-
-
