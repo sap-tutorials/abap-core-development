@@ -11,7 +11,10 @@ author_profile: https://github.com/wwoehrle2024
 
 # Enable the ADT MCP Server in ABAP Development Tools for VS Code
 
-## Overview  
+## You will learn:
+
+- How to enable the **ADT MCP Server**, which is built into **ABAP Development Tools for VS Code**
+- How to verify that the ADT MCP Tools are available
 
 In this tutorial, you will enable the **ADT MCP Server**, that is built into **ABAP Development Tools for VS Code**, and verify that the ADT MCP Tools are available.
 
