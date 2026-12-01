@@ -42,7 +42,7 @@ You will use your coding agent in **Agent** mode together with the ADT MCP Tools
 
 You have installed a supported coding agent extension and have purchased a license for it
 
-You have installed Visual Studio Code and the [**ABAP Development Tools for Visual Studio Code**](https://developers.sap.com/tutorials/abap-environment-adt-vscode/) extenstion into your VS Code installation.
+You have installed Visual Studio Code and the [**ABAP Development Tools for Visual Studio Code**](https://developers.sap.com/tutorials/abap-environment-adt-vscode/) extension into your VS Code installation.
  
 ℹ️ **Information**: This hands-on session is based on [GitHub Copilot](https://github.com/features/copilot). 
 
