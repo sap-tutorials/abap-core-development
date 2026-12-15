@@ -491,3 +491,4 @@ Go back to your behavior definition `ZR_SHOPCARTTP_###` and activate it again, i
  4. Your order is now created and the total price is calculated automatically.
 
      ![preview](order3.png)
+  
