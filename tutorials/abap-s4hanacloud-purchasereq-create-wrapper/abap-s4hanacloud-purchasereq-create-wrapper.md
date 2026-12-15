@@ -8,34 +8,34 @@ author_profile: https://github.com/MatthaeusSchuele
 parser: v2
 ---
 
-# Implement a Wrapper for the "Create Purchase Requisition" (BAPI_PR_CREATE) function module
-<!-- description --> Learn how to wrap the BAPI_PR_CREATE in your SAP S/4HANA or SAP S/4HANA Cloud, private edition system and release it for consumption in ABAP Cloud Development.
+# Implement a Wrapper for the "Create Purchase Requisition" (BAPI_PR_CREATE) Function Module
+<!-- description --> Learn how to wrap the BAPI_PR_CREATE in your SAP S/4HANA or SAP S/4HANA Cloud Private Edition system and release it for consumption in ABAP for Cloud Development.
 
 ## Prerequisites
-- In this tutorial series, it is assumed that your system is running on the SAP S/4HANA 2023 release with feature pack stack 3 installed. 
-- You have completed the previous tutorials in this group to [learn about the clean core extensibility model](abap-s4hanacloud-purchasereq-understand-scenario) and connect to your SAP S/4HANA system.
+- In this tutorial series, it is assumed that your system is running at least on the SAP S/4HANA 2023 release with feature pack stack 3 installed. 
+- You have completed the previous tutorials in this group to [learn about the clean core extensibility model](abap-s4hanacloud-purchasereq-understand-scenario) and to connect to your SAP S/4HANA system.
 
 
 ## You will learn
-- How to create a wrapper interface, a wrapper class and a factory class for the `BAPI_PR_CREATE`.
-- How to test that the wrapper objects have been released for consumption in ABAP Cloud Development.
-- How to release the wrapper for consumption in ABAP Cloud Development.
+- How to create a wrapper interface, a wrapper class, and a factory class for the `BAPI_PR_CREATE`.
+- How to test that the wrapper objects have been released for consumption in ABAP for Cloud Development.
+- How to release the wrapper for consumption in ABAP for Cloud Development.
 
 ## Intro
->Throughout this tutorial, wherever ### appears, use a number (e.g. 000). This tutorial is done with the placeholder 000.
+>Throughout this tutorial, wherever `###` appears, use a number (e.g. `000`). This tutorial is done with the placeholder `000`.
 
 In a previous tutorial of this group, you learned about the clean core extensibility model and got an overview of the sample scenario used for this tutorial group, which will include a Shopping Cart Business Object with purchase requisition creation capability.
 
-In this tutorial we show how to deal with the case in which no convenient released API is available to create purchase requisitions. The [ABAP Cloud API Enablement Guidelines for SAP S/4HANA Cloud, private edition, and SAP S/4HANA](https://www.sap.com/documents/2023/05/b0bd8ae6-747e-0010-bca6-c68f7e60039b.html) documentation recommends to use a BAPI as an alternative to a released API, wrap it and then release the wrapper for consumption in ABAP Cloud Development. In a later tutorial you will then create a Shopping Cart RAP Business Object for the online shop application and integrate this wrapper to create purchase requisitions.
+In this tutorial, we show how to deal with the case in which no convenient released API is available to create purchase requisitions. The [ABAP Cloud API Enablement Guidelines for SAP S/4HANA Cloud Private Edition and SAP S/4HANA](https://www.sap.com/documents/2023/05/b0bd8ae6-747e-0010-bca6-c68f7e60039b.html) documentation recommends to use a BAPI as an alternative to a released API, wrap it and then release the wrapper for consumption in ABAP for Cloud Development. In a later tutorial, you will then create a Shopping Cart RAP Business Object for the online shop application and integrate this wrapper to create purchase requisitions.
 
 
 ### Get to know the BAPI_PR_CREATE via the BAPI Explorer
 
-The first step is to look for a suitable unreleased API to create purchase requisitions. You can use the BAPI Explorer for this purpose. Connect to the backend of your SAP S/4HANA system and start transaction `BAPI`. For the purpose of this tutorial, we will use the unreleased BAPI `BAPI_PR_CREATE`: switch to the **Alphabetical** view (1), look for the Business Object `PurchaseRequisition` (2), find and click on the method `CreateFromData1` (3). You can see that its function module is the `BAPI_PR_CREATE` (4).
+The first step is to look for a suitable unreleased API to create purchase requisitions. You can use the BAPI Explorer for this purpose. Connect to the back end of your SAP S/4HANA system and start transaction `BAPI`. For the purpose of this tutorial, we will use the unreleased BAPI `BAPI_PR_CREATE`: Switch to the **Alphabetical** view, look for the business object `PurchaseRequisition`, find and click on the method `CreateFromData1`. You can see that its function module is the `BAPI_PR_CREATE`.
 
 ![BAPI explorer](bapi_explorer.png)
 
-In the **Documentation** tab you can find more information on what the BAPI is used for (in this case: to create purchase requisitions) and you can find examples for various scenarios and how to fill the respective parameter values.
+On the **Documentation** tab, you can find more information on what the BAPI is used for (in this case: to create purchase requisitions) and you can find examples for various scenarios and how to fill the respective parameter values.
 
 In the **Tools** section you can click on the **Function Builder** and then click on **Display** to see the required parameters:
 
@@ -43,27 +43,27 @@ In the **Tools** section you can click on the **Function Builder** and then clic
 
 ![BAPI explorer - Function Builder](bapi_explorer-function_builder.png)
 
->The `BAPI_PR_CREATE` has a `TESTRUN` parameter that can be used to call the BAPI in validation mode. Some BAPI have a similar test mode that can be used to validate input data. It is best practice to make use of this test mode, if available, as we will address in more details in a later [tutorial](abap-s4hanacloud-purchasereq-integrate-wrapper) of this group.
+>The `BAPI_PR_CREATE` has a `TESTRUN` parameter that can be used to call the BAPI in validation mode. Some BAPIs have a similar test mode that can be used to validate input data. It is best practice to make use of this test mode, if available, as we will address in more details in the tutorial [Integrate the Wrapper into the Shopping Cart Business Object](abap-s4hanacloud-purchasereq-integrate-wrapper) of this group.
 
 ### Create a development package
 
 You will develop the wrapper in a dedicated package under the package `$TMP` in your SAP S/4HANA system.
 
-In ADT, open your SAP S/4HANA system project folder, right click on it and select **New** > **ABAP Package** and input the Name `$Z_PURCHASE_REQ_CUST_WRAP_000` and a Description:
+In ADT, open your SAP S/4HANA system project folder, openg the context menu and select **New** > **ABAP Package** and input the Name `$Z_PURCHASE_REQ_CUST_WRAP_000` and a Description:
 
 ![Create custom wrapper package](create_custom_wrapper_package.png)
 
-Select **Add to favorite packages** for easy access later on. Keep the Package Type as **Development** and click on **Next**. Do not change anything in the following wizard window, and click on **Next**, then click on **Finish**. The package will be created.
+Select **Add to favorite packages** for easy access later on. Keep the package type as **Development** and choose **Next**. Do not change anything in the following wizard window, and choose **Next**, then **Finish**. The package is created.
 
-### Create a wrapper class, interface and factory class
+### Create a wrapper class, interface, and factory class
 
 You now want to wrap the API `BAPI_PR_CREATE`. For this we create a wrapper interface, a wrapper class and a factory class for the `BAPI_PR_CREATE`.
 
 #### Create the wrapper interface
 
-In order to create the wrapper interface, right click on your previously created package and select **New** > **ABAP Interface** and input the Name `ZIF_WRAP_BAPI_PR_CREATE_###`
+In order to create the wrapper interface, open the context menu of your previously created package and select **New** > **ABAP Interface** and name it `ZIF_WRAP_BAPI_PR_CREATE_###` and add the description `Wrapper Interface`.
 
-![Creater Wrapper Interface](create_wrapper_interface.png)
+![Create Wrapper Interface](create_wrapper_interface.png)
 
 Copy and paste the following code into your previously created interface:
 
@@ -174,7 +174,7 @@ Copy and paste the following code into your previously created factory class:
 **Hint**:<br> 
 At this point, it is not yet possible to save and activate the class. To achieve this, the wrapper class described in the next section must first be created. Once the wrapper class is created, the factory class can also be saved and activated.
 
-#### Create the BAPI Wrapper Class
+#### Create the BAPI wrapper class
 
 Now create the BAPI wrapper class. Right click on your package `$Z_PURCHASE_REQ_CUST_WRAP_###` and select **New** > **ABAP Class** and input the Name `ZCL_BAPI_PR_WRAPPER_###`:
 
@@ -269,22 +269,24 @@ Copy and paste the following code into your previously created wrapper class:
     ENDMETHOD.
   ENDCLASS.
 ```
+
+Save and activate the class.
     
-### Test unreleased wrapper with console application in ABAP Cloud Development
+### Test the unreleased wrapper with console application in ABAP for Cloud Development
 
-The wrapper you just created is currently not released for consumption in ABAP Cloud Development. You can test this by creating a console application in ABAP Cloud Development to call the (unreleased) wrapper. We suggest to create a dedicated package under the ABAP Cloud Development `ZLOCAL` package in your SAP S/4HANA System for this test.
+The wrapper you just created is currently not released for consumption in ABAP for Cloud Development. You can test this by creating a console application in ABAP for Cloud Development to call the (unreleased) wrapper. We suggest creating a dedicated package under the ABAP for Cloud Development `ZLOCAL` package in your SAP S/4HANA System for this test.
 
-In ADT, open your SAP S/4HANA system project folder, navigate to the `ZLOCAL` structure package, right click on it and select **New** > **ABAP Package** and input the Name `Z_PURCHASE_REQ_TEST_###` and a Description:
+In ADT, open your SAP S/4HANA system project folder, navigate to the `ZLOCAL` structure package, open the context menu and select **New** > **ABAP Package** and enter the name `Z_PURCHASE_REQ_TEST_###` and the description `Dedicated package to test the BAPI wrapper`:
 
 ![Create test package](create_test_package.png)
 
-Click on **Next** and then **Next** again. Select a suitable transport request (or create a new one if needed) and then click on **Finish**. Now you can create the class for the console application. Right click on the newly created package and select **New** > **ABAP Class** and input the Name `ZCL_BAPI_WRAP_TEST_###` and a Description:
+Choose **Next** and then **Next** again. Select a suitable transport request (or create a new one if needed) and then choose **Finish**. Now you can create the class for the console application. Right click on the newly created package and select **New** > **ABAP Class** and enter the name `ZCL_BAPI_WRAP_TEST_###` and the description `Console application to test the wrapper`:
 
 ![Create test class](create_test_class.png)
 
-Click on **Next**, select a suitable transport request (or create a new one if needed) and then click on **Finish**.
+Choose **Next**, select a suitable transport request if required (or create a new one) and then choose **Finish**.
 
-You can check that the newly created class is an ABAP Cloud Development class by checking that the **ABAP Language Version** is `ABAP Language for Cloud Development` in the **Properties** > **General** tab:
+You can check that the newly created class is an ABAP for Cloud Development class by checking that the **ABAP Language Version** is `ABAP for Cloud Development` on the **Properties** > **General** tab:
 
 ![Console application language](console_application_language.png)
 
@@ -308,7 +310,7 @@ Implement the newly created class as follows:
         DATA pr_returns TYPE bapirettab.
         DATA number  TYPE banfn  .
 
-        "if the data element banfn is not released for the use in cloud develoment in your system
+        "if the data element banfn is not released for the use in cloud development in your system
         "you have to use the shadow type zif_wrap_bapi_pr_create_###=>banfn
 
         "DATA number  TYPE zif_wrap_bapi_pr_create_###=>banfn  .
@@ -380,9 +382,9 @@ Implement the newly created class as follows:
       ENDMETHOD.
     ENDCLASS.
 ```
-Save it.
+Save the class.
 
-The class calls the wrapper factory class and, given some input parameter values like the delivery date and the item price, creates a purchase requisition for that specific item and prints the information to the console. Since the wrapper is not released for consumption in ABAP Cloud Development, when you try to activate the class you will get an error message.
+The class calls the wrapper factory class and, given some input parameter values like the delivery date and the item price, creates a purchase requisition for that specific item and prints the information to the console. Since the wrapper is not released for consumption in ABAP for Cloud Development, when you try to activate the class, you will get an error message.
 
 ![unreleased wrapper error](unreleased_wrapper_console_application.png)
 
@@ -390,9 +392,9 @@ The class calls the wrapper factory class and, given some input parameter values
 
 ### Release the wrapper interface and factory class
 
-Now you need to release the wrapper interface and wrapper factory class for consumption in ABAP Cloud Development. To do this, you need to add a Release Contract (C1) to both objects for use system-internally and use in Cloud Development.
+Now you need to release the wrapper interface and wrapper factory class for consumption in ABAP for Cloud Development. To do this, you need to add a Release Contract (C1) to both objects for use system-internally and use in Cloud Development.
 
-In your Project Explorer open the ABAP Interface you created. In the **Properties** tab click on the **API State** tab and then click on the green plus icon next to the **Use System-Internally (Contract C1)**.
+In your Project Explorer open the ABAP Interface you created. On the **Properties** tab click on the **API State** tab and then click on the green plus icon next to the **Use System-Internally (Contract C1)**.
 
 ![Release interface](release_interface.png)
 
@@ -400,19 +402,19 @@ Make sure the **Release State** is set to **Released** and check the option **Us
 
 ![Release interface - 2](release_interface_2.png)
 
-Click on **Next**. The changes will be validated. No issues should arise:
+Choose **Next**. The changes will be validated. No issues should arise:
 
 ![Release interface - 3](release_interface_3.png)
 
-Click on **Next** and then click on **Finish**.
+Choose **Next** and then Choose **Finish**.
 
-The API State tab will now show the new Release State:
+The API State tab will now show the new release state:
 
 ![Release interface - 4](release_interface_4.png)
 
 Repeat the same steps to release the factory class you created:
 
->When releasing this class, you will see an option in the wizard called 'Enable Configuration of Authorization Default Values' which allows you to define authorization default values while releasing the class. In the scope of this tutorial, we will not utilize this option, since at the moment we have no information on the needed authorization default values for `BAPI_PR_CREATE`. The handling of authorizations will be handled in a later tutorial of this series.
+>When releasing this class, you will see an option in the wizard called **Enable Configuration of Authorization Default Values** which allows you to define authorization default values while releasing the class. In the scope of this tutorial, we will not utilize this option, since at the moment we have no information on the needed authorization default values for `BAPI_PR_CREATE`. The handling of authorizations will be handled in a later tutorial of this series.
 
 ![Release factory class](release_factory_class.png)
 
@@ -423,7 +425,7 @@ Repeat the same steps to release the factory class you created:
 > **Important!** If you execute ATC checks (as described below) on your package $Z_PURCHASE_REQ_CUST_WRAP_000 using the check variant you created for Clean Core Extensibility (as described in Step 4 [Verify technical requirements](abap-s4hanacloud-purchasereq-understand-scenario) of the first tutorial in this group), you will receive no findings: 
 > ![Check variant clean core](check_variant_no_findings.png)
 
-> **Note:** The next step is **not** required for this tutorial. It outlines the procedure for requesting ATC exemptions for your created wrapper objects, which is only applicable when using a non-classic API; **not applicable in this tutorial**. There is no need to request an exemption for a classic API. For more information, please refer to [note 3565942](https://me.sap.com/notes/3565942). This step is provided solely to illustrate the process that would be necessary if a non-classic API were used.
+> **Note:** The next step is **not** required for this tutorial. It outlines the procedure for requesting ATC exemptions for your created wrapper objects, which is only applicable when using a non-classic API; **not applicable in this tutorial**. There is no need to request an exemption for a classic API. For more information, refer to [SAP Note 3565942](https://me.sap.com/notes/3565942). This step is provided solely to illustrate the process that would be necessary if a non-classic API were used.
 
 > You will need to run ATC checks on the objects you created and request exemptions to use the non classic API.
 
@@ -437,7 +439,7 @@ Repeat the same steps to release the factory class you created:
 
 >![Request exemptions for the whole class](class_request_exemption_new.png)
 
-> Click **Next**, choose a valid approver, a reason to request the exemptions and input a justification for it. Then click on **Finish**.
+> Choose **Next**, choose a valid approver, a reason to request the exemptions and input a justification for it. Then choose **Finish**.
 
 >![Approver and justification](approver_and_justification.png)
 
@@ -445,12 +447,12 @@ Repeat the same steps to release the factory class you created:
 
 > How to maintain approvers and how to approve exemptions is beyond the scope of this tutorial. After a maintained approver has approved the exemptions, you can verify it by running ATC checks again in ADT: no issue should arise.
 
-### Test released wrapper with console application in ABAP Cloud Development
+### Test released wrapper with console application in ABAP for Cloud Development
 
-You can test that the wrapper was correctly released for consumption in ABAP Cloud Development by running the console application class `ZCL_BAPI_WRAP_TEST_###`. First, the errors in the class should have disappeared now that you released the wrapper, so you can save and activate the class. Now you can run it: right click on the class and select **Run As** > **ABAP Application (Console)**. The class should now run without errors and the purchase requisition will be created and displayed in the console:
+You can test that the wrapper was correctly released for consumption in ABAP for Cloud Development by running the console application class `ZCL_BAPI_WRAP_TEST_###`. First, the errors in the class should have disappeared now that you released the wrapper, so you can save and activate the class. Now you can run it: Open the context menu of the class and select **Run As** > **ABAP Application (Console)**. The class should now run without errors and the purchase requisition will be created and displayed in the console:
 
 ![Purchase requisition creation test](purchase_requisition_test.png)
 
->The console application is a quick and simple way to check if the BAPI was correctly wrapped and released and if the wrapper works as intended. In the next tutorials of this group you will create a Shopping Cart Business Object and you will integrate the wrapper to create purchase requisitions for the shopping cart entries.
+>The console application is a quick and simple way to check if the BAPI was correctly wrapped and released and if the wrapper works as intended. In the next tutorials of this group you will create a Shopping Cart Business Object and you will integrate the wrapper to create purchase requisitions for the shopping cart entries. 
 
 ---
