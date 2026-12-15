@@ -11,45 +11,36 @@ author_profile: https://github.com/wwoehrle2024
 
 # Enable the ADT MCP Server in ABAP Development Tools for VS Code
 
-## You will learn:
+The **ABAP Development Tools for Visual Studio Code** (ADT) extension provides the **ADT MCP Server** as a local HTTP server that runs inside the ADT extension. It implements the [Model Context Protocol (MCP)](https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro) to call [ADT MCP Tools](https://help.sap.com/docs/abap-cloud/abap-development-tools-for-visual-studio-code/mcp-tools?locale=en-US) in a structured, authenticated way and exposes a set of ABAP development capabilities (e. g. to create packages, to create transport requests, to generate complete RAP applications, activate objects, and more) as [ADT MCP Tools](https://help.sap.com/docs/abap-cloud/abap-development-tools-for-visual-studio-code/agentic-ai-development?ai=true) to any compatible coding assistant. 
 
-- How to enable the **ADT MCP Server**, which is built into **ABAP Development Tools for VS Code**
-- How to verify that the ADT MCP Tools are available
+This tutorial focuses on the capabilities that are launched through the **Chat** view where ABAP developers enter a prompt with the relevant tasks in natural language. The ADT MCP Server handles then the use of the relevant ADT MCP Tools.
 
-In this tutorial, you will enable the **ADT MCP Server**, that is built into **ABAP Development Tools for VS Code**, and verify that the ADT MCP Tools are available.
+To benefit from **ABAP development with Agentic AI**, you need to enable the ADT MCP Server.
 
-## Basics
-The [Model Context Protocol (MCP)](https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro) is an open-source standard that allows AI models to securely communicate with external tools, applications, and data sources through a common protocol.
+In this tutorial, you will learn ...
 
-The **ABAP Development Tools for Visual Studio Code** (ADT) extension contains the **ADT MCP server** as a local HTTP server that runs inside the ADT extension. It implements the Model Context Protocol (MCP) to call ADT MCP tools in a structured, authenticated way and exposes ABAP development capabilities as ADT MCP Tools. 
+- how to enable the **ADT MCP Server**, that is build-in **ABAP Development Tools for VS Code**, and verify that the ADT MCP Tools are available.  
 
-This means that  the ADT MCP server exposes a set of ABAP development tools (so-called ADT MCP Tools) to any MCP-compatible AI assistant. This allows you to create packages, to create transport requests, to generate complete RAP applications, activate objects, and more through natural language prompts. 
-
-## Quick Overview 
-
-First you need to [enable the ADT MCP server](https://help.sap.com/docs/abap-cloud/abap-development-tools-for-visual-studio-code/enabling-adt-mcp-server) in the settings of your ABAP Development Tools (ADT) extension manually. Otherwise, the coding agent has no access to the ADT MCP Tools.  
-
-You will use your coding agent in **Agent** mode together with the ADT MCP Tools to generate a RAP UI service using the ABAP Cloud Generator and to create a complete transactional app ('Travel' + 'Booking' entities)—all driven by prompts in human natural language using the coding agent that is connected through the **Chat** view. 
-
->ℹ️ **Note**:  
->- This hands-on session uses [**GitHub Copilot**](https://docs.github.com/en/copilot/get-started/quickstart) as a coding agent. You can also use other Chat-based coding agent as well as Command Line Interface (CLI)-based coding agents, such as [Claude Code](https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code).  
->- When you use the ADT MCP Server, consider the [ADT Security Considerations and Recommendations](https://help.sap.com/docs/abap-cloud/abap-development-tools-for-visual-studio-code/security-recommendations-and-considerations).
-
-## Further Information
-- [ADT MCP Tools](https://help.sap.com/docs/abap-cloud/abap-development-tools-for-visual-studio-code/mcp-tools?locale=en-US) 
-- [Model Context Protocol (MCP)](https://modelcontextprotocol.io/)
-- [Agentic AI for ABAP Development](https://help.sap.com/docs/abap-cloud/abap-development-tools-for-visual-studio-code/agentic-ai-development?locale=en-US)  
-
+- how to verify that the ADT MCP Tools are available.
 
 ## Prerequisites
 
-You have installed a supported coding agent extension and have purchased a license for it
+You have installed ...  
 
-You have installed Visual Studio Code and the [**ABAP Development Tools for Visual Studio Code**](https://developers.sap.com/tutorials/abap-environment-adt-vscode/) extension into your VS Code installation.
+1. [**Visual Studio Code**](https://code.visualstudio.com/).
+
+2. the [**ABAP Development Tools for Visual Studio Code**](https://marketplace.visualstudio.com/items?itemName=SAPSE.adt-vscode) extension into your Visual Studio Code installation.
+
+3. the Visual Studio Code extension of the supported coding agent into your Visual Studio Code installation and you have purchased a valid license.
  
-ℹ️ **Information**: This hands-on session is based on [GitHub Copilot](https://github.com/features/copilot). 
+## Further Information
 
-## Procedure
+- For further installation information, see the [ABAP Development Tools for Visual Studio Code](https://developers.sap.com/tutorials/abap-environment-adt-vscode/) tutorial.  
+- When you use the ADT MCP Server, consider the [ADT Security Considerations and Recommendations](https://help.sap.com/docs/abap-cloud/abap-development-tools-for-visual-studio-code/security-recommendations-and-considerations).
+- This tutorial uses [**GitHub Copilot**](https://docs.github.com/en/copilot/get-started/quickstart) as a coding agent. You can also use other Chat-based coding agents. In addition, you can also use a coding agent that works with a  command line interface (CLI), such as [Claude Code](https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code).  
+- To test and learn working with ABAP development with Agentic AI using ADT for VS Code, you can run the [RAP130 - Build SAP Fiori Apps with ABAP Cloud and SAP Joule for Developers in Visual Studio Code](https://github.com/SAP-samples/abap-platform-rap130) tutorial. 
+
+## Exercises
 
 ### Enable the ADT MCP Server
 [^Top of page](#)
@@ -63,7 +54,7 @@ You have installed Visual Studio Code and the [**ABAP Development Tools for Visu
 
 2. Type **Preferences: Open Settings (UI)** and select the finding from the list.
 
-   The **Settings** landing page is opened. Click into the search bar.
+   The **Settings** landing page is opened.
    
    ![Search bar on the Settings page.](ex01_settings_vs_code_initial.png)
 
@@ -75,13 +66,14 @@ You have installed Visual Studio Code and the [**ABAP Development Tools for Visu
    The findings in the **Extensions > ABAP Development** node are displayed.
 
 
-3.  Locate the **Adt: Enable MCP Server** setting (or similar) and select the checkbox.
+3.  Locate the **Adt: Mcp Server: Enabled** setting (or similar) and select the **Enable ADT MCP Server.** checkbox.
 
       ![ADT MCP server setting enabled](ex01_adt_settings_enable_mcp.png)
 
-4. [Optional:] If relevant, you can configure the **MCP server port** manually.   
-   > ℹ️ **Note**: The default is '2236'. Only change this if port '2236' is occupied on your machine. Proceed then as follows:  
-   a. Search for **ADT MCP port** in the settings.   
+4. [Optional:] If relevant, you can configure the **ADT server port** manually.   
+
+   > ℹ️ **Note**: The default port is '2236'. If the port '2236' is occupied on your machine, you need to change it. Proceed then as follows:  
+   a. Search for **Adt > Mcp Server: Port** in the settings.   
    b. Set it to the relevant port between '0' and '65535'.
 
    ![ADT MCP server port](ex01_adt_mcp_server_port.png)
@@ -90,35 +82,34 @@ You have installed Visual Studio Code and the [**ABAP Development Tools for Visu
 5. To make the enablement effective, choose **Reload Visual Studio Code** if prompted, or close and reopen Visual Studio Code.
 
    > ⚠️ **Important**: 
-   >- Make sure your destination is still added to the workspace and you are logged on to the ABAP system. The ADT MCP server only starts once a destination is active in the workspace.
-   >- When starting the ADT MCP server, a token is initially generated and will be used to access the ADT MCP server. When enabling the checkbox from above the first time, it may take a few seconds until the token will be generated and displayed.  
-   >  
+   >- Make sure your destination is still added to the workspace and you are logged on to the ABAP system. The ADT MCP Server only starts once a destination is active in the workspace.  
+   >- When starting the ADT MCP Server, a token is initially generated and will be used to access the ADT MCP Server. You can find it in the settings under **Adt > Mcp Server: Token**.   
+   > ℹ️ **Note**: When enabling the ADT MCP Server the first time, it may take a few seconds until the token will be generated and displayed.    
    > ![Sample for a generated token](ex01_adt_mcp_token.png)  
    
 </details>
 
 ---
 
-### Enable the ADT Edit File Tool to Modify ABAP Development Objects When Using CLI-Based Coding Agents
+### Enable the MCP Edit File Tool to Modify ABAP Development Objects (Optional)
 [^Top of page](#)
 
-> (Optional:) You can allow native edit tools of the coding agent to edit ABAP development objects.  
-
-
-> ℹ️ **Important Note**:  
->- This setting is only relevant when you use a CLI-based coding agent, e. g. Claude Code. So, this setting is **not** relevant when you use the Chat-based coding agents, such as GitHub Copilot.  
->- Only when selecting this checkbox, ADT for VS Code uses the virtual file system implementation that can be accessed by the native edit tools of the coding agent. In this case, also the correct transport handling is ensured.  
+>(Optional:) You can allow native MCP edit tools of your coding agent to edit ABAP development objects.  
+>
+> ℹ️ **Note**:  
+>The native MCP edit file tool is disabled by default to prevent unintentional changes to ABAP objects through the ADT MCP Server.  
+>If you select the **Adt > Mcp Server: Enable Edit File Tool For ABAP Objects** checkbox in the settings, the ABAP Development Tools extension uses the virtual file system implementation that can be accessed by the MCP native edit tools of your coding agent. In this case, the correct transport handling is also ensured. For more information, see [Enabling ADT MCP Server](https://help.sap.com/docs/abap-cloud/abap-development-tools-for-visual-studio-code/enabling-adt-mcp-server) 
 
 <details>
   <summary>🔵 Click to expand</summary>
   
 1. Reopen the ADT MCP settings. See [Enable the ADT MCP Server](#exercise-11-enable-the-adt-mcp-server)
 
-2.  Locate the **Adt > Mcp Server: Enable Edit File Tool For ABAP Objects** setting (or similar) and select the checkbox.
+2.  Locate the **Adt > Mcp Server: Enable Edit File Tool For ABAP Objects** setting (or similar) and select the **Enable the Edit file tool for editing ABAP objects using the ADT MCP Server.** checkbox.
 
       ![Checkbox to enable the native VS Code edit tools to edit ABAP development tools](ex01_adt_mcp_tools_edit_area.png)
 
- The checkbox is marked as selected. Now, CLI-based coding agents can edit ABAP development objects. 
+ The checkbox is marked as selected. Now, the relevant coding agents are able to edit ABAP development objects as expected. 
  
  ![Checkbox to enable the allowlist](ex01_adt_mcp_tools_edit_active.png)
 
@@ -129,9 +120,9 @@ You have installed Visual Studio Code and the [**ABAP Development Tools for Visu
 ### Add the Destination and ABAP Package to the Allowlist
 [^Top of page](#)
 
-> Allow the ADT MCP Tools to access the development objects in your ABAP package through your destination.
+> Allow the ADT MCP Tools to access development objects in your your destination and specific ABAP packages.
    
-   > ℹ️ **Note**: To enable ADT MCP Tools access to destinations, packages, and namespaces, you need to add them to the respective allowlist. Otherwise, the ADT MCP Tools have no access to the development objects.
+   > ℹ️ **Note**: To enable ADT MCP Tools access to destinations and ABAP packages, you need to add them to the respective allowlist. Otherwise, the ADT MCP Tools are not able to create, update, or delete the development objects.
 
 <details>
   <summary>🔵 Click to expand</summary>
@@ -142,12 +133,12 @@ You have installed Visual Studio Code and the [**ABAP Development Tools for Visu
 
    ![Checkbox to enable the allowlist](ex01_adt_mcp_allowlist1.png)
 
-3.  In the section **Adt > Mcp Server: Access Restrictions**, check the **Edit** icon for the **Item** 'destinations' and enter the name of your destination 'RAP130' as **Value**. 
+3.  In the section **Adt > Mcp Server: Access Restrictions**, check the **Edit** icon for the **Item** 'destinations' and enter the name of your destination as **Value**. 
 
    ![ADT MCP Server setting enabled](ex01_adt_mcp_allowlist2a.png)
 
 
-4. Enter the name of your ABAP package 'ZRAP130_###' for the **Item** 'packages-objectChanges' as **Value** on the same way.
+4. Enter the name of your ABAP package for the **Item** 'packages-objectChanges' as **Value** on the same way.
 
    ![ADT MCP Server setting enabled](ex01_adt_mcp_allowlist3.png)
 
@@ -164,24 +155,31 @@ The destination and the ABAP package are added to the allowlist and can now be a
 ### Verify the ADT MCP Server is Running
 [^Top of page](#)
 
-> Check and verify that the ADT MCP server has been started and is running.
+> Check and verify that the ADT MCP Server has been started and is running.
 
-> ℹ️ **Note**: To use the ADT MCP Tools in ADT for VS Code, the ADT MCP Server needs to run. 
+> ℹ️ **Note**: The ADT MCP Tools can only be used when ADT MCP Server is running. 
 
 <details>
   <summary>🔵 Click to expand</summary>
 
-You have the following methods for verification:
-
-**Method 1: Check for the startup notification**
-
-1. Look at the bottom-right corner for a notification in the status bar.
+1. To check the startup notification, look at the bottom-right corner for a notification in the status bar.
 
 2. Select the **Notifications** icon with the bell from the status bar on the right bottom.
 
    ![ADT MCP Server running](ex01_mcp_running.png)
 
-**Method 2: Check using the MCP server list**
+   
+</details>
+
+---
+
+### Start the MCP Server
+[^Top of page](#)
+
+> If the ADT MCP Tools are not available, check the availability of the ADT MCP Server and start the ADT MCP Server.
+
+<details>
+  <summary>🔵 Click to expand</summary>
 
 1. Open the **Command Palette** (**`Ctrl+Shift+P`**).
 
@@ -207,7 +205,7 @@ You have the following methods for verification:
 
 
 
-**Method 3: Check the display in the Output view**
+**Alternative: Check the display in the Output view**
 
 1. Open the **Output** view beneath the editor.
 
@@ -223,16 +221,11 @@ You have the following methods for verification:
 
 If the ADT MCP server does not appear or fails to start:
 
-1. Disable and re-enable the **Adt: Enable MCP Server** setting.
+1. Disable and re-enable the **Adt: Mcp Server: Enabled** setting.
 
 2. Remove the destination folder from the workspace by choosing **Remove Folder from Workspace** from the context menu. 
 
 3. Add it back from the command palette (**`Ctrl+Shift+P`** (macOS: **`Cmd+Shift+P`**)) and choose **Add Destination as Folder to Workspace**.
-
-4. Type ...
-   ```
-   ABAP: Add Destination as Folder to the Workspace...
-   ```
 
 4.  Select **`>ABAP: Add Destination as Folder to the Workspace...`** from the list. 
 
@@ -252,14 +245,14 @@ If the ADT MCP server does not appear or fails to start:
 <details>
   <summary>🔵 Click to expand</summary>
 
-1. If the **Chat** view is not displayed by default, open the GitHub Copilot **Chat** view in Visual Studio Code.  
+1. If the **Chat** view is not displayed by default, open the **Chat** view in Visual Studio Code.  
 
    You have the following possibilities to do this:  
-    >- Click the **Copilot** icon in the **Activity Bar** (left), **or**
-    >- choose *`View`* > *`Chat`* from the menu, **or**
+    >- Choose *`View`* > *`Chat`* from the menu, **or**
     >- press **`Ctrl+Shift+I`** (macOS: **`Cmd+Shift+I`**)  
 
-2. Click the **Configure Tools** (tools wrench icon) button in the Copilot chat input bar.  
+2. Click the **Configure Tools** (tools wrench icon) button in the chat input bar.  
+
    A quick pick list appears showing available tool providers. 
 
       ![Icon to open the Configure Tools dialog](ex01_configure_tools_icon.png)
@@ -268,10 +261,9 @@ If the ADT MCP server does not appear or fails to start:
 
       ![List of the available ADT MCP Tools](ex01_adt_mcp_server_tools_list.png)
 
-3. Check and ensure that the ADT MCP Tools are **checked/enabled** in the list.
+3. Check and ensure that the ADT MCP Tools are **checked** in the list.
    
-   > ℹ️ **Information**: 
-   If you see the ADT MCP server and its ADT MCP Tools are listed, your setup is complete!
+   > ℹ️ **Information**: If you see the ADT MCP Server and its ADT MCP Tools are listed, your setup is complete!
 
 </details>
 
@@ -280,7 +272,9 @@ If the ADT MCP server does not appear or fails to start:
 ### Handle a Temporary Issue of VS Code When Using the ADT MCP Server
 [^Top of page](#)
 
-> (Mandatory:) Currently, there is an [issue](https://community.sap.com/t5/abap-forum/i-can-t-see-any-adt-specific-mcp-tools-in-the-tools-currently-available-to/td-p/14521596) when using GitHub Copilot in **ADT for Visual Studio Code**. To use your coding agent in this hands-on session, you need to set the relevant property. Otherwise, an error is displayed when you start ADT MCP Server. As a consequence, you cannot use then the ADT MCP Tools.
+(Mandatory:) Currently, there is a temporary [issue](https://community.sap.com/t5/abap-forum/i-can-t-see-any-adt-specific-mcp-tools-in-the-tools-currently-available-to/td-p/14521596) when using GitHub Copilot in **ADT for Visual Studio Code**.
+
+> ℹ️ **Information**: To use your coding agent in this tutorial, you need to set the relevant property. Otherwise, an error is displayed when you start ADT MCP Server. As a consequence, you cannot use the ADT MCP Tools.
 
 <details>
   <summary>🔵 Click to expand</summary>
@@ -298,7 +292,7 @@ If the ADT MCP server does not appear or fails to start:
 4. Choose **Local** from the menu to be opened.
       ![Select the Local property](ex01_error_toolbar2.png)
    
-You have now selected the relevant property that enables your coding agent to use the ADT MCP Server. 
+Your coding agent can now access the ADT MCP Server and use the ADT MCP Tools. 
 ![Display of the Local property](ex01_error_result.png)
 
 </details>
@@ -309,6 +303,5 @@ You have now selected the relevant property that enables your coding agent to us
 [^Top of page](#)
 
 In this exercise, you have successfully ...
-- enabeled the settings and checked the availability of the ADT MCP Server and the ADT MCP Tools.
-
-   > ℹ️ **Hint**: To test and learn working with Agentic AI ABAP development in ADT for VS Code, you can run the [RAP130 - Build SAP Fiori Apps with ABAP Cloud and SAP Joule for Developers in Visual Studio Code](https://github.com/SAP-samples/abap-platform-rap130) tutorial.
+- enabeled the relevant settings and checked the availability of the ADT MCP Server and the ADT MCP Tools.
+- learned how to handle a temporary issue.
