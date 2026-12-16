@@ -8,40 +8,38 @@ author_profile: https://github.com/MatthaeusSchuele
 parser: v2
 ---
 
-# Replace Wrapper by Released API
+# Replace the Wrapper With a Released API
 
 <!-- description --> Learn how to replace the wrapper for the `BAPI_PR_CREATE` function module with the released API `I_PurchaseRequisitionTp` business object interface and maintain the related authorization defaults.
 
 ## Prerequisites
 
-- You have completed the previous tutorial in this group, integrated your wrapper in your RAP BO and provided authorizations to users for non-released authorization objects.
+- You have completed the previous tutorials in this group, integrated your wrapper in your RAP BO, and provided authorizations to users for non-released authorization objects.
 
 ## You will learn
 
-- How to replace the wrapper integration with an EML call to the released API.
-- How to consequently adapt the action implementation as well as the unmanaged save implementation.
-- How to change the BO to strict(2) mode.
-- How to maintain the corresponding authorization defaults as indicated by the released API.
+- How to replace the wrapper integration with an EML call to the released API
+- How to consequently adapt the action implementation as well as the unmanaged save implementation
+- How to change the BO to strict(2) mode
+- How to maintain the corresponding authorization defaults as indicated by the released API
 
 ## Intro
 
-> The complete scenario showing how to create a RAP BO and integrate a released purchase requisition API is presented in the tutorial group [Develop an SAP Fiori App to Trigger Purchase Requisitions API](group.sap-fiori-app-purchase-req). This tutorial specifically focuses on the transition from using the wrapper to using the released API.
-
-In the previous tutorials of this group you learnt how to mitigate the case of a missing released API to create purchase requisitions, by creating a wrapper and integrating it into your shopping cart RAP business object (RAP BO).
+In the previous tutorials of this group, you learnt how to mitigate the case of a missing released API to create purchase requisitions, by creating a wrapper and integrating it into your shopping cart RAP business object (RAP BO).
 
 When SAP provides a released API, then it is recommended to use that one.
 
-Therefore, in this tutorial you will learn how to replace the wrapper for the `BAPI_PR_CREATE` function module with the released `I_PurchaseRequisitionTp` business object interface.
+Therefore, in this tutorial, you will learn how to replace the wrapper for the `BAPI_PR_CREATE` function module with the released `I_PurchaseRequisitionTp` business object interface.
 
-> Throughout this tutorial, wherever ### appears, use a number (e.g. 000). This tutorial is done with the placeholder 000.
+> Throughout this tutorial, wherever `###` appears, use a number (e.g. `000`). This tutorial is done with the placeholder `000`.
 
-### Adapt the Behavior Implementation
+### Adapt the behavior implementation
 
-As explained in the previous tutorial of this series [Integrate the Wrapper into the Shopping Cart Business Object](https://developers.sap.com/tutorials/abap-s4hanacloud-purchasereq-integrate-wrapper.html#d4259d66-9362-4c3b-86df-9d2213091216) the logic works as follows:
+As explained in the previous tutorial of this series [Integrate the Wrapper Into the Shopping Cart Business Object](https://developers.sap.com/tutorials/abap-s4hanacloud-purchasereq-integrate-wrapper.html#d4259d66-9362-4c3b-86df-9d2213091216), the logic works as follows:
 
 When the `createpurchrqnbapisave` action is used, the shopping cart orders are marked (similar to a checkbox) using the `OverallStatus` field, and then the actual purchase requisition creation is handled in the unmanaged save implementation in the`save_modified` method.
 
-Since in this tutorial we want to use the released API to create purchase requisitions (rather than the BAPI) you will now adapt the `createpurchrqnbapisave` method and the`save_modified` method to replace the call to the BAPI wrapper with an EML call to the released API.
+Since in this tutorial we want to use the released API to create purchase requisitions (rather than the BAPI), you will now adapt the `createpurchrqnbapisave` method and the`save_modified` method to replace the call to the BAPI wrapper with an EML call to the released API.
 
 Connect to the system via ADT and navigate to the package `Z_PURCHASE_REQ_###` containing the RAP BO.
 
@@ -59,7 +57,7 @@ TYPES: BEGIN OF ty_pr_details,
 CLASS-DATA purchase_requisition_details TYPE TABLE OF ty_pr_details.
 ```
 
-You just defined a new table type, which will be used in the behavior implementation to store information on the purchase requisition of a given shopping cart entry. This information consist of a `pid`, or preliminary key (the released API uses late numbering, so when being called by the application it will only return this preliminary key which is converted into the final key in a later step), a `cid` (which is needed in the case in which the purchase requisition gets updated), a `pur_req` (which will store the actual purchase requisition number that will be created), and the `order_uuid` (which is the id of the given shopping cart entry for a which a purchase requisition number will be created).
+You just defined a new table type, which will be used in the behavior implementation to store information on the purchase requisition of a given shopping cart entry. This information consist of a `pid`, or preliminary key (the released API uses late numbering, so when being called by the application, it will only return this preliminary key which is converted into the final key in a later step), a `cid` (which is needed in the case in which the purchase requisition gets updated), a `pur_req` (which will store the actual purchase requisition number that will be created), and the `order_uuid` (which is the id of the given shopping cart entry for a which a purchase requisition number will be created).
 
 Your global class should now look as follows:
 
@@ -195,15 +193,16 @@ The `save_modified` method should now look as follows:
 
 Save and activate it.
 
-### Remove `checkPurchaseRequisition` method
+### Remove the checkPurchaseRequisition method
 
-As explained in a previous tutorial [Integrate the Wrapper into the Shopping Cart Business Object](https://developers.sap.com/tutorials/abap-s4hanacloud-purchasereq-integrate-wrapper.html) it is recommended to use the BAPI test mode as a validation in your RAP BO to check the input data before the entity is modified and the purchase requisition is created. However, this is not needed any longer since the check is done implicitly by the released API.
+As explained in a previous tutorial [Integrate the Wrapper into the Shopping Cart Business Object](https://developers.sap.com/tutorials/abap-s4hanacloud-purchasereq-integrate-wrapper.html), we recommend to use the BAPI test mode as a validation in your RAP BO to check the input data before the entity is modified and the purchase requisition is created. However, this is not needed any longer since the check is done implicitly by the released API.
 
-You will now remove the `checkPurchaseRequisition` method: open the `lhc_shopcart` class of your behavior implementation and navigate to the `checkpurchaserequisiton` method. Comment it out:
+You will now remove the `checkPurchaseRequisition` method: open the `lhc_shopcart` class of the `ZBP_SHOPCARTTP_###` behavior implementation and navigate to the `checkpurchaserequisiton` method. Comment it out:
 
 ![Comment out checkpurchaserequisiton method implementation](impl_checkpurchaserequisition_new.png)
 
-Comment out the validation in the behavior definition, too:
+Comment out the validation in the`ZR_SHOPCARTTP_###`behavior definition, too: 
+![Comment out validation](comment_out_purchase_req_validation.jpg)
 
 Save and activate it.
 
@@ -223,9 +222,9 @@ Open the behavior definition `ZC_SHOPCARTTP_###` and change to strict(2) mode th
 
 Save and activate it.
 
-### Run SAP Fiori Elements Preview
+### Run the SAP Fiori Elements preview
 
-In ADT, open the Service Binding `ZUI_SHOPCART_O4_###` and click on the **Preview** button to start a preview of the UI of your RAP BO. You will be prompted to login. Create a new entry and then click on the button **Create PR via BAPI in SAVE** to create the purchase requisition via released API:
+In ADT, open the service binding `ZUI_SHOPCART_O4_###` and choose **Preview** to start a preview of the UI of your RAP BO. You will be prompted to login. Create a new entry and then click on the button **Create PR via BAPI in SAVE** to create the purchase requisition via released API:
 
 ![Create PR - start](create-pr-1.png)
 
@@ -233,15 +232,15 @@ The purchase requisition will be created:
 
 ![Create PR - result](create-pr-2.png)
 
-### Maintain Authorization Defaults
+### Maintain the authorization defaults
 
-In a previous tutorial of this group [Provide Authorizations to Users for non-Released Authorization Objects checked by the "Create Purchase Requisition" function module](https://developers.sap.com/tutorials/abap-s4hanacloud-purchasereq-provide-authorization.html) you provided authorization to users for the case in which you want authorizations to be checked upon the creation of a purchase requisition while using a wrapper. The scenario assumed that related authorization objects were not released, and so you mitigated  this by creating an authorization default variant.
+In a previous tutorial of this group [Provide Authorizations to Users for non-Released Authorization Objects checked by the "Create Purchase Requisition" function module](https://developers.sap.com/tutorials/abap-s4hanacloud-purchasereq-provide-authorization.html), you provided authorization to users for the case in which you want authorizations to be checked upon the creation of a purchase requisition while using a wrapper. The scenario assumed that related authorization objects were not released, and so you mitigated  this by creating an authorization default variant.
 
 In the case of a released API, the authorization objects are released as well and so the mitigation is no longer necessary. In this case you can follow the standard procedure: you will first identify the necessary authorization objects, then you will maintain the corresponding authorization defaults.
 
 For simplicity and continuity, you will use the `Z_USER_###` user with the `ZR_SHOPCART_###` and the `ZAP_BC_ABAP_DEVELOPER_5_###` roles created in the previous tutorial [Provide Authorizations to Users for non-Released Authorization Objects checked by the "Create Purchase Requisition" function module](https://developers.sap.com/tutorials/abap-s4hanacloud-purchasereq-provide-authorization.html). Remove any other additional role from the `Z_USER_###` user and, in the `ZR_SHOPCART_###` role, make sure to select the Authorization Default for `ZUI_SHOPCART_WRAPPER_O4_###` (NOT the variant).
 
-1. The first step is to find out the needed authorization objects for the released API: logon to ADT and click on `Navigate`->`Open ABAP Development Object` and search for the purchase requisition behavior definition `I_PURCHASEREQUISITIONTP`. Open it. From the `Properties` tab navigate to `API State`: from here you can open the **Authorization Default Values** and get information on the needed authorization objects and relative field values (for more information check the [Purchase Requisition API documentation](https://api.sap.com/bointerface/I_PURCHASEREQUISITIONTP)). In this case, the needed authorization objects and field values are:
+1. The first step is to find out the needed authorization objects for the released API: logon to ADT and choose **Navigate > Open ABAP Development Object** and search for the purchase requisition behavior definition `I_PURCHASEREQUISITIONTP`. Open it. From the `Properties` tab, navigate **API State**: From here, you can open the **Authorization Default Values** and get information on the needed authorization objects and relative field values (for more information check the [Purchase Requisition API documentation](https://api.sap.com/bointerface/I_PURCHASEREQUISITIONTP)). In this case, the needed authorization objects and field values are:
 
     | Object       | Field Name     | Value
 | :-----       | :------------- | :-------------
@@ -266,27 +265,27 @@ For simplicity and continuity, you will use the `Z_USER_###` user with the `ZR_S
 |              |                | 08
 |              | `WERKS`        | `$WERKS`
 
-2. Logon to the system via SAP GUI, start transaction `SU22` and select `SAP Gateway OData V4 Backend Service Group and Assignments` from the dropdown menu of the `Type of Application` field. In the `Object Name` field input your Service Binding name (`ZUI_SHOPCART_WRAPPER_O4_###`) and click on the `Execute` button.
+1. Logon to the system via SAP GUI, start transaction `SU22` and select `SAP Gateway OData V4 Backend Service Group and Assignments` from the dropdown menu of the **Type of Application** field. In the **Object Name** field input your Service Binding name (`ZUI_SHOPCART_WRAPPER_O4_###`) and choose **Execute**.
 
-3. In this step switch to edit mode and click on `Object`-->`Add Objects (Manually)`. In the pop-up window add the needed authorization objects and click on `Continue`. The authorization objects will be added but you still need to maintain the relative Authorization Default Values (for more information, please refer to the Purchase Requisition API documentation). Do so and then save it. The warning, which is shown, indicates that Full authorization for authorization object `M_BANF_BSA` field `BSART` is granted. It can be ignored in the context of this tutorial. (For more explanation see the long text). The service binding should now look like this:
+2. Switch to the edit mode and choose **Object > Add Objects (Manually)**. In the pop-up window, add the required authorization objects and choose **Continue**. The authorization objects will be added but you still need to maintain the relative authorization default vlues (for more information, please refer to the Purchase Requisition API documentation). Do so and then save it. The warning, which is shown, indicates that full authorization for authorization object `M_BANF_BSA` field `BSART` is granted. It can be ignored in the context of this tutorial. (For more explanation see the long text). The service binding should now look like this:
 
     ![Service Binding Authorizations](service-binding-auth.PNG)
 
-4. Start transaction `SU24` and select `SAP Gateway OData V4 Backend Service Group and Assignments` from the dropdown menu of the `Type of Application` field. In the `Object Name` field input your Service Binding name (`ZUI_SHOPCART_WRAPPER_O4_###`) and click on the `Execute` button. Switch to edit mode and click on the `SAP Data` icon (1), mark the needed authorization objects (2), and then click on `Copy SAP Data to SU24` icon (3) in the Maintenance Status for Authorization Objects tab. This will copy the authorization objects, but you still need to copy the authorization defaults values for each object.
+3. Start transaction `SU24` and select `SAP Gateway OData V4 Backend Service Group and Assignments` from the dropdown menu of the **Type of Application** field. In the **Object Name** field input your service binding name (`ZUI_SHOPCART_WRAPPER_O4_###`) and choose **Execute**. Switch to the edit mode and select the **SAP Data** icon, mark the needed authorization objects, and then choose the **Copy SAP Data to SU24** icon on the **Maintenance Status for Authorization Objects** tab. This will copy the authorization objects, but you still need to copy the authorization defaults values for each object.
 
     ![Maintain SU24 Data](su24-copy-sap-data.PNG)
-  To do this, click on the `Synchronize with SAP data` icon (1) for all the authorization objects or click on the `Copy SAP Data to SU24` icon (2) in the `Authorization Default Values` tab.
+  To do this, sekect the **Synchronize with SAP data** icon for all the authorization objects or select the **Copy SAP Data to SU24** icon on the **Authorization Default Values** tab.
 
     ![Maintain Authorization Default Values](su24-maintain-auth-default-values.PNG)
-  Save it and select a suitable transport request (or create a new one if needed).
+  Save it and select a suitable transport request (or create a new one if required).
 
-5. Start transaction `PFCG`, open the role `ZR_SHOPCART_###` in Edit mode, navigate to the `Authorizations` tab and click on `Expert Mode for Profile Generation` and in the pop-up select `Read old status and merge with new data` and click on `execute`. You will see that all the authorization objects are automatically added and all the field values are set. Save (1) and then click on the `Generate` (2) icon to generate the authorization profile.
+1. Start transaction `PFCG`, open the role `ZR_SHOPCART_###` in edit mode, navigate to the **Authorizations** tab and choose **Expert Mode for Profile Generation**. In the pop-up, select **Read old status and merge with new data** and choose **Execute**. You will see that all the authorization objects are automatically added and all the field values are set. Save and then select the **Generate** icon to generate the authorization profile.
 
     ![Generate Profile](pfcg-profile-generation.PNG)
 
-Now the `Z_USER_###` user has the role assigned which contains the service binding and  the necessary authorizations to create a purchase requisition via the released API.
+Now the `Z_USER_###` user has the role assigned which contains the service binding and the necessary authorizations to create a purchase requisition via the released API.
 
-You can test it: open the service binding using the `Z_USER_###` user credentials (we suggest to open it in incognito mode, so that you will be prompted to log in) and try to create a purchase requisition by clicking on the `Create PR via BAPI in SAVE` button, it should work without errors.
+You can test it: Open the service binding using the `Z_USER_###` user credentials (we suggest to open it in incognito mode, so that you will be prompted to log in) and try to create a purchase requisition by choosing **Create PR via BAPI in SAVE** button, it should work without errors.
 
 ### Test yourself
 
