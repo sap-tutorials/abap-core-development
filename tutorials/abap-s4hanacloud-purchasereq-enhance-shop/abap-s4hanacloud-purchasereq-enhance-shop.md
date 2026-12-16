@@ -8,36 +8,37 @@ author_name: Merve Temel
 author_profile: https://github.com/mervey45
 ---
   
-# Create Value Help, Enhance the Behavior Definition and Behavior Implementation of the Shopping Cart Business Object
+# Create a Value Help, Enhance the Behavior Definition and Behavior Implementation of the Shopping Cart Business Object
 <!-- description --> Create your first order in the shopping cart.
 
 In the shopping cart, customers can order various items. Once an item is ordered, a new purchase requisition is created via purchase requisitions API.
 
  
 ## Prerequisites  
-- This tutorial can be used in both SAP S/4HANA Cloud, private edition system and SAP S/4HANA on-premise system with release 2023 FPS03. We suggest using a [Fully-Activated Appliance] (https://blogs.sap.com/2018/12/12/sap-s4hana-fully-activated-appliance-create-your-sap-s4hana-1809-system-in-a-fraction-of-the-usual-setup-time/) in SAP Cloud Appliance Library for an easy start without the need for system setup.
-- For SAP S/4HANA on-premise, create developer user with full development authorization 
-- You have installed the latest [Eclipse with ADT](abap-install-adt).
-- Business role `SAP_BR_PURCHASER` needs to be assigned to your business user
-- Use Starter Development Tenant in S/4HANA Cloud for the tutorial to have necessary sample data in place.
+- This tutorial can be used in both SAP S/4HANA Cloud Private Edition and SAP S/4HANA with at release 2023 FPS03. We suggest using a [Fully-Activated Appliance](https://help.sap.com/docs/sap-cloud-appliance-library/documentation/documentation) in SAP Cloud Appliance Library for an easy start without the need for system setup.
+- For SAP S/4HANA, create developer user with full development authorization 
+- You have installed the latest [ABAP Development Tools for Eclipse (ADT)](abap-install-adt).
+- The business role `SAP_BR_PURCHASER` must be assigned to your business user.
+- Use the starter development tenant in SAP S/4HANA Cloud Public Edition for the tutorial to have the necessary sample data in place.
+- You completed the previous tutorial [Create a Shopping Cart Business Object](abap-s4hanacloud-procurement-purchasereq-shop).
 
 
 ## You will learn  
 - How to enhance a behavior definition
 - How to create a value help
 - How to enhance a behavior implementation
-- How to run the SAP Fiori Elements Preview
+- How to run the SAP Fiori Elements preview
 
 ## Intro
-In this tutorial, wherever ### appears, use a number (e.g. 000). This tutorial is done with the placeholder 000.
+In this tutorial, wherever `###` appears, use a number (e.g. `000`). This tutorial is done with the placeholder `000`.
 
 ---
 
-### Enhance behavior definition of data model
+### Enhance the behavior definition of the data model
 
-**In this tutorial example a SAP S/4HANA on-premise system with release 2023 FPS03 was used. The mode therefore is `strict (2)`.**
+In this tutorial example, the strict mode is `strict (2)`.
 
-  1. Open your behavior definition **`ZR_SHOPCARTTP_###`** to enhance it. Add the following statements to your behavior definition:
+  1. Open your behavior definition `ZR_SHOPCARTTP_###` to enhance it. Add the following statements to your behavior definition:
 
    ```ABAP
    update (features: instance);
@@ -48,7 +49,7 @@ In this tutorial, wherever ### appears, use a number (e.g. 000). This tutorial i
 
    ![projection](updatenew.png)
 
-  2. Replace the following statements to your behavior definition:
+  2. Add the following statements to your behavior definition:
 
    ```ABAP
    draft determine action Prepare { validation checkOrderedQuantity;  validation checkDeliveryDate;}
@@ -124,32 +125,32 @@ In this tutorial, wherever ### appears, use a number (e.g. 000). This tutorial i
      }
    }
    ```
-   **Hint:** Please replace **`###`** with your ID.
+   **Note:** Replace `###` with your ID.
     
    4. Save and activate. 
 
 
-### Create data definition for products
+### Create a data definition for products
 
 This data definition is needed to create a value help for products.
 
- 1. Right-click **Data Definitions** and select **New Data Definition**.
+ 1. Open the context menu of **Data Definitions** and select **New Data Definition**.
   
     ![projection](products.png) 
 
  2. Create a new data definition:
     - Name: `ZI_Products_###`
-    - Description: data definition for products
+    - Description: `data definition for products`
   
-      Click **Next >**.
+      Choose **Next**.
 
       ![projection](products2.png) 
   
- 3. Click **Finish**.  
+ 3. Choose **Finish**.  
    
       ![projection](products3.png) 
 
- 4. In your data definition **`ZI_Products_###`** replace your code with following:
+ 4. In your data definition `ZI_Products_###`, replace your code with the following:
 
    ```ABAP
    @AbapCatalog.viewEnhancementCategory: [#NONE]
@@ -196,14 +197,14 @@ This data definition is needed to create a value help for products.
      or Product = 'D006'
    ```
 
- 5. Save and activate.
+  5. Save and activate.
 
 
-### Add value helps in the CDS projection view
+### Add value helps to the CDS projection view
 
- 1. In the Project Explorer navigate to the CDS projection view **ZC_SHOPCARTTP_###***.
+ 1. In the project explorer, navigate to the CDS projection view `ZC_SHOPCARTTP_###`.
 
- 2. Here add the following code above the fields **OrderedItem** and **Currency**:
+ 2. Here, add the following code above the fields `OrderedItem` and `Currency`:
 
 ```ABAP
   @Consumption.valueHelpDefinition: [{ entity: 
@@ -221,14 +222,49 @@ This data definition is needed to create a value help for products.
   @Consumption.valueHelpDefinition: [ { entity: { name: 'I_Currency', element: 'Currency' } } ]  
   Currency,
 ```
-    
+
+3. Check your data definition:
+ 
+ ```
+@AccessControl.authorizationCheck: #CHECK
+@Metadata.allowExtensions: true
+@EndUserText.label: 'Projection View for ZR_SHOPCARTTP_001'
+define root view entity ZC_SHOPCARTTP_001
+  provider contract transactional_query
+  as projection on ZR_SHOPCARTTP_###
+{
+  key OrderUUID,
+      OrderID,
+
+      @Consumption.valueHelpDefinition: [{ entity:
+                 {name: 'ZI_PRODUCTS_001' , element: 'Product' },
+                 additionalBinding: [{ localElement: 'Price', element: 'Price', usage: #RESULT },
+                                     { localElement: 'Currency', element: 'Currency', usage: #RESULT }
+                                                                       ]
+                 }]
+      OrderedItem,
+      Price,
+      TotalPrice,
+      @Consumption.valueHelpDefinition: [ { entity: { name: 'I_Currency', element: 'Currency' } } ]  
+      Currency,
+      OrderQuantity,
+      DeliveryDate,
+      OverallStatus,
+      Notes,
+      LocalLastChangedAt,
+      PurchaseRequisition,
+      PrCreationDate
+
+}
+```
+
 Save and activate.
    
-### Enhance behavior implementation
+### Enhance the behavior implementation
 
-**Hint:** Please replace **`###`** with your ID. 
+**Note:** Replace `###` with your ID. 
 
-1. Open the behavior implementation **`ZBP_SHOPCARTTP_###`**, add the constant `c_overall_status` to your behavior implementation. In your **Local Types**, replace your code with following:
+1. Open the behavior implementation `ZBP_SHOPCARTTP_###` and add the constant `c_overall_status`. In your **Local Types**, replace your code with the following:
 
 ```ABAP	   
 CLASS lhc_shopcart DEFINITION INHERITING FROM cl_abap_behavior_handler.
@@ -266,7 +302,7 @@ METHOD get_global_authorizations.
 ENDMETHOD.
 METHOD get_instance_features.
 
-  " read relevant olineShop instance data
+  " read relevant onlineShop instance data
   READ ENTITIES OF zr_shopcarttp_### IN LOCAL MODE
     ENTITY ShoppingCart
       FIELDS ( OverallStatus )
@@ -292,7 +328,7 @@ ENDMETHOD.
 METHOD calculateTotalPrice.
   DATA total_price TYPE zr_shopcarttp_###-TotalPrice.
 
-  " read transfered instances
+  " read transferred instances
   READ ENTITIES OF zr_shopcarttp_### IN LOCAL MODE
     ENTITY ShoppingCart
       FIELDS ( OrderID TotalPrice )
@@ -320,7 +356,7 @@ METHOD setInitialOrderValues.
   DATA(creation_date) = cl_abap_context_info=>get_system_date(  ).
   "set delivery date proposal
   delivery_date = cl_abap_context_info=>get_system_date(  ) + 14.
-  "read transfered instances
+  "read transferred instances
   READ ENTITIES OF ZR_shopcarttp_### IN LOCAL MODE
     ENTITY ShoppingCart
       FIELDS ( OrderID OverallStatus  DeliveryDate )
@@ -354,7 +390,7 @@ ENDMETHOD.
 
 METHOD checkDeliveryDate.
 
-*   " read transfered instances
+*   " read transferred instances
   READ ENTITIES OF zr_shopcarttp_### IN LOCAL MODE
     ENTITY ShoppingCart
       FIELDS ( DeliveryDate )
@@ -438,24 +474,21 @@ Save and activate.
 
 Go back to your behavior definition `ZR_SHOPCARTTP_###` and activate it again, if needed. 
 
+### Run the SAP Fiori Elements preview and create first order
 
-### Run SAP Fiori Elements preview and create first order
-
- 1. Select **`ShoppingCart`** in your service binding and click **Preview** to open SAP Fiori Elements preview.
+ 1. Select `ShoppingCart` in your service binding `ZUI_SHOPCART_O4_###` and choose **Preview** to open the SAP Fiori Elements preview.
 
      ![preview](uinew0.png)
 
- 2. Click **Create** to create a new entry.
+ 2. Choose **Create** to create a new entry.
 
      ![preview](order.png)
 
- 3. Make use of the value help for ordered item and select one. Add also the ordered quantity and click **Create**.
+ 3. Make use of the value help for ordered items and select one. Add also the ordered quantity and choose **Create**.
 
      ![preview](order2.png)
 
  4. Your order is now created and the total price is calculated automatically.
 
      ![preview](order3.png)
-
- 
   

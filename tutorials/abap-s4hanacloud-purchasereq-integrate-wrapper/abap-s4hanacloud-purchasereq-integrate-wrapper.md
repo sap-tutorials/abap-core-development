@@ -1,6 +1,6 @@
 ---
 auto_validation: true
-time: 15
+time: 20
 tags: [ tutorial>intermediate, software-product>sap-s-4hana, programming-tool>abap-development, programming-tool>abap-extensibility]
 primary_tag: programming-tool>abap-extensibility
 author_name: Matthäus Schüle
@@ -8,11 +8,11 @@ author_profile: https://github.com/MatthaeusSchuele
 parser: v2
 ---
 
-# Integrate the Wrapper into the Shopping Cart Business Object
+# Integrate the Wrapper Into the Shopping Cart Business Object
 <!-- description --> Learn how to integrate your wrapper in a RAP BO, implement a new action to call the wrapper during the save sequence phase and expose it via service binding
 
 ## Prerequisites
-- You have completed the previous tutorials in this group to [create a wrapper for the BAPI `BAPI_PR_CREATE`](abap-s4hanacloud-purchasereq-create-wrapper) as well as [create a shopping cart business object](abap-s4hanacloud-procurement-purchasereq-shop) and [enhance it](abap-s4hanacloud-purchasereq-enhance-shop).
+- You have completed the previous tutorials in this group to [create a wrapper for the BAPI `BAPI_PR_CREATE`](abap-s4hanacloud-purchasereq-create-wrapper) as well as [create a Shopping Cart Business Object](abap-s4hanacloud-procurement-purchasereq-shop) and [enhance it](abap-s4hanacloud-purchasereq-enhance-shop).
  - For the entirety of this tutorial, you will be using the same user with full development authorization you used in the previous tutorial of this mission.
 
 ## You will learn
@@ -21,9 +21,9 @@ parser: v2
 - How to expose the action via service binding
 
 ## Intro
->Throughout this tutorial, wherever ### appears, use a number (e.g. 000). This tutorial is done with the placeholder 000.
+>Throughout this tutorial, wherever `###` appears, use a number (e.g. `000`). This tutorial is done with the placeholder `000`.
 
-In this tutorial you will take the wrapper that you created and you will integrate it in your shopping cart RAP Business Object (RAP BO) to create purchase requisitions in your online shop application as indicated in the [Using BAPIs in RAP](https://blogs.sap.com/2022/11/30/using-bapis-in-rap/) blog post:
+In this tutorial, you will take the wrapper that you created and you will integrate it in your Shopping Cart RAP Business Object (RAP BO) to create purchase requisitions in your online shop application as indicated in the [Using BAPIs in RAP](https://blogs.sap.com/2022/11/30/using-bapis-in-rap/) blog post:
 
 - You will implement a new action. The action shall change the status of the business object instance to "Submitted".
 - You will implement a validation for the status. When the status is "Submitted", the validation will call the BAPI in test mode via the wrapper. It will return any error message raised by the BAPI. These error messages are then returned to the end user.
@@ -45,7 +45,7 @@ Open the behavior definition `ZC_SHOPCARTTP_###` and change to `strict(1)` mode 
 
 Save and activate it.
 
-### Implement new action `createPurchRqnBAPISave`
+### Implement the new action createPurchRqnBAPISave
 
 You will now create a whole new action in the RAP BO, called `createPurchRqnBAPISave`. Open the behavior definition `ZR_SHOPCARTTP_###` and define a new action with the following code snippet:
 
@@ -64,7 +64,7 @@ Position the cursor on the newly defined action and use the shortcut `ctrl + 1` 
 
 ``` ABAP
   METHOD createPurchRqnBAPISave.
-  "read transfered order instances
+  "read transferred order instances
   READ ENTITIES OF zr_shopcarttp_### IN LOCAL MODE
     ENTITY ShoppingCart
       ALL FIELDS WITH
@@ -113,7 +113,7 @@ Save and activate it.
 
 ### Implement on save validation using the BAPI test mode
 
-As seen in the previous tutorial of this series, certain BAPI have a test mode that can be used to validate the input data. Depending on the type of BAPI, how you plan to integrate it in your RAP BO and your specific use case, it is recommended to use this test mode as a validation in your RAP BO. So, after the action `createPurchRqnBAPISave` is called, this validation can be used to check the input data (before the logic moves on to the `save_modified` step, where the entity is modified and the purchase requisition is created).
+As seen in the previous tutorial of this series, certain BAPIs have a test mode that can be used to validate the input data. Depending on the type of BAPI, how you plan to integrate it in your RAP BO and your specific use case, it is recommended to use this test mode as a validation in your RAP BO. So, after the action `createPurchRqnBAPISave` is called, this validation can be used to check the input data (before the logic moves on to the `save_modified` step, where the entity is modified and the purchase requisition is created).
 
 Open the behavior definition `ZR_SHOPCARTTP_###` and implement a new validation called `checkPurchaseRequisition`:
 
@@ -237,9 +237,9 @@ Save it and activate it.
 
 >The parameter `FOR VALIDATE ON SAVE` means that the method will be used during the save sequence of the RAP BO. Which means that after the creation of a new entry, when the user will save it, this method will be called to check the validity of the input data.
 
->For the scope of this tutorial, we will use the material `ZPRINTER01`, which is automatically available in any [Fully-Activated Appliance](https://blogs.sap.com/2018/12/12/sap-s4hana-fully-activated-appliance-create-your-sap-s4hana-1809-system-in-a-fraction-of-the-usual-setup-time/) in SAP Cloud Appliance Library. If you are using a different system, you might have to create a material to use in the tutorial (see [Creating Materials](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/f7fddfe4caca43dd967ac4c9ce6a70e4/23d6b8535c39b44ce10000000a174cb4.html?version=2022.000)).
+>For the scope of this tutorial, we will use the material `ZPRINTER01`, which is automatically available in any [Fully-Activated Appliance](https://help.sap.com/docs/sap-cloud-appliance-library/documentation/documentation) in SAP Cloud Appliance Library. If you are using a different system, you might have to create a material to use in the tutorial (see [Creating Materials](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/f7fddfe4caca43dd967ac4c9ce6a70e4/23d6b8535c39b44ce10000000a174cb4.html?version=LATEST)).
 
-### Implement `unmanaged_save`
+### Implement unmanaged_save
 
 In our scenario, we want to call the wrapper during the save sequence and therefore we need to switch to a RAP BO with unmanaged save, so that we can implement and adapt the `save_modified` method and call the wrapper therein.
 
@@ -291,7 +291,7 @@ Save and activate it.
 
 >We use the unmanaged save option for our scenario, rather than the additional save option. This is because the additional save should only be used in case data needs to be saved in addition to BO data in a persistence outside the BO, as stated in the [Additional Save documentation](https://help.sap.com/docs/SAP_S4HANA_CLOUD/e5522a8a7b174979913c99268bc03f1a/ca7097c8ea404b11b1f1334fd54cdd15.html). Since this is not our use case (the purchase requisition is created and saved in the persistency of the shopping cart BO), we rely on the unmanaged save option.
 
-### Call wrapper class in unmanaged save implementation `save_modified`
+### Call the wrapper class in the unmanaged save implementation save_modified
 
 As a final step, you now need to modify the `save_modified` method of the saver class, so that it calls the wrapper class (which creates the purchase requisition).
 
@@ -408,9 +408,9 @@ The logic is now fully implemented: when the new action is used, shopping cart o
 
 ### Expose the new action
 
-You will now expose the newly created action. To do this, you will modify the Metadata Extension and the Behavior Definition to expose the action.
+You will now expose the newly created action. To do this, you will modify the meetadata extension and the behavior definition to expose the action.
 
-Open the Metadata Extension `ZC_SHOPCARTTP_###` and substitute all the metadata content referring to the action `PurchaseRequisition` with the following code snippet referring to the new action:
+Open the metadata extension `ZC_SHOPCARTTP_###` and substitute all the metadata content referring to the action `PurchaseRequisition` with the following code snippet referring to the new action:
 
 ```ABAP
   @UI.lineItem: [ {
@@ -436,15 +436,15 @@ Open the Behavior Definition `ZC_SHOPCARTTP_###` and expose the new action with 
   use action createPurchRqnBAPISave;
 
 ```
-The Behavior Definition should now look as follows:
+The behavior definition should now look as follows:
 
 ![Enhance behvaior definition](enhance_bdef.png)
 
 Save and activate it.
 
-### Run SAP Fiori Elements Preview to test action
+### Run the SAP Fiori Elements Preview to test action
 
-In ADT, open the Service Binding `ZUI_SHOPCART_O4_###` and click on the **Preview** button to start a preview of the UI of your RAP BO. You will be prompted to login. Create a new entry and then click on the button `Create PR via BAPI in SAVE` to create the purchase requisition:
+In ADT, open the service binding `ZUI_SHOPCART_O4_###` and choose **Preview** to start a preview of the UI of your RAP BO. You will be prompted to log in. Create a new entry and then choose **Create PR via BAPI in SAVE** to create the purchase requisition:
 
 ![Create new entry](create_pr.png)
 

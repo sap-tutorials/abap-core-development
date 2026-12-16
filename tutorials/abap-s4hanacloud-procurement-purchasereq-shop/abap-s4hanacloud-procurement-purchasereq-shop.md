@@ -9,88 +9,90 @@ author_profile: https://github.com/mervey45
 ---
  
 # Create a Shopping Cart Business Object
-<!-- description --> Create a shopping cart business object with SAP S/4HANA Cloud, ABAP Environment or SAP S/4HANA on-premise.
- 
+
+<!-- description --> Create a shopping cart business object with SAP S/4HANA Cloud Public Edition or SAP S/4HANA.
+
 ## Prerequisites  
-- This tutorial can be used in the SAP S/4HANA Public Cloud. This tutorial can also be used in both SAP S/4HANA Cloud, private edition system and SAP S/4HANA on-premise system with release 2023 FPS03. We suggest using a [Fully-Activated Appliance] (https://blogs.sap.com/2018/12/12/sap-s4hana-fully-activated-appliance-create-your-sap-s4hana-1809-system-in-a-fraction-of-the-usual-setup-time/) in SAP Cloud Appliance Library for an easy start without the need for system setup.
-- For SAP S/4HANA on-premise, create developer user with full development authorization 
-- You have installed the latest [Eclipse with ADT](abap-install-adt).
-- Use Starter Development Tenant in S/4HANA Cloud for the tutorial to have necessary sample data in place.
-- Business role `SAP_BR_PURCHASER` needs to be assigned to your business user
-- In case the CAL instance is not used, please set up for developer extensibility to get `ZLOCAL` package.
-- Create software component for local cloud-ready development with `ZLOCAL`
-- Create a structure package with `ZLOCAL`
-- You are already logged into SAP S/4HANA Cloud, ABAP Environment or SAP S/4HANA on-Premise. If not, please complete the [login tutorial](abap-s4hanacloud-login).
+
+- This tutorial can be used in the SAP S/4HANA Cloud Public Edition. This tutorial can also be used in both SAP S/4HANA Cloud Private Edition system and SAP S/4HANA system with at least release 2023 FPS03. We suggest using a [Fully-Activated Appliance](https://help.sap.com/docs/sap-cloud-appliance-library/documentation/documentation) in SAP Cloud Appliance Library for an easy start without the need for system setup.
+- For SAP S/4HANA, create developer user with full development authorization
+- You have installed the latest [ABAP Development Tools for Eclipse (ADT)](abap-install-adt).
+- Use the starter development tenant in SAP S/4HANA Cloud Public Edition for the tutorial to have necessary sample data in place.
+- Business role `SAP_BR_PURCHASER` needs to be assigned to your business user.
+- If the CAL instance is not used, set it up for developer extensibility to get the `ZLOCAL` package.
+- Create a software component for local cloud-ready development with `ZLOCAL`.
+- Create a structure package with `ZLOCAL`.
+- You are already logged into SAP S/4HANA Cloud Public Edition or SAP S/4HANA. If not, please complete the [login tutorial](abap-s4hanacloud-login).
 
 ## You will learn  
+
 - How to create an ABAP package
 - How to create a database table
 - How to create transactional UI services
-- How to enhance the behavior definition of a data model 
+- How to enhance the behavior definition of a data model
 - How to publish a service binding
-- How to run the SAP Fiori Elements Preview
- 
+- How to run the SAP Fiori Elements preview
+
 ## Intro
+
 In this tutorial, wherever ### appears, use a number (e.g. 000). This tutorial is done with the placeholder 000.
 
---- 
+---
 
-### Create ABAP package
+### Create an ABAP package
 
-**Hint:** In case the CAL instance is not used, please set up for developer extensibility to get `ZLOCAL` package.
- - Create software component for local cloud-ready development with `ZLOCAL`
- - Create a structure package with `ZLOCAL`
+**Note:** If the CAL instance is not used, set it up for developer extensibility to get the `ZLOCAL` package.
 
+- Create a software component for local cloud-ready development with `ZLOCAL`.
+- Create a structure package with `ZLOCAL`.
 
-  1.  Select **ZLOCAL** > **New** > **ABAP Package**.
+  1. Select **ZLOCAL** > **New** > **ABAP Package**.
 
       ![package](packagenew.png)
 
-  2.  Create new **ABAP package**:
+  2. Create new **ABAP package**:
        - Name: **`Z_PURCHASE_REQ_###`**
-       - Description: Package ###
-       - Check **Add to favorite packages**
+       - Description: `Package ###`
+       - Activate **Add to favorite packages**
 
       ![package](packagenew2.png)
 
-       Click **Next >**.
+       Choose **Next**.
 
-  3. Click **Next >**.
+  3. Choose **Next**.
 
       ![package](packagenew3.png)
 
-
-  4.  Create a new request:
-      -  Request Description: TR12345
+  4. Create a new transport request:
+      - Request description: `TR12345`
 
       ![package](packagenew4.png)
 
-       Click **Finish**.
+       Choose **Finish**.
 
+### Create a database table
 
-### Create database table
-
-  1. Right-click your package `Z_PURCHASE_REQ_###` and select **New** > **Other ABAP Repository Object**.
+  1. Open the context menu of your package `Z_PURCHASE_REQ_###` and select **New** > **Other ABAP Repository Object**.
 
       ![table](databasenew.png)
 
-  2. Search for **database table**, select it and click **Next >**.
+  2. Search for **Database Table**, select it and choose **Next**.
 
       ![table](databasenew2.png)
 
-  3. Create new database table:
-     - Name: `ZASHOPCART_### `
-     - Description: Shopping cart table
+  3. Create a new database table:
+     - Name: `ZASHOPCART_###`
+     - Description: `Shopping cart table`
 
       ![table](databasenew3.png)
 
-       Click **Next >**.
+       Choose **Next**.
 
-  4. Click **Finish**.
+  4. Choose **Finish**.
 
       ![table](databasenew4.png)
 
-  5. Replace your code with following:
+  5. Replace your code with the following:
 
    ```ABAP
    @EndUserText.label : 'Shopping cart table'
@@ -122,33 +124,33 @@ In this tutorial, wherever ### appears, use a number (e.g. 000). This tutorial i
    }
    ```
 
-   6. Save and activate.
-
+   1. Save and activate.
 
 ### Generate transactional UI services
 
-
-  1. Right-click your database table `ZASHOPCART_###` and select **Generate ABAP Repository Objects**.
+  1. Open the context menu of your database table `ZASHOPCART_###` and select **Generate ABAP Repository Objects**.
 
       ![cds](generator.png)
 
-  2. Create new **ABAP repository object**:
-     - Generator: **ABAP RESTful Application Programming Model: UI Service**
+  2. Create a new ABAP repository object:
+     - Generator: **ABAP RESTful Application Programming Model > OData UI Service**
 
       ![cds](generator2_new.png)
 
-       Click **Next >**.
+       Choose **Next**.
 
-  3. Maintain the required information on the **Configure Generator** dialog to provide the name of your data model and generate them.         
-     
-     For that, navigate through the wizard tree **(Business Objects, Data Model, etc...)**, maintain the artefact names provided in the table below, and press **Next >**.
+  3. Maintain the required information on the **Configure Generator** dialog to provide the name of your data model and to generate it.
+
+     For this, navigate through the wizard tree **(Business Objects, Data Model, etc...)**, maintain the artifact names provided in the table below, and choose **Next**.
 
      Verify the maintained entries and press **Next >** to confirm. The needed artifacts will be generated.
 
-     **Please note**: Error Invalid XML format.   
-     If you receive an error message **Invalid XML format of the response**, this may be due to a bug in version 1.26 of the ADT tools. An update of your ADT plugin to version 1.26.3 will fix this issue.
+     > **Note**:
+     >  - Error Invalid XML format.   
+     > If you receive an error message **Invalid XML format of the response**, this may be due to a bug in version 1.26 of ADT. An update of your ADT plugin to version 1.26.3 will fix this issue.
+     > - If the generated artifact names differs from the ones below, we recommend adjusting them.
 
-   | **RAP Layer**                          | **Artefacts**           | **Artefact Names**                                  |
+   | **RAP Layer**                          | **Artifacts**           | **Artifact Names**                                  |
    |----------------------------------------|-------------------------|-----------------------------------------------------|
    | **Business Object**                    |                         |                                                     |
    |                                        | **Data Model**          | Data Definition Name: **`ZR_SHOPCARTTP_###`**     |
@@ -161,21 +163,19 @@ In this tutorial, wherever ### appears, use a number (e.g. 000). This tutorial i
    |                                        | **Service Binding**     | Name: **`ZUI_SHOPCART_O4_###`**                   |
    |                                        |                         | Binding Type: **`OData V4 - UI`**                   |
 
-   ![cds](generator3.png)                    
+   ![cds](generator3.png)
 
-   Click **Next >**.
+   Choose **Next**.
 
-  4. Click **Finish**.
+  4. Choose **Finish**.
 
       ![cds](generator4.png)
 
+### Enhance the behavior definition of the data model
 
-
-### Enhance behavior definition of data model
-
-**In this tutorial example a SAP S/4HANA Cloud, ABAP environment system was used. The mode therefore is `strict (2)`.**
+In this tutorial example, the strict mode is `strict (2)`.
   
-  1. Open your behavior definition **`ZR_SHOPCARTTP_###`** to enhance it. Add the following read-only fields to your behavior definition:
+1. Open your behavior definition **`ZR_SHOPCARTTP_###`** to enhance it. Add the following read-only fields to your behavior definition:
 
    ```ABAP
    ,
@@ -186,8 +186,7 @@ In this tutorial, wherever ### appears, use a number (e.g. 000). This tutorial i
 
    ![projection](bdef3x.png)
 
-
-  2. Check your behavior definition:
+2. Check your behavior definition:
 
    ```ABAP
    managed implementation in class ZBP_SHOPCARTTP_### unique;
@@ -249,61 +248,16 @@ In this tutorial, wherever ### appears, use a number (e.g. 000). This tutorial i
    }       
    ```
 
-   3. Save and activate.  
+3. Save and activate.  
 
+### Publish the service binding and run the SAP Fiori Elements preview
 
-### Publish service binding and run SAP Fiori Elements preview
-
-Choose between the tabs **Cloud** and **On-premise** and follow the publishing process.
-
-  [OPTION BEGIN [Cloud]] 
-
-  1. Open your service binding **`ZUI_SHOPCART_O4_###`** and click **Publish**.
+  1. Open your service binding **`ZUI_SHOPCART_O4_###`** and choose **Publish**.
 
      ![binding](generator5.png)
 
   2. Select **`ShoppingCart`** in your service binding and click **Preview** to open SAP Fiori Elements preview.
 
      ![preview](generator6.png)
-
-  [OPTION END]
-
-  [OPTION BEGIN [On-premise]] 
-
-  1. Login to **SAP NetWeaver** and execute `/n/IWFND/V4_ADMIN` `t-code`.
-
-     ![preview](onprem.png)
-
-  2. Click on **Publish Service Groups**.
-
-     ![preview](onprem2.png)
-
-  3. Select **System Alias** and click **Get Service Groups**. Select the Service Group **`ZUI_SHOPCART_O4_###`** and click **Publish Service Groups**.
-
-     ![preview](publishnew4.png)
-
-  4. Click **Continue**, you will get the message **New service group(s) successfully published**.
-    
-     ![preview](onprem3.png)
-
-  5. Click the back button to see the published group.
-
-  6. Expand the **Service Groups** and double click on the group.
-
-      ![preview](onpremisepublish.png) 
-
-  7. We can see the available services under this group.
-
-  8. To test the service, go back to your service binding, select **`ShoppingCart`** to start the SAP Fiori Elements preview.
-
-      ![preview](onpremisenew2.png)
-
-
-     More information [here](https://launchpad.support.sap.com/#/notes/2948977).
-
-  
-  [OPTION END]
-
-  
 
 ### Test yourself
