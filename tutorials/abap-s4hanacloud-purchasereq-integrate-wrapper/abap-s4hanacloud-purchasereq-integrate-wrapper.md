@@ -23,7 +23,7 @@ parser: v2
 ## Intro
 >Throughout this tutorial, wherever `###` appears, use a number (e.g. `000`). This tutorial is done with the placeholder `000`.
 
-In this tutorial, you will take the wrapper that you created and you will integrate it in your Shopping Cart RAP Business Object (RAP BO) to create purchase requisitions in your online shop application as indicated in the [Using BAPIs in RAP](https://blogs.sap.com/2022/11/30/using-bapis-in-rap/) blog post:
+In this tutorial, you will take the wrapper that you created and you will integrate it in your Shopping Cart RAP Business Object (RAP BO) to create purchase requisitions in your online shop application. For more information, see [Consumption of Classic APIs in RAP: Prerequisites and Guidelines](https://help.sap.com/docs/abap-cloud/developer-guide-from-classic-abap-to-abap-cloud/consumption-of-classic-apis-in-rap-prerequisites-and-guidelines):
 
 - You will implement a new action. The action shall change the status of the business object instance to "Submitted".
 - You will implement a validation for the status. When the status is "Submitted", the validation will call the BAPI in test mode via the wrapper. It will return any error message raised by the BAPI. These error messages are then returned to the end user.
@@ -140,7 +140,7 @@ Save and activate it. Then place the cursor on the newly created validation and 
 
     DATA number  TYPE banfn  .
 
-    "if the data element banfn is not released for the use in cloud develoment in your system
+    "if the data element banfn is not released for the use in cloud development in your system
     "you have to use the shadow type zif_wrap_bapi_pr_create_###=>banfn
 
     "DATA number  TYPE zif_wrap_bapi_pr_create_###=>banfn  .
@@ -323,7 +323,7 @@ Open the `lsc_zr_shopcarttp_###` class of the behavior implementation and naviga
 
     DATA number  TYPE banfn  .
 
-    "if the data element banfn is not released for the use in cloud develoment in your system
+    "if the data element banfn is not released for the use in cloud development in your system
     "you have to use the shadow type zif_wrap_bapi_pr_create_###=>banfn
 
     "DATA number  TYPE zif_wrap_bapi_pr_create_###=>banfn  .****
@@ -430,7 +430,7 @@ Your metadata implementation should look like this:
 
 Save and activate it.
 
-Open the Behavior Definition `ZC_SHOPCARTTP_###` and expose the new action with the code snippet:
+Open the behavior definition `ZC_SHOPCARTTP_###` and expose the new action with the code snippet:
 
 ```ABAP
   use action createPurchRqnBAPISave;
@@ -438,7 +438,7 @@ Open the Behavior Definition `ZC_SHOPCARTTP_###` and expose the new action with 
 ```
 The behavior definition should now look as follows:
 
-![Enhance behvaior definition](enhance_bdef.png)
+![Enhance behavior definition](enhance_bdef.png)
 
 Save and activate it.
 
