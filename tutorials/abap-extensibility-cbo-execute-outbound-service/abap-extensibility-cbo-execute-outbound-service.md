@@ -16,12 +16,12 @@ author_profile: https://github.com/peterpersiel
 ## You will learn
 
 - How to get needed service data from SAP Business Accelerator Hub Sandbox
-- How to configure outbound service connection in SAP S/4HANA Cloud system
+- How to configure outbound service connection in SAP S/4HANA Cloud Public Edition system
 - How to call and process an outbound service in custom business object logic
 
 ## Prerequisites  
 
-- **Authorizations:** Your user needs business role(s) with business catalogs **Extensibility - Custom Business Objects** (ID: `SAP_CORE_BC_EXT_CBO`), **Communication Management** (ID: `SAP_CORE_BC_COM`) and **Extensibility - Custom Communication Scenarios** (ID: `SAP_CORE_BC_EXT_CCS`) in your **SAP S/4HANA Cloud** system
+- **Authorizations:** Your user needs business role(s) with business catalogs **Extensibility - Custom Business Objects** (ID: `SAP_CORE_BC_EXT_CBO`), **Communication Management** (ID: `SAP_CORE_BC_COM`) and **Extensibility - Custom Communication Scenarios** (ID: `SAP_CORE_BC_EXT_CCS`) in your **SAP S/4HANA Cloud Public Edition** system
 - Your user needs access to **[SAP Business Accelerator Hub](https://api.sap.com)**.
 - **Example Objects:** Existence of custom business object `Bonus Entitlement`, refer to instructions below for [Bonus Entitlement CBO](#step-1).
 
@@ -29,11 +29,11 @@ author_profile: https://github.com/peterpersiel
 
 - The example application of `Bonus Entitlement` will be enhanced by a feedback functionality. The manager's feedback will be translated automatically into English by calling the externally available service **SAP Translation Hub** of SAP.
 - Be aware that the example is done with the SAP Business Accelerator Hub Sandbox system only. This shall only give an idea on how it works and cannot be used productively.
-- Tutorial feasibility last checked with SAP S/4HANA Cloud Release 2608
+- Tutorial feasibility last checked with SAP S/4HANA Cloud Public Edition Release 2608
   
 ---
 
-### Prerequsite: Bonus Entitlement CBO
+### Prerequisite: Bonus Entitlement CBO
 As a prerequisite, create another Custom Business Object `Bonus Entitlement`. Also refer to [Part IV: Associated Business Objects (Bonus Entitlement with - Plan & Sales Order)](https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/part-iv-associated-business-objects-bonus-entitlement-with-plan-amp-sales/ba-p/13345817).
 
   - Business Object ID: `YY1_BONUSENTITLEMENT`
@@ -128,7 +128,7 @@ IF bonusentitlement-bonusplanid IS INITIAL.
     RETURN.
     ELSE.
 
-    * check for uniqueness
+* check for uniqueness
     SELECT SINGLE @abap_true FROM yy1_bonusentitlement INTO @DATA(rv_exists) WHERE bonusplanid EQ @bonusentitlement-bonusplanid
     AND sap_createddatetime NE @bonusentitlement-sap_createddatetime.
 
@@ -162,9 +162,9 @@ To get to know the SAP Translation Hub service first, you can try it out in SAP 
 <!--border-->
 1. Go to [Software Translation on SAP Business Accelerator Hub](https://api.sap.com/api/translationhubK8S/tryout), provided as part of SAP Translation Hub.
 
-2. Expand the **Try Out** section .
+2. Expand the **Try Out** section.
 
-3. Choose the POST operation **/v3/translate** under **Translate API for V3**.
+3. Choose the POST operation `/v3/translate` under **Translate API for V3**.
 
 4. Switch to **Body** section of **REQUEST**.
 
@@ -182,127 +182,127 @@ To get to know the SAP Translation Hub service first, you can try it out in SAP 
    }
    ```
 
-6. Hit the **Run** button.
+6. Choose **Run**.
 
 7. The **RESPONSE** to the service call will appear.
 
-### Get service end point and API Key
+### Get the service end point and the API Key
 
-To configure the connection to the system and the outbound scenario you will need the service's end point. To retrieve the endpoint, switch to the **Overview** section and open the **Configuration Details**. Use the **SANDBOX URL** as endpoint for this tutorial.
+To configure the connection to the system and the outbound scenario, you need the service's end point. To retrieve the endpoint, switch to the **Overview** section and open the **Configuration Details**. Use the **SANDBOX URL** as endpoint for this tutorial.
 
 ![Service End Point: Request URL in response section](API_Hub_GetServiceEndPoint.png)
 
 To authenticate during a service call later, you will need an API key from the SAP Business Accelerator Hub.
 
-1. Still in Software Translation in SAP Business Accelerator Hub, scroll to top and press **Show API Key**
+1. Still in Software Translation in SAP Business Accelerator Hub, scroll to the top and choose **Show API Key**.
 
     ![Button to show API Key of in SAP Business Accelerator Hub](API_Hub_ShowAPI_Key.png)
-    A pop up opens.
+    A pop-up opens.
 
-2. Press **Copy Key and Close** to save the key to your clipboard.
+2. Choose **Copy Key and Close** to save the key to your clipboard.
 
-    ![Pop Up to Copy API Key](API_Hub_popUp_CopyAPI_Key.png)
+    ![Pop-Up to Copy API Key](API_Hub_popUp_CopyAPI_Key.png)
 
 3. Paste the application key into a text editor for later use.
 
-### Create Communication System for Sandbox
+### Create a communication system for the sandbox
 
-In order to allow communication with the SAP Business Accelerator Hub Sandbox you have to create a communication system for it in your SAP S/4HANA Cloud System.
+In order to allow communication with the SAP Business Accelerator Hub Sandbox, you have to create a communication system for it in your SAP S/4HANA Cloud Public Edition system.
 
-1. Enter your SAP S/4HANA Cloud system's Fiori Launchpad.
+1. Enter your SAP S/4HANA Cloud Public Edition system's SAP Fiori launchpad.
 
-2. Start typing **Communication Systems** in the Launchpad search and open the App from the results.
+2. Start typing **Communication Systems** in the SAP Fiori launchpad search and open the app from the results.
 
     ![Communication Systems application from search results](FLP_searchResult_CS.png)
 
-3. Execute the action to create a **New** Communication System.
+3. Choose **New** to create a new communication system.
 
-4. Enter following Data into the input fields.
+4. Enter the following data into the input fields.
 
     | Field Label    | Field Value               |
     | :------------- | :-------------------------|
     | System ID      | **`SANDBOX_API_SAP_COM`** |
     | System Name    | **`SANDBOX_API_SAP_COM`** |
 
-    ![Pop Up to create New Communication System](CS_NewPopUp.png)
+    ![Pop-Up to create New Communication System](CS_NewPopUp.png)
 
-5. Press **Create**
+5. Choose **Create**.
 
-    The Details screen of the new Communication System opens.
+    The details screen of the new communication system opens.
 
-6. Enter as **Host Name** `sandbox.api.sap.com`, which is the domain part of the service's end point that you got in the previous step.
+6. Enter as **Host Name** `sandbox.api.sap.com`, which is the domain part of the service's end point that you retrieved in the previous step.
 
-7. Scroll down to the **Outbound Users** section and  press the **+** button to add an outbound user.
+7. Scroll down to the **Outbound Users** section and press the **+** button to add an outbound user.
 
-    Select the **Authentication Method** option **`None`** as authentication will be done via the API Key directly in coding.
+    Select the **Authentication Method** option **`None`** as authentication will be done with the API Key directly in the code.
 
-    ![Pop Up to create New Outbound](CS_OutboundUserPopUp.png)
+    ![Pop-Up to create New Outbound](CS_OutboundUserPopUp.png)
 
-8. Press **Create** to finish the outbound user creation. The pop up closes.
+8. Choose **Create** to finish the outbound user creation. The pop-up closes.
 
-9. Press **Save** to finish the communication system creation.
+9. Choose **Save** to finish the communication system creation.
 
-### Create custom communication scenario for outbound service
+### Create a custom communication scenario for the outbound service
 
-Define the external SAP Business Accelerator Hub service as an available Communication Scenario.
+Define the external SAP Business Accelerator Hub service as an available communication scenario.
 
-1. Start typing **Custom Communication Scenario** in the Launchpad search and open the App from the results.
+1. Start typing `Custom Communication Scenario` in the SAP Fiori launchpad search and open the app from the results.
 
     ![Custom Communication Scenario application from search results](FLP_searchResult_CCS.png)
 
-2. Execute the action to create a **New** Custom Communication Scenario.
+2. Choose **New** to create a new custom communication scenario.
 
-    A pop up opens.
+    A pop-up opens.
 
-3. Enter following data into the input fields and press the **New** button
+3. Enter the following data into the input fields and choose **New**.
 
     | Field Label               | Field Value                                                      |
     | :------------------------ | :--------------------------------------------------------------- |
     | Communication Scenario ID | **`SAP_TRANSLATION_HUB`** (prefix `YY1_` is added automatically) |
     | Description               | **`Scenario for SAP Translation Hub`**                           |
 
-    ![Scenario creation pop up](CreateCCS.png)
+    ![Scenario creation pop-up](CreateCCS.png)
 
     The details UI for the scenario opens.
 
-4. Switch to the **Outbound Service** section
+4. Switch to the **Outbound Service** section.
 
     ![Switch to outbound services in scenario maintenance](CCS_addOB_service.png)
 
-5. Press **Add** to start outbound service creation. A pop up opens.
+5. Press **Add** to start outbound service creation. A pop-up opens.
 
-    ![Pop Up to create outbound service](CCS_createOB_service.png)
+    ![Pop-Up to create outbound service](CCS_createOB_service.png)
 
-    Enter following data into the input fields
+    Enter the following data into the input fields.
 
     | Field Label         | Field Value                                                                                                       |
     | :-------------------| :---------------------------------------------------------------------------------------------------------------  |
     | Description         | **`Outbound Service for SAP Translation Hub`**                                                                    |
     | Outbound Service ID | **`OS_SAP_TRANSLATION_HUB`** (prefix `YY1_` and suffix `_REST` are added automatically)                           |
-    | URL Path            | **`/swtranslation/v3/translate`** (service-specific path of the previously obtained SANBOX_URL + request path)    |
+    | URL Path            | **`/swtranslation/v3/translate`** (service-specific path of the previously obtained SANDBOX_URL + request path)    |
 
-6. Press **Create** to finish the outbound service creation.
+6. Choose **Create** to finish the outbound service creation.
 
-7. Another pop up opens and tells that only one instance of this communication scenario per client will be supported. Confirm with **OK**.
-   Both pop ups close.
+7. Another pop-up opens and tells that only one instance of this communication scenario per client will be supported. Confirm with **OK**.
+   Both pop-ups close.
 
-8. Press **Save**.
+8. Choose **Save**.
 
-9. Press **Publish** to finish the custom communication scenario creation.
+9. Choose **Publish** to finish the custom communication scenario creation.
 
 ### Create communication arrangement for outbound service
 
-Create a Communication Arrangement for the scenario you created, using the designated Communication System.
+Create a communication arrangement for the scenario you created, using the designated communication system.
 
-1. Start typing **Communication Arrangements** in the Launchpad search and open the App from the results.
+1. Start typing **Communication Arrangements** in the SAP Fiori launchpad search and open the app from the results.
 
     ![Custom Communication Arrangements application from search results](FLP_searchResult_CA.png)
 
-2. Execute the action to create a **New** Custom Communication Arrangement.
+2. Choose **New** to create a new custom communication arrangement.
 
-    A pop up opens.
+    A pop-up opens.
 
-3. **Select** or **Enter** following data.
+3. **Select** or **Enter** the following data.
 
     | Field Label      | Field Value                                       |
     | :--------------- | :------------------------------------------------ |
@@ -311,47 +311,47 @@ Create a Communication Arrangement for the scenario you created, using the desig
 
 4. Press **Create**.
 
-    ![Communication Creation Pop Up](CA_createPopUp.png)
+    ![Communication Creation Pop-Up](CA_createPopUp.png)
 
-    The pop up closes and the Arrangement's Detail Page opens.
+    The pop-up closes and the arrangement's detail page opens.
 
-5. Select Communication System `SANDBOX_API_SAP_COM`
+5. Select the communication system `SANDBOX_API_SAP_COM`
 
     ![Communication System Selection in Communication Arrangement](CA_SelectSystem.png)
 
-6. Make sure the outbound service for SAP Translation Hub is active and **Save** the Arrangement.
+6. Make sure the outbound service for SAP Translation Hub is active and **Save** the arrangement.
 
 ### Extend custom business object data structure
 
-Add fields to persists feedback at the custom business object `Bonus Entitlement`.
+Add fields to persist feedback at the custom business object `Bonus Entitlement`.
 
-1. Start typing **Custom Business Objects** in the Launchpad search and open the App from the results.
+1. Start typing **Custom Business Objects** in the SAP Fiori launchpad search and open the app from the results.
 
     ![Custom Business Objects application from search results](FLP_search_resultCBO.png)
 
 2. Open the business object `Bonus Entitlement`.
 
-3. Start Edit Mode by executing the **Edit Draft** action.
+3. Choose **Edit Draft**.
 
-4. Switch to **Fields** section.
+4. Switch the **Fields** section.
 
-5. Add following **New** fields
+5. Add the following fields.
 
     | Field Label               | Field Identifier        | Field Type | Field Properties   |
     | :-------------------------| :---------------------- | :----------| :----------------- |
     | **`Feedback`**            | **`Feedback`**          | **`Text`** | Length: **`255`**  |
     | **`Feedback's language`** | **`FeedbacksLanguage`** | **`Text`** | Length: **`2`**    |
-    | **`Feedback in english`** | **`FeedbackInEnglish`** | **`Text`** | Length: **`255`**  |
+    | **`Feedback in English`** | **`FeedbackInEnglish`** | **`Text`** | Length: **`255`**  |
 
 6. **Publish** the business object.
 
 ### Enhance custom business object logic
 
-Now as the business object has just been published, the logic can be enhanced by the translation functionality. ABAP for key users was enhanced by the classes `CL_BLE_HTTP_CLIENT`, `CL_BLE_HTTP_REQUEST` and `CX_BLE_HTTP_EXCEPTION` to enable you to work with HTTP requests.
+Now that the business object has just been published, the logic can be enhanced by the translation functionality. ABAP for Key Users was enhanced by the classes `CL_BLE_HTTP_CLIENT`, `CL_BLE_HTTP_REQUEST` and `CX_BLE_HTTP_EXCEPTION` to enable you to work with HTTP requests.
 
 1. Switch to **Logic** section.
 
-2. Enter the **After Modification** Event Logic and **Edit** the code .
+2. Enter the **After Modification** event logic and **Edit** the code.
 
     ![Enter After Modification logic](CBO_go2AfterModify.png)
 
@@ -361,7 +361,7 @@ Now as the business object has just been published, the logic can be enhanced by
 
     - In the existing code, locate the IF block that checks whether `bonusentitlement-bonusplanid IS INITIAL`, and insert your logic just before the final ENDIF
   
-    - Implement a check if the outbound service is available
+    - Implement a check if the outbound service is available.
 
         ```abap
         * Check if the outbound service is available
@@ -371,7 +371,7 @@ Now as the business object has just been published, the logic can be enhanced by
         ) = abap_true.
         ```
 
-    - Implement creation of HTTP client
+    - Implement the creation of the HTTP client.
 
         ```abap
         * Create HTTP client to access the outbound service
@@ -383,7 +383,7 @@ Now as the business object has just been published, the logic can be enhanced by
 
 4. Build the Request Body String
 
-    Implement the creation of the Request Body.
+    Implement the creation of the request body.
 
     Since the goal is to translate any language other than English into English, the target language is set to English. The source language and the feedback to be translated are retrieved from the relevant fields of the custom business object.
 
@@ -423,9 +423,9 @@ Now as the business object has just been published, the logic can be enhanced by
    DATA(lv_request_body) = lo_json_builder->get_data( )->to_string( ).
    ```
 
-5. Create the HTTP Request
+5. Create the HTTP Request.
 
-    Create the HTTP request and set several properties
+    Create the HTTP request and set several properties.
 
    ```abap
    * Creation of the HTTP request
@@ -437,9 +437,9 @@ Now as the business object has just been published, the logic can be enhanced by
    )->set_content_type( 'application/json; charset=utf-8' ).
    ```
 
-6. Send the Request and Process the Response
+6. Send the request and process the response.
 
-    1. Implement sending the request by the use of the before created HTTP client and receive the response.
+    1. Implement sending the request using the previously created HTTP client and receive the response.
 
         ```abap
         * Send a request and receive a response.
@@ -502,11 +502,11 @@ Now as the business object has just been published, the logic can be enhanced by
         bonusentitlement-feedbackinenglish = ls_response-units[ 1 ]-translations[ 1 ]-value.
         ```
 
-        The response of the service call is translated into a corresponding ABAP structure. With help of the built-in Camel case/Pascal case to underscore transformation the JSON data is adjusted to ABAP requirements.
+        The response of the service call is translated into a corresponding ABAP structure. With the help of the built-in camel case/pascal case to underscore transformation the JSON data is adjusted to ABAP requirements.
 
     5. Implement error handling
 
-        Consider a proper error handling by putting a TRY and CATCH block around the service call logic.
+        Consider proper error handling by putting a `TRY` and `CATCH` block around the service call logic.
 
         ```abap
         TRY.
@@ -528,22 +528,21 @@ Now as the business object has just been published, the logic can be enhanced by
 
 ### Test the application
 
-1. Start typing **Bonus Entitlement** in the Launchpad search and open the App from the results.
+1. Start typing `Bonus Entitlement` in the SAP Fiori launchpad search and open the app from the results.
 
     ![Bonus Entitlements application from search results](FLP_searchResult_BonusEntitlements.png)
 
 2. Open a `Bonus Entitlement` in **Edit** mode.
 
-3. Enter following data
+3. Enter the following data
 
     | Field Label         | Field Value               |
     | :------------------ | :------------------------ |
     | Feedback            | **`Su texto a traducir`** |
     | Feedback's Language | **`es`**                  |
 
-    > Please note that the language code must be entered in lower case to ensure that the service call is successful.
+    > Please note that the language code must be entered in lowercase to ensure that the service call is successful.
 
-4. **Save** the Bonus Entitlement. The translation will get filled.
+4. **Save** the bonus entitlement. The translation will get filled.
 
 ### Test yourself
-
