@@ -8,38 +8,38 @@ author_name: Peter Persiel
 author_profile: https://github.com/peterpersiel
 ---
 <!-- DONE with BGO/100 and BTP Trial -->
-# Connect SAP Business Application Studio and SAP S/4HANA Cloud System
+# Connect SAP Business Application Studio to Your SAP S/4HANA Cloud Public Edition System
 
-<!-- description -->For key user extensibility connect SAP Business Application Studio and an SAP S/4HANA Cloud system using SAML assertion authentication to develop custom UIs.
+<!-- description -->For key user extensibility, connect SAP Business Application Studio and an SAP S/4HANA Cloud Public Edition system using SAML assertion authentication to develop custom UIs.
 
 ## You will learn
 
-- How to create an HTTP destination on SAP Business Technology Platform with SAML assertion authentication to an SAP S/4HANA Cloud system
-- How to create a communication system for an SAP Business Application Studio subaccount in an SAP S/4HANA Cloud system
+- How to create an HTTP destination on SAP Business Technology Platform with SAML assertion authentication to an SAP S/4HANA Cloud Public Edition system
+- How to create a communication system for an SAP Business Application Studio subaccount in an SAP S/4HANA Cloud Public Edition system
 
 ## Prerequisites
 
-- You have an **SAP S/4HANA Cloud system** and a business user with **Communication Management** authorizations (this requires a business role with unrestricted write access containing business catalog `SAP_CORE_BC_COM` ).
+- You have an **SAP S/4HANA Cloud Public Edition system** and a business user with **Communication Management** authorizations (this requires a business role with unrestricted write access containing business catalog `SAP_CORE_BC_COM`).
 - You have an **SAP Business Technology Platform Trial account** or customer account with an SAP Business Application Studio subscription
 - You have set up mutual trust between the SAP BTP subaccount and the Identity Provider, see [Tutorial: Set Up Trust Between SAP Cloud Identity Services and SAP BTP Cloud Foundry Environment](abap-custom-ui-trust-cf)
 
-## Additional Infos
+## Additional information
 
-- If you want to create a custom SAP Fiori app with developer extensibility check out [Develop an SAP Fiori App to Trigger Purchase Requisitions API](https://developers.sap.com/tutorials/group-develop-an-sap-fiori-app-to-trigger-purchase-requisitions-api)
+- If you want to create a custom SAP Fiori app with developer extensibility, check out [Develop an SAP Fiori App to Trigger Purchase Requisitions API](https://developers.sap.com/tutorials/group-develop-an-sap-fiori-app-to-trigger-purchase-requisitions-api)
 - Tutorial last checked for feasibility with SAP S/4HANA Cloud Release 2608
 - Alternatively, see [Integrating SAP Business Application Studio](https://help.sap.com/viewer/0f69f8fb28ac4bf48d2b57b9637e81fa/latest/en-US/22bc724fd51a4aa4a4d1c5854db7e026.html) documentation for this tutorial's content with a customer account.
 
 ---
 
-### Create destination to SAP S/4HANA Cloud system
+### Create a destination to the SAP S/4HANA Cloud Public Edition system
 
-SAP Business Application Studio requires connection information to request custom business object data from your SAP S/4HANA Cloud system and to deploy a UI into this system. That information is stored in the SAP Business Application Studio subaccount as a so-called destination. To create that destination, do the following:
+SAP Business Application Studio requires connection information to request custom business object data from your SAP S/4HANA Cloud Public Edition system and to deploy a UI into this system. That information is stored in the SAP Business Application Studio subaccount as a so-called destination. To create that destination, do the following:
 
 Although this tutorial describes the flow with a trial account, the sequence is the same for a customer account after entering the subaccount of your choice.
 
 1. In your web browser, open the SAP BTP Trial cockpit <https://account.hanatrial.ondemand.com> and **Go To Your Trial Account**, which is a so-called global account.
 
-    ![Enter Global Trial Account ](btp-enter-global-trial-account.png)
+    ![Enter Global Trial Account](btp-enter-global-trial-account.png)
 
 2. On your global account page, select default subaccount `trial`.
 
@@ -59,7 +59,7 @@ Although this tutorial describes the flow with a trial account, the sequence is 
   "destination": {
     "Name": "YOUR_SYSTEMS_ID_SAML_ASSERTION",
     "Type": "HTTP",
-    "Description": "SAML Assertion Destination to SAP S/4HANA Cloud system YOUR_SYSTEMS_ID",
+    "Description": "SAML Assertion Destination to SAP S/4HANA Cloud Public Edition system YOUR_SYSTEMS_ID",
     "URL": "https://my12345-api.s4hana.cloud.sap",
     "ProxyType": "Internet",
     "Authentication": "SAMLAssertion",
@@ -76,20 +76,20 @@ Although this tutorial describes the flow with a trial account, the sequence is 
 }
 ```
 
-You can save the file as a .json file on your machine the simplify the destination creation steps.
+You can save the file as a `.json` file on your machine to simplify the destination creation steps.
 
-6. Create the destination either by uploading the file via **Create → From File** (A) or if you want to input everything manually via **Create → From Scratch** (B).
+6. Create the destination either by uploading the file via **Create > From File** or if you want to input everything manually via **Create > From Scratch**.
 
-7. In case of import (A) adapt the `Name` and `Description` to your needs and provide the mandatory value for `URL` and `Audience` and empty value for `Client Key` as shown below.
+7. In case of import, adapt the `Name` and `Description` to your needs and provide mandatory values for `URL` and `Audience`, and an empty value for `Client Key` as shown below.
 
-    In case of completely manual configuration (B) set the **Main Properties** as shown below.
+    In case of completely manual configuration, set the **Main Properties** as shown below.
 
     |  Field Name       | Value
     |  :--------------- | :-------------
     |  `Name`           | **`YOUR_SYSTEMS_ID_SAML_ASSERTION`**
     |  `Type`           | **`HTTP`**
-    |  `Description`    | **`SAML Assertion Destination to SAP S/4HANA Cloud system YOUR_SYSTEMS_ID`**
-    |  `URL`            | In the SAP S/4HANA Cloud system, navigate to the **Communication Systems** app, click the **Own SAP Cloud System** button, copy the **Host Name** and paste it with prefix `https://`, for example `https://my12345-api.s4hana.cloud.sap`![Own System Host Name in Communication Systems App](s4hc-cs-own-system-host-name.png)
+    |  `Description`    | **`SAML Assertion Destination to SAP S/4HANA Cloud Public Edition system YOUR_SYSTEMS_ID`**
+    |  `URL`            | In the SAP S/4HANA Cloud Public Edition system, navigate to the **Communication Systems** app, click the **Own SAP Cloud System** button, copy the **Host Name** and paste it with prefix `https://`, for example `https://my12345-api.s4hana.cloud.sap`![Own System Host Name in Communication Systems App](s4hc-cs-own-system-host-name.png)
     |  `Proxy Type`     | **`Internet`**
     |  `Authentication` | **`SAMLAssertion`**
 
@@ -100,32 +100,32 @@ You can save the file as a .json file on your machine the simplify the destinati
     |  `AuthnContextClassRef` | **`urn:oasis:names:tc:SAML:2.0:ac:classes:PreviousSession`**                    |&nbsp;
     |  `Audience`             | Copy and paste the `OAuth 2.0 SAML2 Audience` from the **Own SAP Cloud System**.|&nbsp;
     |  `Client Key`           | Check _Set empty_ checkbox                                                      |&nbsp;
-    |  `Name Id Format`       | **`urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress`**                    | If you have set the subject name identifier in the trust configuration to E-Mail, you have to add this property. Refer to [Tutorial: Set Up Trust Between SAP Cloud Identity Services and SAP BTP Cloud Foundry Environment](abap-custom-ui-trust-cf). This also requires the e-mail address to be maintained for SAP S/4HANA Cloud system business users.
+    |  `Name Id Format`       | **`urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress`**                    | If you have set the subject name identifier in the trust configuration to E-Mail, you have to add this property. Refer to [Tutorial: Set Up Trust Between SAP Cloud Identity Services and SAP BTP Cloud Foundry Environment](abap-custom-ui-trust-cf). This also requires the e-mail address to be maintained for SAP S/4HANA Cloud Public Edition system business users.
 
     Select **Add Property** and maintain the following **Additional Properties** and values.
 
     |  Field Name                      | Value                                                        | Remark
     |  :-------------------------------| :----------------------------------------------------------- | :-------------
     |  `HTML5.DynamicDestination`      | **`true`**                                                   |&nbsp;
-    |  `HTML5.Timeout`                 | **`60000`**                                                  | value stated in milliseconds. 60000 equals 1 minute. Required as deployment needs longer than the standard of 30 seconds.
+    |  `HTML5.Timeout`                 | **`60000`**                                                  | Value stated in milliseconds. 60000 equals 1 minute. Required as deployment needs longer than the standard of 30 seconds.
     |  `WebIDEEnabled`                 | **`true`**                                                   |&nbsp;
     |  `WebIDEUsage`                   | **`odata_abap,dev_abap`**                                    |&nbsp;
 
-8. Make sure that the **Use default client trust store** checkbox is ticked in the Client Trust Store configuration.
+8. Make sure that the **Use default client trust store** checkbox is ticked in the **Client Trust Store configuration** section.
 
     ![Configure Destination](btp-destination-configure.png)
 
-9. Click **Save**.
+9. Choose **Save**.
 
-### Download SAP BTP trust certificate
+### Download the SAP BTP trust certificate
 
-On the SAP S/4HANA Cloud system side, you need to allow SAP Business Application Studio to make inbound calls.
+On the SAP S/4HANA Cloud Public Edition system side, you need to allow SAP Business Application Studio to make inbound calls.
 
-To set SAP Business Application Studio as a trusted caller in the SAP S/4HANA Cloud system, you first have to generate a SAML IDP Trust Configuration and thus an active trust certificate in the subaccount. The public part of this certificate is then exported and configured in the SAP S/4HANA Cloud system in the next step.
+To set SAP Business Application Studio as a trusted caller in the SAP S/4HANA Cloud Public Edition system, you first have to generate a SAML IDP Trust Configuration and thus an active trust certificate in the subaccount. The public part of this certificate is then exported and configured in the SAP S/4HANA Cloud Public Edition system in the next step.
 
-To do this, in the **Connectivity → Destination Trust** section, proceed as follows:
+To do this, in the **Connectivity > Destination Trust** section, proceed as follows:
 
-1. If the subaccount does not yet have a SAML Trust configuration for the Destination service, choose **Generate Trust**
+1. If the subaccount does not yet have a SAML Trust configuration for the Destination service, choose **Generate Trust**.
 
     ![Generate Destination Trust](btp-destination-trust-generate.png)
 
@@ -135,21 +135,21 @@ To do this, in the **Connectivity → Destination Trust** section, proceed as fo
 
 The subaccount trust certificate might need to be renewed or rotated after a while. Please refer to [Manage Trust](https://help.sap.com/docs/connectivity/sap-btp-connectivity-cf/set-up-trust-between-systems?version=Cloud) in the SAP BTP Connectivity documentation for more information.
 
-### Create communication system in SAP S/4HANA Cloud system
+### Create a communication system in the SAP S/4HANA Cloud Public Edition system
 
-Regarding the overall trust settings, you will now make your SAP S/4HANA Cloud system trust your SAP Business Technology Platform subaccount.
+Regarding the overall trust settings, you will now make your SAP S/4HANA Cloud Public Edition system trust your SAP BTP subaccount.
 
 ![SAP S/4HANA Cloud trusts SAP Business Technology Platform](trust-s4hc-btp.png)
 
-That enables its SAP Business Application Studio to request data from the SAP S/4HANA Cloud system during Custom UI development and finally to deploy that UI to the SAP S/4HANA Cloud system. Both processes are so called inbound requests to the SAP S/4HANA Cloud system.
+That enables SAP Business Application Studio to request data from the SAP S/4HANA Cloud Public Edition system during custom UI development and finally to deploy that UI to the SAP S/4HANA Cloud Public Edition system. Both processes are so-called inbound requests to the SAP S/4HANA Cloud Public Edition system.
 
 ![Authentication and authorization handling during runtime](trusts-runtime.png)
 
-With the downloaded trust certificate from the SAP Business Application Studio subaccount, you can now maintain it as a communication system and by that as a trusted caller in the SAP S/4HANA Cloud system.
+With the downloaded trust certificate from the SAP Business Application Studio subaccount, you can now maintain it as a communication system and thereby as a trusted caller in the SAP S/4HANA Cloud Public Edition system.
 
-- Log on to your SAP S/4HANA Cloud system with the business user that is authorized for communication management.
+- Log on to your SAP S/4HANA Cloud Public Edition system with the business user that is authorized for communication management.
 
-- Start typing **Communication Systems** in the Launchpad search and open the App from the results.
+- Start typing `Communication Systems` in the SAP Fiori launchpad search and open the app from the results.
 
     ![Communication Systems application from search results](ABAP_FLP_CS_search_result.png)
 
@@ -161,15 +161,15 @@ With the downloaded trust certificate from the SAP Business Application Studio s
 
     ![Create Communication System](s4hc-cs-create.png)
 
-### Configure communication system
+### Configure the communication system
 
-This is how you have to configure the communication system that represents the SAP Business Application subaccount as a trusted caller.
+This is how you have to configure the communication system that represents the SAP Business Application Studio subaccount as a trusted caller.
 
 - Navigate to **General > Technical Data**
 
     ![Navigate to General Technical Data](s4hc-cs-navigate-to-technical-data.png)
 
-- Tick the **Inbound Only** checkbox.
+- Activate **Inbound Only**.
 
     ![Set Communication System as Inbound Only](s4hc-cs-set-inbound-only.png)
 
@@ -181,12 +181,12 @@ This is how you have to configure the communication system that represents the S
 
     ![Upload Certificate to Communication System](s4hc-cs-upload-cert.png)
 
-- Set the **SAML Bearer Issuer** by inserting the CN attribute of the Signing Certificate Subject.
+- Set the **SAML Bearer Issuer** by inserting the CN attribute of the **Signing Certificate Subject**.
 
-    ![Copy and Paste Provider Name ](s4hc-cs-fill-saml-provider-name.png)
+    ![Copy and Paste Provider Name](s4hc-cs-fill-saml-provider-name.png)
 
 - Choose **Save**.
 
-The connection is now set up and you can make use of the OData services of the SAP S/4HANA Cloud system in SAP Business Application Studio.  
+The connection is now set up, and you can make use of the OData services of the SAP S/4HANA Cloud Public Edition system in SAP Business Application Studio.  
 
 ### Test yourself
