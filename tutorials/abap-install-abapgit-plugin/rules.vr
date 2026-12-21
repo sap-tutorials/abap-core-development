@@ -1,0 +1,12 @@
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+Where can you add the abapGit URL?
+
+###Match
+@stored-in-ims
+[ ] work with section
+[ ] details section
+[VALIDATE_2]

@@ -1,0 +1,14 @@
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+You just created a custom ABAP AI application, using the ABAP AI SDK powered by Intelligent Scenario Lifecycle Management framework. 
+Who or what generates the replies to the user queries?
+###Match
+@stored-in-ims
+[ ] A large language model, deployed on SAP AI Core.
+[ ] An SAP call center employee connected.
+[ ] A function module of SAP SAINT.
+[ ] An SAP HANA database chatbot.
+[VALIDATE_4]

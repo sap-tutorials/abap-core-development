@@ -1,0 +1,29 @@
+[VALIDATE_3]
+###Rule
+single-choice
+
+###Question
+Which is the S/4HANA cloud release supported for deployment?
+
+###Match
+@stored-in-ims
+[ ] 1711
+[ ] 1809
+[ ] 1811
+[ ] 1902
+[VALIDATE_3]
+
+[VALIDATE_4]
+###Rule
+multiple-choice
+
+###Question
+What all must be checked before deployment?
+
+###Match
+@stored-in-ims
+[ ] All rule models are activated
+[ ] All rule models are saved
+[ ] All rule models have annotations defined
+[ ] S/4AHANA Cloud system is configured in project properties
+[VALIDATE_4]

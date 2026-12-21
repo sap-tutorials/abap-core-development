@@ -1,0 +1,16 @@
+
+[VALIDATE_4]
+
+###Rule
+single-choice
+
+###Question
+Where can you add the ADT URL?
+
+###Match
+@stored-in-ims
+[ ] work with section
+[ ] details section
+[VALIDATE_4]
+
+

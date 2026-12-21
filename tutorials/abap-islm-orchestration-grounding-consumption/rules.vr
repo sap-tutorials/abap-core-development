@@ -1,0 +1,14 @@
+[VALIDATE_5]
+###Rule
+multiple-choice
+
+###Question
+You are using SAP AI Core orchestration service capabilities including grounding in your custom ABAP AI application. 
+Which of the following statements are correct?
+###Match
+@stored-in-ims
+[ ] Large Language Model (LLM) grounding techniques are applied by the ABAP AI SDK powered by ISLM before the request is sent to SAP AI Core.
+[ ] The application uses the grounding module in SAP AI Core's orchestration service pipeline.
+[ ] The Large Language Model (LLM) request is enriched by dedicated grounding information.
+[ ] Large Language Model (LLM) predictions and responses are more mature and acurate comprared to AI scenarios using pure general-purpose LLM processing.
+[VALIDATE_5]

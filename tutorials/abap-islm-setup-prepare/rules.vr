@@ -1,0 +1,13 @@
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+What is the main purpose of configuring the bgRFC queue in SAP S/4HANA for ISLM?
+###Match
+@stored-in-ims
+[ ] To store AI models locally in SAP S/4HANA
+[ ] To enable asynchronous background processing for reliable communication with SAP AI Core
+[ ] To create OAuth tokens for SAP AI Core authentication
+[ ] To activate business roles in the SAP Fiori Launchpad
+[VALIDATE_5]

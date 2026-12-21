@@ -1,0 +1,14 @@
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+You are using the data masking module in SAP AI Core's Orchestration Service, configured including all available masking
+options. Which of the following statements is true.  
+###Match
+@stored-in-ims
+[ ] The user input is sent to to the large language model unfiltered, and masked at LLM provider site.
+[ ] The user input is filtered, e.g. usernames and passwords are masked before the input is transferred to the large language model.
+[ ] The large language model response is translated to the configured target language.
+[ ] The large language model output is filtered, e.g. removing defamation or hate speech.
+[VALIDATE_5]

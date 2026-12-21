@@ -1,0 +1,13 @@
+[VALIDATE_7]
+###Rule
+single-choice
+
+###Question
+What is a BAdI enhancement implementation?
+
+###Match
+@stored-in-ims
+[ ] An enhancement spot for a specific area
+[ ] A container for all the BAdI implementations for a specific area
+[ ] A specific implementation for a BAdI definition
+[VALIDATE_7]

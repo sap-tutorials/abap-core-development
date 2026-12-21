@@ -1,0 +1,13 @@
+[VALIDATE_12]
+###Rule
+single-choice
+
+###Question
+Why is a Root CA certificate imported into the SAP S/4HANA trust store?
+###Match
+@stored-in-ims
+[ ] To trust the certificate chain of the SAP BTP endpoint
+[ ] To generate OAuth tokens locally
+[ ] To encrypt the service binding credentials
+[ ] To create client certificates automatically
+[VALIDATE_12]
