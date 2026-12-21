@@ -1,0 +1,13 @@
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+Which action updates your solution in the distributed version-control system?
+
+###Match
+@stored-in-ims
+[ ] saving the updated objects in Eclipse
+[ ] releasing the update's transport requests in Eclipse
+[ ] exporting the software component in the Fiori application
+[VALIDATE_5]

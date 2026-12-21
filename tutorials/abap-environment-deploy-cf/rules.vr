@@ -1,0 +1,12 @@
+[VALIDATE_12]
+###Rule
+single-choice
+
+###Question
+Why is a second destination (step 5.7) needed?
+
+###Match
+@stored-in-ims
+[ ] data source system destination
+[ ] deployment target system destination
+[VALIDATE_12]

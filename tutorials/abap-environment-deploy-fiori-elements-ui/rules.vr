@@ -1,0 +1,11 @@
+[VALIDATE_12]
+###Rule
+single-choice
+
+###Question
+Where do you enter your API endpoint of your subaccount?
+###Match
+@stored-in-ims
+[ ] Application Generator
+[ ] Cloud Foundry login details
+[VALIDATE_12]
