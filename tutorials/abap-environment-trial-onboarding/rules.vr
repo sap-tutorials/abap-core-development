@@ -1,0 +1,11 @@
+[VALIDATE_3]
+###Rule
+single-choice
+
+###Question
+Where can you download the service key?
+###Match
+@stored-in-ims
+[ ] in the booster wizard and in my subaccount
+[ ] only in the booster wizard
+[VALIDATE_3]

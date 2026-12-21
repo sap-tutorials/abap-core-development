@@ -1,0 +1,13 @@
+[VALIDATE_12]
+###Rule
+single-choice
+
+###Question
+How can I consume HANA SQL functions, leveraging the factory calendar logic, in CDS?
+
+###Match
+@stored-in-ims
+[ ] Annotation
+[ ] CDS Scalar Function
+[ ] Metadata Extension
+[VALIDATE_12]

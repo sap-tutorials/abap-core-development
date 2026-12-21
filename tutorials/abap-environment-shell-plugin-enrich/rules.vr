@@ -1,0 +1,15 @@
+
+[VALIDATE_10]
+###Rule
+multiple-choice
+
+###Question
+In which file in your SAPUI5 Project do you define the layout with which the user-related information will be displayed in your Plug-in?
+
+###Match
+@stored-in-ims
+[ ] The layout of the user-related data is not defined in the SAPUI5 Project. It is defined in the Service Binding, in the ABAP Developer Tool in Eclipse.
+[ ] In the Fragment View file you created in the View folder.
+[ ] You have no control over how the user-related data is displayed. The layout is pre-defined for any shell plug-in Application.
+[ ] In the i18n.properties file, in the webapp folder.
+[VALIDATE_10]

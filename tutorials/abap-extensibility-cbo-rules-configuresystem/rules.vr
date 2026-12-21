@@ -1,0 +1,14 @@
+[VALIDATE_3]
+###Rule
+single-choice
+
+###Question
+Select the S/4HANA cloud release supported with SAP Cloud Platform Business Rules for direct deployment.
+
+###Match
+@stored-in-ims
+[ ] 1711
+[ ] 1809
+[ ] 1811
+[ ] 1902
+[VALIDATE_3]

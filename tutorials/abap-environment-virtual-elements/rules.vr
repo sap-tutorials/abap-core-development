@@ -1,0 +1,14 @@
+[VALIDATE_1]
+###Rule
+multiple-choice
+
+###Question
+Which are the 2 Interface methods implemented for virtual elements?
+
+###Match
+@stored-in-ims
+[ ] READ_CALCULATION_INFO
+[ ] GET_CALCULATION_INFO
+[ ] CALCULATE
+[ ] CALCULATE_VIRTUAL_ELEM
+[VALIDATE_1]

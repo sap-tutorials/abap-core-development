@@ -1,0 +1,15 @@
+[VALIDATE_3]
+###Rule
+multiple-choice
+
+###Question
+What information do you need to enter in the ABAP class in order to call an RFC or BAPI? Choose all that apply:
+
+###Match
+@stored-in-ims
+[ ] communication scenario
+[ ] communication arrangement
+[ ] communication system
+[ ] outbound service ID
+[ ] destination name
+[VALIDATE_3]
