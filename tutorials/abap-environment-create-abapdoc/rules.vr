@@ -1,0 +1,16 @@
+[VALIDATE_5]
+###Rule
+multiple-choice
+
+###Question
+Which of the following object types can you link to, specifically using the syntax { @link kind:name }
+Choose all that apply.
+
+###Match
+@stored-in-ims
+[ ] Class
+[ ] Constant
+[ ] Interface
+[ ] Method
+[ ] Database table
+[VALIDATE_5]

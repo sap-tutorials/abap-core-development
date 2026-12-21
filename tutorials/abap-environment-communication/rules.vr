@@ -1,0 +1,13 @@
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+Which Communication Scenario do you have to choose for the creation of this Communication Arrangement?
+
+###Match
+@stored-in-ims
+[ ] Communication System
+[ ] SAP_COM_0647
+[ ] Outbound User
+[VALIDATE_4]

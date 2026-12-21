@@ -1,0 +1,14 @@
+[VALIDATE_4]
+###Rule
+multiple-choice
+
+
+###Question
+In this integration scenario, which one is the inbound communication partner, and which one is the outbound?
+
+###Match
+@stored-in-ims
+[ ] SAP S/4HANA Cloud, public edition serves as both the inbound and outbound communication partner, allowing full flexibility to integrate with the SAP BTP, ABAP environment.
+[ ] SAP S/4HANA Cloud, public edition is the inbound communication partner, and SAP BTP, ABAP environment is the outbound communication partner.
+[ ] SAP S/4HANA Cloud, public edition is the outbound communication partner, and SAP BTP, ABAP environment is the inbound communication partner.
+[VALIDATE_4]

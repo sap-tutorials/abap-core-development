@@ -1,0 +1,13 @@
+[VALIDATE_11]
+###Rule
+single-choice
+
+###Question
+When you get a message in the queue in this example?
+
+###Match
+@stored-in-ims
+[ ] By creating a new flight
+[ ] By editing an existing flight
+[ ] By canceling an existing flight
+[VALIDATE_11]

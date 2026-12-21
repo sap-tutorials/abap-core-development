@@ -1,0 +1,15 @@
+[VALIDATE_12]
+###Rule
+single-choice
+
+###Question
+Where can you find the launchpad page and space templates in the Manage Launchpad Pages/Spaces App?
+
+###Match
+@stored-in-ims
+[ ] customer-created tab
+[ ] predefined tab
+[VALIDATE_12]
+
+
+

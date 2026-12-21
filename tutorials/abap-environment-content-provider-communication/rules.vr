@@ -1,0 +1,41 @@
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+Which Communication Scenario do you have to choose for the creation of the Communication Arrangement?
+
+###Match
+@stored-in-ims
+[ ] Communication System
+[ ] SAP_COM_0647
+[ ] Outbound User
+[VALIDATE_4]
+
+[VALIDATE_7]
+###Rule
+single-choice
+
+###Question
+Which Destination is used to fetch the exposed content?
+
+###Match
+@stored-in-ims
+[ ] Design-Time Destination
+[ ] SAP_COM_0647
+[ ] Runtime destination
+[VALIDATE_7]
+
+[VALIDATE_12]
+###Rule
+single-choice
+
+###Question
+Which Role is exposed to the Launchpad Service?
+
+###Match
+@stored-in-ims
+[ ] SAP_BR_ADMINISTRATOR
+[ ] SAP_COM_0647
+[ ] Runtime Destination
+[VALIDATE_12]

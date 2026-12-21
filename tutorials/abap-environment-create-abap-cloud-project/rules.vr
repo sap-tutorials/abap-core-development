@@ -1,0 +1,11 @@
+[VALIDATE_3]
+###Rule
+single-choice
+
+###Question
+Which project do you select?
+###Match
+@stored-in-ims
+[ ] ABAP Cloud Project
+[ ] ABAP Project
+[VALIDATE_3]

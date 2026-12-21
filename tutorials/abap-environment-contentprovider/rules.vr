@@ -1,0 +1,13 @@
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+Which Role is exposed to the Launchpad Service?
+
+###Match
+@stored-in-ims
+[ ] SAP_BR_ADMINISTRATOR
+[ ] SAP_COM_0647
+[ ] Runtime destination
+[VALIDATE_5]

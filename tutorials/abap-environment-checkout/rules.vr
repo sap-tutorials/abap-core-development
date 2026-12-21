@@ -1,0 +1,11 @@
+[VALIDATE_6]
+###Rule
+single-choice
+
+###Question
+What do you need to do in order to see your changes in ABAP Development Tools (ADT)?
+###Match
+@stored-in-ims
+[ ] save and activating.
+[ ] refreshing.
+[VALIDATE_6]
