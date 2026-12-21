@@ -1,0 +1,13 @@
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+Which is the starting point of this generator to generate a custom UI? Choose one answer only.
+
+###Match
+@stored-in-ims
+[ ] Table.
+[ ] Interface CDS view.
+[ ] Projection CDS view.
+[VALIDATE_5]

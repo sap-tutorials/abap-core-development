@@ -1,0 +1,13 @@
+[VALIDATE_11]
+###Rule
+single-choice
+
+###Question
+Which event keyword is used to turn a report into an executable program? Choose one answer only.
+
+###Match
+@stored-in-ims
+[ ] INITIALIZE.
+[ ] START-OF-SELECTION.
+[ ] MAIN.
+[VALIDATE_11]

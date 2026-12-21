@@ -1,0 +1,13 @@
+[VALIDATE_11]
+###Rule
+single-choice
+
+###Question
+Which is the S/4HANA Cloud scenario for communication with SAP Web IDE?
+
+###Match
+@stored-in-ims
+[ ] SAP_CORE_BC_COM
+[ ] SAP_DEV_SYSTEM
+[ ] SAP_COM_0013
+[VALIDATE_11]

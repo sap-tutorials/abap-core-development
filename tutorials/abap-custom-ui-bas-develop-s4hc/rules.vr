@@ -1,0 +1,13 @@
+[VALIDATE_12]
+###Rule
+single-choice
+
+###Question
+Does the app work if you deploy it to another system than the one that was set as data source for development?
+
+###Match
+@stored-in-ims
+[ ] Yes, as long as the chosen data source service is compatibly available in the other system as well, it will work.
+[ ] Yes, it works in any system.
+[ ] No, you have to deploy to the same system your development is based on.
+[VALIDATE_12]

@@ -1,0 +1,13 @@
+[VALIDATE_13]
+###Rule
+single-choice
+
+###Question
+Where do you get the link for your communication system's host name?
+
+###Match
+@stored-in-ims
+[ ] communication system
+[ ] communication arrangement
+[ ] Go to service (SAP Cloud Platform)
+[VALIDATE_13]

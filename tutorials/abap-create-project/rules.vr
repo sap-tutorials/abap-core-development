@@ -1,0 +1,13 @@
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+What is the purpose of an ABAP Project in ADT?
+
+###Match
+@stored-in-ims
+[ ] To provide an overview of all development objects that belong together
+[ ] To provide a connection to a given ABAP system
+[ ] To restrict the system access to a given development team
+[VALIDATE_4]

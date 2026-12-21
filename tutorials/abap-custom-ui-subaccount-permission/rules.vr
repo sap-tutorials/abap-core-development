@@ -1,0 +1,13 @@
+[VALIDATE_8]
+###Rule
+multiple-choice
+
+###Question
+Which roles enable a user to open Web IDE?
+
+###Match
+@stored-in-ims
+[ ] DiDeveloper
+[ ] DiAdministrator
+[ ] DiWEBide
+[VALIDATE_8]

@@ -1,0 +1,13 @@
+[VALIDATE_11]
+###Rule
+single-choice
+
+###Question
+Which of these is correct?
+
+###Match
+@stored-in-ims
+[ ] The daemon doesn't start.
+[ ] The daemon starts but the timer doesn't.
+[ ] The daemon starts and the 'timeout' pop ups appear.
+[VALIDATE_11]
