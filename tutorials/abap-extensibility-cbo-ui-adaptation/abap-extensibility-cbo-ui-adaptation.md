@@ -1,16 +1,18 @@
 ---
 parser: v2
 auto_validation: true
-primary_tag: programming-tool>abap-extensibility
-tags: [ tutorial>beginner, tutorial>license, programming-tool>abap-extensibility, topic>cloud, software-product>sap-s-4hana-cloud ]
+primary_tag: programming-tool>abap-development
+tags: [ tutorial>beginner, tutorial>license, programming-tool>abap-extensibility, enterprise-resource-planning>4hana-cloud, enterprise-resource-planning>4hana-cloud-public-edition ]
 time: 10
 author_name: Peter Persiel
 author_profile: https://github.com/peterpersiel
+testedWith:
+  "SAP S/4HANA Cloud": "2608"
 ---
 <!--DONE with BGO/100 -->
 # Adapt the UI of a Business Object
 
-<!-- description -->Adapt the UI of a business object inside SAP S/4HANA Cloud, shown for the generated UI of a Custom Business Object
+<!-- description -->Adapt the UI of a business object inside SAP S/4HANA Cloud Public Edition, shown for the generated UI of a custom business object.
 
 ## You will learn  
 
@@ -18,29 +20,27 @@ author_profile: https://github.com/peterpersiel
 
 ## Prerequisites  
 
-- **Authorizations:** Your user needs a business role with business catalogs **Extensibility - Custom Business Objects** (ID: `SAP_CORE_BC_EXT_CBO`) and **Extensibility - Key User Adaptation Customizing** (ID: `SAP_CORE_BC_EXT_FLX_CUS_PC`) in your **SAP S/4HANA Cloud** system
+- **Authorizations:** Your user needs a business role with business catalogs `Extensibility - Custom Business Objects` (ID: `SAP_CORE_BC_EXT_CBO`) and `Extensibility - Key User Adaptation Customizing` (ID: `SAP_CORE_BC_EXT_FLX_CUS_PC`) in your SAP S/4HANA Cloud Public Edition system.
 
-## Additional Info
+> In the preceding tutorials, you created a custom business object with a simple data structure and its persistence. Afterwards, you generated a UI for this business object and exposed it as an SAP Fiori launchpad application. As the generated UI only lists all fields of a business object node, adapting the UI might be necessary to improve usability.
 
-- In the preceding tutorials you created a custom business object with a simple data structure and its persistence. Afterwards you generated an UI for this business object and exposed it as a Fiori Launchpad application. As the generated User Interfaces only lists all fields of a business object node, adapting the UI might be necessary to improve usability of it.
-- The **UI Generation** done in a previous tutorial and the **UI Adaptation** shown in this tutorial are so called **In-App Extensibility** features done completely inside a S/4HANA Cloud system. They are key user functionality with limited possibilities. In contrast to UI Generation and Adaptation, a UI with all SAPUI5 options can be developed with **SAP Business Application Studio** (see tutorial group [Create an SAP Fiori App and Deploy it to SAP S/4HANA Cloud](group-create-an-sap-fiori-app-and-deploy-it-to-sap-s-4hana-cloud)).
-- Tutorial last checked for feasibility with SAP S/4HANA Cloud Release 2608
+> **UI Generation** (done in a previous tutorial) and **UI Adaptation** (shown in this tutorial) are so-called **In-App Extensibility** features, done completely inside an SAP S/4HANA Cloud system. They are key user features with limited possibilities. In contrast, a UI with the full SAPUI5 feature set can be developed with **SAP Business Application Studio** (see tutorial group [Create an SAP Fiori App and Deploy it to SAP S/4HANA Cloud](group-create-an-sap-fiori-app-and-deploy-it-to-sap-s-4hana-cloud)).
 
 ## Our Example
 
-A several tutorials spanning example will show extensibility along custom Bonus Management applications.
+An example spanning several tutorials will show extensibility along custom Bonus Management applications. 
 
-In the first parts a Manager wants to define business objects "Bonus Plan" for employees. A Bonus Plan is used to save employee specific rules for bonus entitlement.
+In the first parts, a manager wants to define a business objects Bonus Plan for employees. A Bonus Plan is used to save employee-specific rules for bonus entitlement.
 
 ---
 
 ### Open the UI to be adapted
 
-Start typing **Bonus Plan** in the Launchpad search and open the App from the results.
+Start typing `Bonus Plans` in the SAP Fiori launchpad search and open the app from the results.
 
 ![Bonus Plans application from search results](FLP_search_resultBonusPlans.png)
 
-Press **Go** to get the list of all Bonus Plans. **Open** a bonus plan's detail view by clicking its list item.
+Choose **Go** to get the list of all bonus plans. Open a bonus plan's detail view by selecting its list item.
 
 ![Open Bonus Plan's detail view](UI_openBoDetails.png)
 
@@ -48,14 +48,15 @@ This is the screen that will be adapted.
 
 ![Bonus Plan's detail view before adaptation](UI_BoDetailsBeforeAdaptation.png)
 
-### Switch to Adaptation mode
+### Switch to the adaptation mode
 
-1. Open User Profile via the corresponding application's menu action
+1. Open the user profile via the corresponding application's menu action.
 2. Open the adaptation mode via **Adapt UI**.
 
 ![Open User Settings and Adapt UI](UI_userProfileAdaptUI.png)
 
->**Hint:** If you're using Key User Adaptation for the first time, a message may appear introducing the General UI Adaptation Tour. You can start the tour by selecting `Yes`, or choose `No` to take it later.
+> [!NOTE]
+> If you're using Key User Adaptation for the first time, a message may appear introducing the general UI adaptation tour. You can start the tour by selecting **Yes** or by choosing **No** to take it later.
 
 ### Create a UI group
 
@@ -63,52 +64,52 @@ Editable UI elements can be recognized by getting a border when hovering over th
 
 ![Editable UI element](UI_editableElement.png)
 
-By right clicking onto them you get options to adapt the UI. As these options are partly type dependent you might need to find the right element first to get the option you need.
+By opening the context menu, you get options to adapt the UI. As these options are partly type-dependent, you might need to find the right element first to get the option you need.
 
-**Hover** over the **General Information** area until it gets the border and open the context menu via **Right Click**.
+Hover over the **General Information** area until you see the border, then open the context menu via right-click.
 
 ![Create UI Group](UI_createGroup.png)
 
-**Create Group** and give it the title "Bonus Data".
+Choose **Create Group** and give it the title `Bonus Data`.
 
 ### Move UI elements
 
-Editable fields can simply be dragged and dropped as well. **Drag** the Validity Start Date field.
+Editable fields can simply be dragged and dropped. Drag the **Validity Start Date** field.
 
 ![Movable UI Element](UI_movableElement.png)
 
-**Drop** it to the Bonus Data group.
+Move it to the **Bonus Data** group.
 
 ![Drop dragged UI Element](UI_dropElement.png)
 
-Repeat **Drag & Drop** into Bonus Data group for the fields:
+Repeat drag & drop into the **Bonus Data** group for the fields:
 
-- Validity End Date
-- Target Amount
-- Low Bonus Assignment Factor
-- High Bonus Assignment Factor
-- Low Bonus Percentage
-- High Bonus Percentage
-- Employee ID
-- Employee Name
+- **Validity End Date**
+- **Target Amount**
+- **Low Bonus Assignment Factor**
+- **High Bonus Assignment Factor**
+- **Low Bonus Percentage**
+- **High Bonus Percentage**
+- **Employee ID**
+- **Employee Name**
 
 ### Apply UI changes
 
-Last you make the UI adaptations available to all users in the system.
+Lastly, make the UI adaptations available to all users in the system.
 
-Click the activation button (wand icon).
+Choose the **Activate** button (wand icon).
 
 ![Activate UI changes](UI_activate.png)
 
-In the opening pop up give a name for the new version and **Confirm** that.
+In the opening dialog, give a name for the new version and choose **Confirm**.
 
 ![Give Version name during activation](UI_activateGiveVersionConfirm.png)
 
-Click the Publishing button (truck icon) to make the last activated layout version available to all users in the system.
+Select the **Publishing** button (truck icon) to make the last activated layout version available to all users in the system.
 
 ![Publish UI version](UI_publish.png)
 
-Finally exit adaptation mode (cross icon).
+Finally, exit adaptation mode (cross icon).
 
 ![Exit UI Adaptation mode](UI_exit.png)
 
