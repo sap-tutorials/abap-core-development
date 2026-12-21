@@ -1,0 +1,15 @@
+[VALIDATE_8]
+###Rule
+single-choice
+
+###Question
+Which of the following is
+ not a valid association path? Choose one answer only.
+
+###Match
+@stored-in-ims
+[ ] sepm_sddl_so_invoice_item.product.changed_by
+[ ] sepm_sddl_so_invoice_item.product.dim_unit
+[ ] sepm_sddl_so_invoice_item.product.supplier
+[ ] sepm_sddl_so_invoice_item.product.storage_bins
+[VALIDATE_8]

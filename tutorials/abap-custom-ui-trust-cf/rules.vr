@@ -1,0 +1,13 @@
+[VALIDATE_9]
+###Rule
+multiple-choice
+
+###Question
+What is a synonym for your SAP BTP subaccount in the context of trust configuration?
+
+###Match
+@stored-in-ims
+[ ] Application in SAP Cloud Identity Services
+[ ] Application in SAP S/4HANA Cloud system
+[ ] Communication System in SAP S/4HANA Cloud system
+[VALIDATE_9]

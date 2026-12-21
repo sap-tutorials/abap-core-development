@@ -1,0 +1,15 @@
+[VALIDATE_17]
+###Rule
+single-choice
+
+###Question
+What is the correct syntax to implement the method get_customers_from_db, which returns a result of type ty_table_of_customers?
+
+Select only one option.
+
+###Match
+@stored-in-ims
+[ ] METHODS get_customers_from_db RETURNING VALUE(result) type ty_table_of_customers.
+[ ] METHODS get_customers_from_db EXPORTING (result) type ty_table_of_customers.
+[ ] METHODS get_customers_from_db RETURNING (result) type ty_table_of_customers.
+[VALIDATE_17]

@@ -1,0 +1,13 @@
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+How can you make changes to your development objects without changing a running system?
+
+###Match
+@stored-in-ims
+[ ] Using different software components
+[ ] Using different transport layers
+[ ] Using different application components
+[VALIDATE_4]

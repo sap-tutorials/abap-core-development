@@ -1,0 +1,15 @@
+[VALIDATE_13]
+###Rule
+multiple-choice
+
+###Question
+When specifying the Communication System, what information do you require from the SAP Cloud Connector? Choose all that may apply:
+
+###Match
+
+@stored-in-ims
+[ ] Internal host name
+[ ] Virtual host name
+[ ] IP address
+[ ] SAP Cloud Connector URL
+[VALIDATE_13]

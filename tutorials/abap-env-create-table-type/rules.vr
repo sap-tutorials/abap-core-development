@@ -1,0 +1,14 @@
+[VALIDATE_10]
+###Rule
+multiple-choice
+
+###Question
+Which access type(s) support primary keys defined by key components? Choose all that apply.
+
+###Match
+@stored-in-ims
+[ ] Hashed table
+[ ] Index table
+[ ] Sorted table
+[ ] Standard table
+[VALIDATE_10]
