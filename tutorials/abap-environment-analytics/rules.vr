@@ -1,0 +1,13 @@
+[VALIDATE_20]
+###Rule
+single-choice
+
+###Question
+Where can you create a model or story?
+
+###Match
+@stored-in-ims
+[ ] SAC
+[ ] ADT
+[ ] RAP
+[VALIDATE_20]

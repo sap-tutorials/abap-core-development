@@ -1,0 +1,14 @@
+[VALIDATE_9]
+
+###Rule
+single-choice
+
+###Question
+When creating your communication system, what value should you enter under Host Name?
+
+###Match
+@stored-in-ims
+[ ] Complete path of your inbound service
+[ ] Base URL of your provisioning system
+[ ] Base URL of your client system
+[VALIDATE_9]

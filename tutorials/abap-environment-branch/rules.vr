@@ -1,0 +1,11 @@
+[VALIDATE_6]
+###Rule
+single-choice
+
+###Question
+What do you need to do in order to create a master branch?
+###Match
+@stored-in-ims
+[ ] Create a software component in ADT and pull
+[ ] Create a software component in your SAP Fiori launchpad (ABAP system) and pull
+[VALIDATE_6]

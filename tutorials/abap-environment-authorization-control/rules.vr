@@ -1,0 +1,11 @@
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+Can you add more than one service to a single IAM app?
+###Match
+@stored-in-ims
+[ ] Yes
+[ ] No
+[VALIDATE_4]

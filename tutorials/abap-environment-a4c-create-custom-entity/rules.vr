@@ -1,0 +1,13 @@
+[VALIDATE_8]
+###Rule
+single-choice
+
+###Question
+Which of the following is the correct syntax to create a read request for the entity set PRODUCT ?
+
+###Match
+@stored-in-ims
+[ ] DATA(lo_read_request) = lo_client_proxy->create_resource_for_entity_set( 'PRODUCT' ).
+[ ] DATA(lo_read_request) = lo_client_proxy->create_resource_for_entity_set( 'PRODUCT' )->create_request_for_read( ).
+[ ] DATA(lo_read_request) = lo_client_proxy->create_resource_for_entity_set( )->create_request_for_read( 'PRODUCT' ).
+[VALIDATE_8]

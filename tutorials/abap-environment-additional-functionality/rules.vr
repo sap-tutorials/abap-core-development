@@ -1,0 +1,12 @@
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+Which semantic object can be used for intent navigation in the Custom Business Configurations app?
+###Match
+@stored-in-ims
+[ ] BusinessConfiguration
+[ ] SalesOrder
+[ ] TableChangeLog
+[VALIDATE_4]

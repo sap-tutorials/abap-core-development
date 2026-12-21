@@ -1,0 +1,12 @@
+[VALIDATE_7]
+###Rule
+single-choice
+
+###Question
+Where can you open the Fiori Elements Preview?
+###Match
+@stored-in-ims
+[ ] behavior definition
+[ ] service definition
+[ ] service binding
+[VALIDATE_7]

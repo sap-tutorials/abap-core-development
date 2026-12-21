@@ -1,0 +1,14 @@
+[VALIDATE_11]
+###Rule
+multiple-choice
+
+
+###Question
+What artefacts allows the SAP S/4HANA Cloud, public edition system to trust the SAP BTP ABAP environment system?
+
+###Match
+@stored-in-ims
+[ ] The Inbound Communication User.
+[ ] The signing certificate, which is downloaded from the Communication System in the SAP S/4HANA Cloud, public edition.
+[ ] The signing certificate, which is downloaded from the Communication Arrangement in the SAP BTP ABAP environment.
+[VALIDATE_11]
