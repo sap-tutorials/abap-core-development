@@ -1,0 +1,12 @@
+[VALIDATE_9]
+###Rule
+single-choice
+
+###Question
+How do you enable a function module for remote function call?
+
+###Match
+@stored-in-ims
+[ ] Create a communication scenario based on the function module.
+[ ] Set processing type to 'RFC' and RFC scope to 'From any system' in the properties.
+[VALIDATE_9]

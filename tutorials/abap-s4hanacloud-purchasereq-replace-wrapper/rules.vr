@@ -1,0 +1,13 @@
+[VALIDATE_6]
+###Rule
+multiple-choice
+
+###Question
+Why do you remove the checkPurchaseRequisiton method from the behavior implementation?
+
+###Match
+@stored-in-ims
+[ ] Because the check of the input data is irrelevant when switching to strict(2) mode.
+[ ] Because the check of the input data is not needed when using a released API.
+[ ] Because the check of the input data is done implicitly by the released API.
+[VALIDATE_6]

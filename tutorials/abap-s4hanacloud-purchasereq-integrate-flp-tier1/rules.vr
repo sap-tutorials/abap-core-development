@@ -1,0 +1,13 @@
+[VALIDATE_8]
+###Rule
+single-choice
+
+###Question
+Which transaction is used to run the app from FLP?
+
+###Match
+@stored-in-ims
+[ ] /ui2/flp
+[ ] /ui2/flpcm_cust
+[VALIDATE_8]
+ 

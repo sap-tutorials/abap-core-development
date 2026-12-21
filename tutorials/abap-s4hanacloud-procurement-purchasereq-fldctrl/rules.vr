@@ -1,0 +1,14 @@
+
+[VALIDATE_8]
+###Rule
+single-choice
+
+###Question
+Which BAdIs can be used for developer extensions?
+
+###Match
+@stored-in-ims
+[ ] Any BAdI in the system
+[ ] Your custom BAdI
+[ ] BAdIs released for cloud development only
+[VALIDATE_8]

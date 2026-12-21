@@ -1,0 +1,13 @@
+[VALIDATE_9]
+###Rule
+multiple-choice
+
+###Question
+How can you open the documentation inside ADT?
+
+###Match
+@stored-in-ims
+[ ] Navigating through the project explorer to the documentation
+[ ] Using F2 to open the documentation preview
+[ ] Using CTRL + click to navigating to the documentation
+[VALIDATE_9]

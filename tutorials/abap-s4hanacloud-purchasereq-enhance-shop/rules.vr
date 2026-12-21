@@ -1,0 +1,12 @@
+[VALIDATE_6]
+###Rule
+single-choice
+
+###Question
+Where can you deploy your application?
+
+###Match
+@stored-in-ims
+[ ] Deployment Information
+[ ] Application Information
+[VALIDATE_6]

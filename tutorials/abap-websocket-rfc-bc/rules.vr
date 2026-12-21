@@ -1,0 +1,14 @@
+[VALIDATE_12]
+###Rule
+single-choice
+
+###Question
+Which role does SAP Business Connector play when connecting an on-premise system to a cloud system via WebSocket RFC?
+
+###Match
+@stored-in-ims
+[ ] SAP BC can improve the performance of the RFC call.
+[ ] SAP BC eases the process of connecting to the cloud system.
+[ ] SAP BC is required to connect to the cloud system.
+[ ] All of the above.
+[VALIDATE_12]

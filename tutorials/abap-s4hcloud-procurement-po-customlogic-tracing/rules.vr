@@ -1,0 +1,14 @@
+
+[VALIDATE_6]
+###Rule
+single-choice
+
+###Question
+In which Fiori app do you find all custom implementations that are called during a process?
+
+###Match
+@stored-in-ims
+[ ] Custom Logic Tracing, since this only includes called BAdI implementations
+[ ] Custom Logic
+[ ] Third option
+[VALIDATE_6]

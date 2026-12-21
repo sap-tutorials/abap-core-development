@@ -1,0 +1,13 @@
+[VALIDATE_10]
+###Rule
+multiple-choice
+
+###Question
+How to wrap the testrun parameter of a BAPI?
+
+###Match
+@stored-in-ims
+[ ] Use it for validation purposes and expose it in a check method that is released as part of the wrapper.
+[ ] Expose the testmode parameter as part of a method that wraps the actual BAPI call.
+[ ] Set default value for test mode during the BAPI call.
+[VALIDATE_10]
