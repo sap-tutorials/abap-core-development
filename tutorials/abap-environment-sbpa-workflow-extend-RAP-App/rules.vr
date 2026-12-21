@@ -1,0 +1,12 @@
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+To initialize values of few fields and display on the UI before save, determination should be trigged.
+
+###Match
+@stored-in-ims
+[ ] On Save
+[ ] On Modify
+[VALIDATE_4]

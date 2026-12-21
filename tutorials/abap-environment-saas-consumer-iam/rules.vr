@@ -1,0 +1,15 @@
+
+[VALIDATE_6]
+###Rule
+single-choice
+
+###Question
+Which of the following roles are needed to maintain business configuration data?
+
+###Match
+@stored-in-ims
+[ ] SAP_BR_DEVELOPER
+[ ] SAP_BR_ADMINISTRATOR
+[ ] SAP_BR_BPC_EXPERT
+[ ] All of the above
+[VALIDATE_6]

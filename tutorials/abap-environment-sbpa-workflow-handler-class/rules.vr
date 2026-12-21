@@ -1,0 +1,15 @@
+
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+To mark a class as Workflow Callback Class, add _____________ to the class definition.
+
+
+###Match
+@stored-in-ims
+[ ] Interface if_swf_cpwf_callback
+[ ] RAP Façade call I_CPWF_INST.
+[ ] Both
+[VALIDATE_5]

@@ -1,0 +1,13 @@
+[VALIDATE_6]
+###Rule
+single-choice
+
+###Question
+In the credentials section of the maintain solution app, there can be multiple users maintained. Which of the following roles should such a maintained user have for a successful deployment? 
+###Match
+@stored-in-ims
+[ ] Sub-account Administrator
+[ ] Landscape Portal Administrator
+[ ] Space Developer
+[ ] Org Manager
+[VALIDATE_6]

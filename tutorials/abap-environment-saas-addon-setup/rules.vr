@@ -1,0 +1,15 @@
+
+[VALIDATE_7]
+###Rule
+single-choice
+
+###Question
+Why do we need a technical platform user in the 04 Build/Test space?
+
+###Match
+@stored-in-ims
+[ ] The user has the required authorizations (space developer) to create a service key for an ABAP system
+[ ] The technical user's credentials are used internally during the pipeline build
+[ ] A technical user removes the need to maintain a business user or administrator's credentials for technical tasks
+[ ] All of the above
+[VALIDATE_7]

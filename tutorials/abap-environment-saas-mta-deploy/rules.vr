@@ -1,0 +1,15 @@
+
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+Which command is used to deploy a multi-target application to cloud foundry?
+
+###Match
+@stored-in-ims
+[ ] npm deploy
+[ ] abap deploy
+[ ] cf deploy
+[ ] node deploy
+[VALIDATE_5]

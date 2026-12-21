@@ -1,0 +1,15 @@
+
+[VALIDATE_6]
+###Rule
+multiple-choice
+
+###Question
+Which of the following services are required for SaaS enabling an add-on on SAP BTP, ABAP Environment
+
+###Match
+@stored-in-ims
+[ ] SaaS Registry
+[ ] ABAP Solution
+[ ] XSUAA
+[ ] Workflow
+[VALIDATE_6]

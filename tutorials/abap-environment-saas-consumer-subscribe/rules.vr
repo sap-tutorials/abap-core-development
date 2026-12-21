@@ -1,0 +1,15 @@
+
+[VALIDATE_6]
+###Rule
+multiple-choice
+
+###Question
+Which of the following is true for a consumer subscribing to a SaaS application on SAP BTP, ABAP Environment? Assume tenant mode is set to "multi" and consumer_tenant_limit has the default value
+
+###Match
+@stored-in-ims
+[ ] The first consumer subscription triggers the creation of an ABAP system and tenant in the provider sub-account
+[ ] The first consumer subscription triggers the creation of an ABAP system and tenant in the consumer sub-account
+[ ] The 2nd, 3rd and subsequent subscriptions trigger the creation of a new tenant in the existing ABAP system
+[ ] Each new consumer subscription creates a new ABAP system and costs additional entitlements
+[VALIDATE_6]
