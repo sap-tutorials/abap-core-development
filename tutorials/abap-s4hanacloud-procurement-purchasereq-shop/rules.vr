@@ -1,0 +1,14 @@
+[VALIDATE_6]
+###Rule
+single-choice
+
+###Question
+How can you create transactional UI services?
+
+###Match
+@stored-in-ims
+[ ] Generate it from the data definition
+[ ] Generate it from the service binding
+[ ] Generate it from the database table
+[VALIDATE_6]
+  

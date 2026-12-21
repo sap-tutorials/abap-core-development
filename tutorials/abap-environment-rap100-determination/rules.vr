@@ -1,0 +1,11 @@
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+Where do you define the constants of travel_status?
+###Match
+@stored-in-ims
+[ ] Public section of the LCL_TRAVEL class
+[ ] Private section of the LCL_TRAVEL class
+[VALIDATE_4]

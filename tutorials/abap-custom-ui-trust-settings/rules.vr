@@ -1,0 +1,13 @@
+[VALIDATE_11]
+###Rule
+multiple-choice
+
+###Question
+What are synonyms for your SAP BTP Neo Subaccount in the context of trust configuration?
+
+###Match
+@stored-in-ims
+[ ] Service Provider - which is interested in getting authentication and authorization information from the SAP Cloud Identity Services
+[ ] Application in SAP Cloud Identity Services
+[ ] Application in SAP S/4HANA Cloud system
+[VALIDATE_11]

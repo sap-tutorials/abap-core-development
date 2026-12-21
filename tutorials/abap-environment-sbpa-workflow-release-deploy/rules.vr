@@ -1,0 +1,14 @@
+[VALIDATE_3]
+###Rule
+single-choice
+
+###Question
+Before Calling the Workflow Process from BTP ABAP Environment what action needs to be performed?
+
+###Match
+@stored-in-ims
+[ ] Deploy the process
+[ ] work on the task
+[ ] Monitor the process
+[ ] Run the process
+[VALIDATE_3]

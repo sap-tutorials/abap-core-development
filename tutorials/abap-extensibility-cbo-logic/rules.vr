@@ -1,0 +1,13 @@
+[VALIDATE_7]
+###Rule
+single-choice
+
+###Question
+In which type of custom business object logic are you able to change instance data?
+
+###Match
+@stored-in-ims
+[ ] Determination logic
+[ ] Validation logic
+[ ] Both, Determination and Validation logic
+[VALIDATE_7]

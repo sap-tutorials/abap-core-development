@@ -1,0 +1,12 @@
+[VALIDATE_3]
+###Rule
+single-choice
+
+###Question 
+Can you combine plain text and process content attributes in the subject of a form?
+
+###Match
+@stored-in-ims
+[ ] Yes, of course.
+[ ] No, that is not possible.
+[VALIDATE_3]

@@ -1,0 +1,15 @@
+
+[VALIDATE_9]
+###Rule
+single-choice
+
+###Question
+In which system is the add-on product, that is created during add-on build, installed?
+
+###Match
+@stored-in-ims
+[ ] S/4HANA On-premise system
+[ ] SAP BTP ABAP Environment system of type abap/standard
+[ ] SAP BTP ABAP Environment system of type abap/saas_oem
+[ ] S/4HANA public cloud system
+[VALIDATE_9]

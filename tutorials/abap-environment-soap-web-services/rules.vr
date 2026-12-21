@@ -1,0 +1,11 @@
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+How can you create your destination in the ABAP trial system?
+###Match
+@stored-in-ims
+[ ] via destination service
+[ ] via endpoint URL of WSDL file
+[VALIDATE_5]

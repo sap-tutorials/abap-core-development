@@ -1,0 +1,13 @@
+[VALIDATE_10]
+###Rule
+multiple-choice
+
+###Question
+Which sequences are possible to execute an outbound service?
+
+###Match
+@stored-in-ims
+[ ] Create an HTTP client, build a service request body string, create a service request, send a service request, process the response
+[ ] Build a service request body string, create an HTTP client, create a service request, send a service request, process the response
+[ ] Build a service request body string, create a service request, create an HTTP client, send a service request, process the response
+[VALIDATE_10]

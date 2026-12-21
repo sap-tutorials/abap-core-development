@@ -1,0 +1,17 @@
+
+[VALIDATE_7]
+###Rule
+single-choice
+
+###Question
+Which file format does the OData SCM wizard require?
+
+###Match
+@stored-in-ims
+[ ] json
+[ ] Atom
+[ ] edmx
+[VALIDATE_7]
+
+
+

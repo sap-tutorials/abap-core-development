@@ -1,0 +1,12 @@
+[VALIDATE_12]
+###Rule
+single-choice
+
+###Question
+Where do you define your exposed entities?
+###Match
+@stored-in-ims
+[ ] Service Definition
+[ ] Service Binding
+[ ] Communication Scenario
+[VALIDATE_12]

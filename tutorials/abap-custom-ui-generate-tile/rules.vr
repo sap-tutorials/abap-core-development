@@ -1,0 +1,13 @@
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+What is the required action to make your custom UI5 application visible as a tile in the SAP Fiori launchpad?
+
+###Match
+@stored-in-ims
+[ ] Assign the application directly to a business role
+[ ] Add the application to a business catalog and publish the catalog
+[ ] Restart the SAP Fiori launchpad service
+[VALIDATE_5]

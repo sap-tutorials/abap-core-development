@@ -1,0 +1,16 @@
+
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+When you configure your communication arrangement SAP_COM_0454 inside the SAP BTP ABAP Environment service, which FRUN use cases are configured?
+Only one answer is correct.
+
+###Match
+@stored-in-ims
+[ ] Use case Health Monitoring is configured.
+[ ] Use case Real User Monitoring is configured.
+[ ] Use cases Health Monitoring and Real User Monitoring is configured.
+[ ] The communication arrangement is the technical enablement of the APIs. Each use case needs additional configuration in SAP Focused Run for final configuration.
+[VALIDATE_5]

@@ -1,0 +1,13 @@
+[VALIDATE_3]
+###Rule
+single-choice
+
+###Question
+Which Destination is used to fetch the exposed content?
+
+###Match
+@stored-in-ims
+[ ] Designtime
+[ ] SAP_COM_0647
+[ ] Runtime destination
+[VALIDATE_3]

@@ -1,0 +1,13 @@
+[VALIDATE_15]
+###Rule
+single-choice
+
+###Question
+In which entity do you specify that your service is to be consumed by a SAPUI5 application? Choose one answer only:
+
+###Match
+@stored-in-ims
+[ ] Service Definition
+[ ] Service Consumption Model
+[ ] Service Binding
+[VALIDATE_15]

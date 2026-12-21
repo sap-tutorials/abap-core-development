@@ -1,0 +1,14 @@
+[VALIDATE_7]
+###Rule
+multiple-choice
+
+###Question
+What are the different connection types available while adding a new destination?
+
+###Match
+@stored-in-ims
+[ ] SSL
+[ ] RFC
+[ ] SSH
+[ ] HTTP
+[VALIDATE_7]  

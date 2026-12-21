@@ -1,0 +1,15 @@
+
+[VALIDATE_14]
+###Rule
+single-choice
+
+###Question
+Where do you specify that your OData service is an OData version 2 service for UI?
+
+###Match
+@stored-in-ims
+[ ] Data definition
+[ ] Metadata extension
+[ ] Service definition
+[ ] Service binding
+[VALIDATE_14]

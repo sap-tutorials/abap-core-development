@@ -1,0 +1,12 @@
+[VALIDATE_6]
+###Rule
+single-choice
+
+###Question
+Which user do you need to use in order to create business roles?
+
+###Match
+@stored-in-ims
+[ ] business user
+[ ] administrator
+[VALIDATE_6]

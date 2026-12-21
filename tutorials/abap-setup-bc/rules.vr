@@ -1,0 +1,12 @@
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+Which directory has to be maintained to set up the SAP BC for WebSocket RFC?
+
+###Match
+@stored-in-ims
+[ ] The installation directory.
+[ ] The certificate directory.
+[VALIDATE_5]

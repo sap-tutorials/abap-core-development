@@ -1,0 +1,14 @@
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+Which application provides details of the commit ID used during add-on build 
+
+###Match
+@stored-in-ims
+[ ] Manage Software Components
+[ ] Check Product Version
+[ ] Register Product
+[ ] Operations Dashboard
+[VALIDATE_5]

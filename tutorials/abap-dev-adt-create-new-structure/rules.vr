@@ -1,0 +1,13 @@
+[VALIDATE_7]
+###Rule
+single-choice
+
+###Question
+Which annotation do you use to indicate that a field is a quantity field?
+
+###Match
+@stored-in-ims
+[ ] @Semantics.quantity.Quantity
+[ ] @Semantics.quantity.unitOfMeasure
+[ ] @Semantics.quantity.unitOfMeasurement
+[VALIDATE_7]

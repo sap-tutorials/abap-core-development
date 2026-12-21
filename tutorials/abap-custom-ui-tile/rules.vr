@@ -1,0 +1,13 @@
+[VALIDATE_7]
+###Rule
+single-choice
+
+###Question
+In which UI project file can you configure the tile for your S/4HANA Cloud application?
+
+###Match
+@stored-in-ims
+[ ] Component.js
+[ ] manifest.json
+[ ] neo-app.json
+[VALIDATE_7]

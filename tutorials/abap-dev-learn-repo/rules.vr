@@ -1,0 +1,15 @@
+[VALIDATE_8]
+###Rule
+single-choice
+
+###Question
+Which code fragment below will turn your ABAP program into an executable program?
+Choose the best match and choose "Submit Answer".
+
+###Match
+@stored-in-ims
+[ ] START-OF-SELECTION ... demo=>main( ).
+[ ] START-OF-SELECTION. ... demo=>main( ).
+[ ] INITIALIZATION. ... demo=>main( ).
+[ ] MAIN. demo=>main( ).
+[VALIDATE_8]

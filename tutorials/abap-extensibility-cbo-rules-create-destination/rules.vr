@@ -1,0 +1,29 @@
+[VALIDATE_3]
+###Rule
+single-choice
+
+###Question
+What are different types of Authentication types supported in SAP Cloud Platform Destination service?
+
+###Match
+@stored-in-ims
+[ ] Basic Authentication
+[ ] OAuth
+[ ] SAML
+[ ] LDAP
+[VALIDATE_3]
+
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+What are protocol used to connect to S/4HANA Cloud system?
+
+###Match
+@stored-in-ims
+[ ] HTTP
+[ ] HTTPS
+[ ] FTP
+[ ] DNS
+[VALIDATE_4]

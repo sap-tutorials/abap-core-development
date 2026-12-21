@@ -1,0 +1,14 @@
+[VALIDATE_11]
+###Rule
+single-choice
+
+###Question
+Which of the following entities must have the same name and settings in both systems?
+
+###Match
+@stored-in-ims
+[ ] Provider system
+[ ] Business scenario
+[ ] Profile
+[ ] All of the above
+[VALIDATE_11]

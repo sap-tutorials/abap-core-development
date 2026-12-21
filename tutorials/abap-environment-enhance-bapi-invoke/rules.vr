@@ -1,0 +1,15 @@
+
+[VALIDATE_13]
+###Rule
+single-choice
+
+###Question
+Which of the following is NOT a valid option for a ranges table. (See the SAP and third-party links for help if necessary.)
+
+###Match
+@stored-in-ims
+[ ] EQ
+[ ] NE
+[ ] CP
+[ ] CS
+[VALIDATE_13]

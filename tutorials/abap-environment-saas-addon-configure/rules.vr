@@ -1,0 +1,15 @@
+
+[VALIDATE_7]
+###Rule
+single-choice
+
+###Question
+Why is a technical cloud foundry platform user necessary for add-on build
+
+###Match
+@stored-in-ims
+[ ] The user details are used while creating a service key to logon to systems as part of the add-on build
+[ ] The technical cloud foundry platform user is not necessary
+[ ] The user details are used to get administrator authorizations to access Fiori Apps in ABAP systems
+[ ] The user details are used to access the add-on assembly kit as a service
+[VALIDATE_7]

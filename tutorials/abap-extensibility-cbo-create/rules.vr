@@ -1,0 +1,13 @@
+[VALIDATE_6]
+###Rule
+single-choice
+
+###Question
+Which action creates and updates the database persistence of your custom business object?
+
+###Match
+@stored-in-ims
+[ ] Creation
+[ ] Structure definition
+[ ] Publishing
+[VALIDATE_6]

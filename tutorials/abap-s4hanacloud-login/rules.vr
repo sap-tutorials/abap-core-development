@@ -1,0 +1,14 @@
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+How many option do you have to log into an ABAP system?
+
+###Match
+@stored-in-ims
+[ ] 1 Option: By selecting only ABAP Cloud Project.
+[ ] 1 Option: By selecting only ABAP  Project.
+[ ] 2 Options: By selecting ABAP Cloud Project or ABAP Project.
+[VALIDATE_2]
+ 

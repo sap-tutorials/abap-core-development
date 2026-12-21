@@ -1,0 +1,13 @@
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+Where do you maintain your restrictions?
+
+###Match
+@stored-in-ims
+[ ] Maintain Business Users
+[ ] Maintain Business Roles
+[ ] Maintain Business Catalogs
+[VALIDATE_5]

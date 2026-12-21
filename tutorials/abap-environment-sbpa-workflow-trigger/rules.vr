@@ -1,0 +1,15 @@
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+What kind of Triggers can be used to trigger workflow process from BTP ABAP Environment
+
+###Match
+
+@stored-in-ims
+[ ] Form Trigger
+[ ] Event Trigger
+[ ] API Trigger
+[VALIDATE_4]
+

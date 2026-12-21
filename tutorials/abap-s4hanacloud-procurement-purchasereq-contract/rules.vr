@@ -1,0 +1,13 @@
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+Which of the following is the correct syntax to extract primary key of a RAP business object with late numbering?
+
+###Match
+@stored-in-ims
+[ ] Extract key of
+[ ] Convert key of
+[ ] Create key of
+[VALIDATE_4]

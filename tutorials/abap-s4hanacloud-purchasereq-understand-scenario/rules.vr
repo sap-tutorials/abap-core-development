@@ -1,0 +1,14 @@
+[VALIDATE_5]
+###Rule
+multiple-choice
+
+
+###Question
+Where will you implement the wrapper for an unreleased SAP API in the clean core extensibility model?
+
+###Match
+@stored-in-ims
+[ ] You do not need to implement a wrapper: you can simply release the unreleased SAP API for consumption in ABAP for Cloud Development.
+[ ] In custom wrappers, and you will subsequently release it for consumption in ABAP for Cloud Development.
+[ ] In non released SAP development objects, and you will subsequently release it for consumption in custom wrappers.
+[VALIDATE_5]

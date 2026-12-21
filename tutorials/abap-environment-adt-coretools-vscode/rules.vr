@@ -1,0 +1,48 @@
+[VALIDATE_9]
+###Rule
+multiple-choice
+
+###Question
+What are the 3 options available when you Open the Service Binding?
+
+###Match
+@stored-in-ims
+[ ] Publish/Unpublish
+[ ] Open
+[ ] Activate
+[ ] Preview
+[ ] Run
+[ ] Create a SAP Fiori app
+[VALIDATE_9]
+
+[VALIDATE_13]
+###Rule
+single-choice
+
+###Question
+What is the object type ( table/view )shown in the dependency list while creating test class?
+
+###Match
+@stored-in-ims
+[ ] Table
+[ ] View
+[ ] Structure
+[VALIDATE_13]
+
+[VALIDATE_14]
+###Rule
+single-choice
+
+###Question
+What is the command to create a class using Command Palette?
+
+###Match
+@stored-in-ims
+[ ] ABAP: Create New ABAP Class
+[ ] ABAP: Create New ABAP Object
+[ ] ABAP: Create New ABAP Type
+[VALIDATE_14]
+
+
+
+

@@ -1,0 +1,11 @@
+[VALIDATE_10]
+###Rule
+single-choice
+
+###Question
+Where can you create a portal site?
+###Match
+@stored-in-ims
+[ ] VS Code
+[ ] Launchpad Service
+[VALIDATE_10]

@@ -1,0 +1,12 @@
+[VALIDATE_8]
+###Rule
+single-choice
+
+###Question
+How should the name of your lock object begin?
+###Match
+@stored-in-ims
+[ ] E, like EZLOCKXXX
+[ ] Z, like ZLOCKXXX
+[ ] Y, like YZLOCKXXX
+[VALIDATE_8]

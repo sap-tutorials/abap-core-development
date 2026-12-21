@@ -1,0 +1,14 @@
+[VALIDATE_13]
+###Rule
+single-choice
+
+###Question
+What is the correct syntax to Implement the method `IF_HTTP_SERVICE_EXTENSION~HANDLE_REQUEST`
+so that it returns the current user name (`UNAME`), not the system date. Choose only one option.
+
+###Match
+@stored-in-ims
+[ ] DATA() = CL_ABAP_CONTEXT_INFO=>get_user_formatted_name( user_name )
+[ ] DATA(user_name) = CL_ABAP_CONTEXT_INFO->get_user_formatted_name( );
+[ ] DATA(user_name) = CL_ABAP_CONTEXT_INFO=>get_user_formatted_name( ).
+[VALIDATE_13]

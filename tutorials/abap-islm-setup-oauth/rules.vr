@@ -1,0 +1,13 @@
+[VALIDATE_11]
+###Rule
+single-choice
+
+###Question
+What is the purpose of the service binding created for SAP AI Core in SAP BTP?
+###Match
+@stored-in-ims
+[ ] To deploy AI models directly into SAP S/4HANA
+[ ] To activate SAP AI Launchpad applications
+[ ] To configure background processing in SAP S/4HANA
+[ ] To provide credentials required for connecting SAP S/4HANA to SAP AI Core
+[VALIDATE_11]

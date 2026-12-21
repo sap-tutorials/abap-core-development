@@ -1,0 +1,14 @@
+
+[VALIDATE_9]
+###Rule
+single-choice
+
+###Question
+When creating a communication arrangement for ATC, what information do you need to provide:
+
+###Match
+@stored-in-ims
+[ ] Host name
+[ ] User and password
+[ ] Communication system
+[VALIDATE_9]

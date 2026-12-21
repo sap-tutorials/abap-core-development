@@ -1,0 +1,14 @@
+[VALIDATE_1]
+###Rule
+multiple-choice
+
+
+###Question
+Why do you need to use SAP Cloud Connector? Choose all that apply:
+
+###Match
+@stored-in-ims
+[ ] The protocol you are using is not internet-enabled
+[ ] You should always use SAP Cloud Connector to connect SAP products
+[ ] The data you are accessing is in an on premise system that is behind a firewall while the SAP BTP ABAP Environment resides in SAP BTP
+[VALIDATE_1]

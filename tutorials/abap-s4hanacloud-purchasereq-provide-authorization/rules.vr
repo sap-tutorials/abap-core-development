@@ -1,0 +1,13 @@
+[VALIDATE_7]
+###Rule
+multiple-choice
+
+###Question
+Where do you define authorizations for the `BAPI_PR_CREATE`, in the 'CHECK' case?
+
+###Match
+@stored-in-ims
+[ ] In transaction `SU24`, by adding the needed authorization objects and field values to the service binding.
+[ ] You cannot define authorizations for the `BAPI_PR_CREATE` because it is an unreleased BAPI.
+[ ] In transaction `SU22`, by creating an authorization default variant for the service binding and adding the needed authorization objects and field values.
+[VALIDATE_7]

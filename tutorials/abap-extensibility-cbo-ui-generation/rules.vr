@@ -1,0 +1,14 @@
+[VALIDATE_4]
+###Rule
+multiple-choice
+
+###Question
+Which statements are correct?
+
+###Match
+@stored-in-ims
+[ ] Authorizations for applications are maintained in Business Catalogs
+[ ] Business Catalogs can be assigned directly to Business Users to authorize them for included applications
+[ ] Business Catalogs are assigned to Business Roles
+[ ] Authorizations for applications are given indirectly to Business Users by assigning Business Roles to them
+[VALIDATE_4]

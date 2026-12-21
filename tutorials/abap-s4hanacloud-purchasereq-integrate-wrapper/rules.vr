@@ -1,0 +1,13 @@
+[VALIDATE_8]
+###Rule
+multiple-choice
+
+###Question
+Where is the wrapper called in the RAP Business Object?
+
+###Match
+@stored-in-ims
+[ ] In the new specifically created action of the RAP BO.
+[ ] In the `save_modified` method of the saver class of the RAP BO.
+[ ] In the validation method of the RAP BO.
+[VALIDATE_8]

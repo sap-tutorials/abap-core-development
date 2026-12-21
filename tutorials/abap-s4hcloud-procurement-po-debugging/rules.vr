@@ -1,0 +1,13 @@
+[VALIDATE_10]
+###Rule
+single-choice
+
+###Question
+Is possible to debug a BADI Implementation code in S/4 HANA Cloud?
+
+###Match
+@stored-in-ims
+[ ] With ADT you can start a debugging session and analyze the result of the BADIs on the Frontend Apps,
+[ ] No, you need backend access so this is not possible to S/4 HANA Cloud
+[ ] No, you have to create an incident
+[VALIDATE_10]

@@ -1,0 +1,15 @@
+
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+What does the abbreviation MTA stand for in the context of this tutorial?
+
+###Match
+@stored-in-ims
+[ ] Multi-Tenant application
+[ ] Multi-Target application
+[ ] Multi-Tenant authenticator
+[ ] Multi-Target authenticator
+[VALIDATE_4]

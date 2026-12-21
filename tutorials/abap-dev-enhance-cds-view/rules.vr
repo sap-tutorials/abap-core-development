@@ -1,0 +1,15 @@
+
+
+[VALIDATE_8]
+###Rule
+single-choice
+
+###Question
+In the currency conversion function, how can you change the setting of error handling so that, if there is an error, an exception is thrown. Use the ABAP Keyword Documentation for reference.
+
+###Match
+@stored-in-ims
+[ ] KEEP_UNCONVERTED
+[ ] THROW_EXCEPTION
+[ ] FAIL_ON_ERROR
+[VALIDATE_8]

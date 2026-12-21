@@ -1,0 +1,12 @@
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+Which repository object declares a Service Binding as relevant for Business Configuration?
+###Match
+@stored-in-ims
+[ ] Service Definition
+[ ] Data Definition
+[ ] Business Configuration Maintenance Object
+[VALIDATE_5]

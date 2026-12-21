@@ -1,0 +1,14 @@
+[VALIDATE_9]
+###Rule
+single-choice
+
+###Question
+Which of the following is the correct syntax to create a IDA for the CDS view `Z_Customers` ?
+Choose one answer only.
+
+###Match
+@stored-in-ims
+[ ] cl_salv_gui_table_ida->create_for_cds_view( 'Z_Customers' )->fullscreen( )->display( ).
+[ ] cl_salv_gui_table_ida=>create_for_cds_view( 'z_customers' )->fullscreen( )->display( ).
+[ ] cl_salv_gui_table_ida=>create_for_cds_view( )->fullscreen( )->display( 'z_customers'  ).
+[VALIDATE_9]

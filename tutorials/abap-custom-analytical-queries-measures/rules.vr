@@ -1,0 +1,12 @@
+[VALIDATE_12]
+###Rule
+single-choice
+
+###Question
+Where can you add calculated measures?
+###Match
+@stored-in-ims
+[ ] General
+[ ] Display
+[ ] Filters
+[VALIDATE_12]

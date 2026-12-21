@@ -1,0 +1,13 @@
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+Which Communication Scenario do we use to create Communication Arrangement for Integration with SAP Build Process Automation.
+
+###Match
+@stored-in-ims
+[ ] SAP_COM_0863
+[ ] SAP_COM_0542
+[ ] Both
+[VALIDATE_5]

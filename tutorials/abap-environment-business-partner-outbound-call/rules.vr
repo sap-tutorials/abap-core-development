@@ -1,0 +1,14 @@
+[VALIDATE_9]
+###Rule
+multiple-choice
+
+
+###Question
+Where do you need to upload the Service Metadata File?
+
+###Match
+@stored-in-ims
+[ ] While creating the Service Consumption Model.
+[ ] While creating the Communication Scenario.
+[ ] While creating the Console Application.
+[VALIDATE_9]

@@ -1,0 +1,12 @@
+[VALIDATE_16]
+###Rule
+single-choice
+
+###Question
+Where can you add user input values?
+###Match
+@stored-in-ims
+[ ] Field Selection
+[ ] Display
+[ ] Filters
+[VALIDATE_16]

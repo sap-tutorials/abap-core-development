@@ -1,0 +1,29 @@
+[VALIDATE_1]
+###Rule
+multiple-choice
+
+###Question
+What are different forms of rules possible to build in SAP Cloud Platform Business Rules?
+
+###Match
+@stored-in-ims
+[ ] Formula Rules
+[ ] Decision table
+[ ] Text Rule
+[ ] Flow Rules
+[VALIDATE_1]
+
+[VALIDATE_3]
+###Rule
+multiple-choice
+
+###Question
+What operations are available with decision table?
+
+###Match
+@stored-in-ims
+[ ] Copy Row
+[ ] Paste Row
+[ ] New Row
+[ ] Delete Row
+[VALIDATE_3]

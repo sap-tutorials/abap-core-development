@@ -1,0 +1,27 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+Can custom business object be extended with rules integration in SAP S/4HANA?
+
+###Match
+@stored-in-ims
+[ ] No
+[ ] Yes
+[VALIDATE_1]
+
+[VALIDATE_3]
+###Rule
+single-choice
+
+###Question
+Which ABAP (BRFPlus) utility API is used for rules consumption?
+
+###Match
+@stored-in-ims
+[ ] cl_fdt_factory
+[ ] cl_fdt_function_process
+[ ] cl_fdt_decision_table
+[ ] cl_fdt_brs_processor
+[VALIDATE_3]

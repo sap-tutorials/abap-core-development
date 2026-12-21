@@ -1,0 +1,12 @@
+[VALIDATE_26]
+###Rule
+single-choice
+
+###Question
+Which connection type did you used in the SAP Analytics Cloud?
+###Match
+@stored-in-ims
+[ ] SAP S/4HANA Cloud
+[ ] Direct
+[ ] Tunnel
+[VALIDATE_26]

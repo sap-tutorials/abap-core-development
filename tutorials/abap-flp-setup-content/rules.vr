@@ -1,0 +1,14 @@
+[VALIDATE_3]
+###Rule
+single-choice
+
+###Question
+Write your question here.
+
+###Match
+@stored-in-ims
+[ ] item
+[ ] another item
+[ ] yet another item
+[ ] the actual answer
+[VALIDATE_3]

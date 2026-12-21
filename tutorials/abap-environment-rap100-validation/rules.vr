@@ -1,0 +1,11 @@
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+Is a validation a must in the business object behavior?
+###Match
+@stored-in-ims
+[ ] Yes, you must define a validation.
+[ ] No, a validation is an optional part of the business object behavior.
+[VALIDATE_5]

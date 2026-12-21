@@ -1,0 +1,27 @@
+[VALIDATE_11]
+###Rule
+single-choice
+
+###Question
+When working with ABAP for Cloud Development, what do you use to parse XML into ABAP data (and vice versa)?
+
+###Match
+@stored-in-ims
+[ ] Complex transformations
+[ ] Simple transformations
+[ ] XCO library
+[VALIDATE_11]
+
+[VALIDATE_12]
+###Rule
+single-choice
+
+###Question
+Where is the target host name for an outbound HTTP call maintained?
+
+###Match
+@stored-in-ims
+[ ] Communication Scenario
+[ ] Communication System
+[ ] Communication Arrangement
+[VALIDATE_12]

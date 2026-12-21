@@ -1,0 +1,27 @@
+[VALIDATE_2]
+###Rule
+multiple-choice
+
+###Question
+Which statements apply?
+###Match
+@stored-in-ims
+[ ] With ABAP PaaS you are able to transform your on-premise ABAP extensions to the cloud.
+[ ] With SAP BTP, ABAP environment you are able to use any data base.
+[ ] With ABAP PaaS you are able to modernize and stabilize your custom code.
+[ ] With SAP BTP, ABAP environment you are not allowed to use SAP BTP Services.
+[ ] With SAP BTP, ABAP environment you can enhance the skills of your ABAP team.
+[VALIDATE_2]
+
+
+[VALIDATE_3]
+###Rule
+single-choice
+
+###Question
+How can you access in SAP BTP, ABAP environment business systems?
+###Match
+@stored-in-ims
+[ ] using HTTP services
+[ ] using whitelisted API's
+[VALIDATE_3]

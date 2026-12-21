@@ -1,0 +1,13 @@
+[VALIDATE_26]
+###Rule
+single-choice
+
+###Question
+Which step is needed to get the event data?
+
+###Match
+@stored-in-ims
+[ ] create an inbound binding and subscribe to the queue
+[ ] create an inbound binding
+[ ] create an outbound binding
+[VALIDATE_26]

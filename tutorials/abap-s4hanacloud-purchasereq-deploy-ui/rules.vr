@@ -1,0 +1,12 @@
+[VALIDATE_7]
+###Rule
+single-choice
+
+###Question
+Where can you start the deployment process?
+
+###Match
+@stored-in-ims
+[ ] Application Information
+[ ] Deployment Information
+[VALIDATE_7]

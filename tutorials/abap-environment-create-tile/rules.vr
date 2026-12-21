@@ -1,0 +1,12 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+Where can you define your subaccount entitlements?
+###Match
+@stored-in-ims
+[ ] Recipes
+[ ] Space
+[ ] Subaccount assignment
+[VALIDATE_1]

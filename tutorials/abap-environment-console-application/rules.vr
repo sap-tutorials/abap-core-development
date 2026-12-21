@@ -1,0 +1,10 @@
+[VALIDATE_7]
+###Rule
+regex-substring
+
+###Question
+Write only the write statement with following information: Hello SAP Cloud Platform ABAP Environment!
+
+###Match
+@stored-in-ims
+[VALIDATE_7]

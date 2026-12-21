@@ -1,0 +1,16 @@
+
+
+[VALIDATE_7]
+###Rule
+single-choice
+
+###Question
+Why do we need the asp-middleware component?
+
+###Match
+@stored-in-ims
+[ ] It helps to programmatically start the approuter application
+[ ] It is the middleware between BTP and an ABAP on-premise system
+[ ] It is an optional component and is not necessary for ABAP based multi-tenant SaaS solutions
+[ ] It enhances the approuter to automatically route consumers to their specific ABAP tenants
+[VALIDATE_7]

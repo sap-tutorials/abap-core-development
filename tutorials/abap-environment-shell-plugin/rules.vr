@@ -1,0 +1,13 @@
+[VALIDATE_10]
+###Rule
+multiple-choice
+
+###Question
+Where can you see your custom shell plug-in after deploying the SAPUI5 Application to your SAP BTP ABAP Environment?
+
+###Match
+@stored-in-ims
+[ ] In the Fiori Launchpad of your application, the plug-in can be accessed via a dedicated icon that appears next to your user profile icon.
+[ ] The plug-in is deployed as a separate entity from the SAPUI5 Application, and can be accessed from the SAP BTP Cockpit.
+[ ] In the Fiori Launchpad of your application, the plug-in can be accessed under your user profile icon, in the Settings.
+[VALIDATE_10]

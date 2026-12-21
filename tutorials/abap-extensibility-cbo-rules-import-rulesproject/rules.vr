@@ -1,0 +1,29 @@
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+How do you add system configurations in SAP Cloud Platform Business Rules?
+
+###Match
+@stored-in-ims
+[ ] Manage Rules Application
+[ ] Configure Systems
+[ ] Destination
+[ ] None
+[VALIDATE_4]
+
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+Using which option below will you define the data objects for S/4HANA cloud?
+
+###Match
+@stored-in-ims
+[ ] Create
+[ ] Import
+[ ] Export
+[ ] Transport
+[VALIDATE_5]

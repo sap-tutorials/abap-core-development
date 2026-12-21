@@ -1,0 +1,11 @@
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+Which one is the right path to open the abapGit repository?
+###Match
+@stored-in-ims
+[ ] Selecting the ABAP system > Windows > Perspective > Open Perspective > Other and selecting abapGit Repositories.
+[ ] Selecting the ABAP system > Windows > Show View > Other and selecting abapGit Repositories.
+[VALIDATE_4]

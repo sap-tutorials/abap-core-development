@@ -1,0 +1,15 @@
+
+[VALIDATE_11]
+###Rule
+single-choice
+
+###Question
+Which project-specific debug setting allows you to debug external requests (for example, RFC)?
+
+###Match
+@stored-in-ims
+[ ] User
+[ ] Logon user
+[ ] Terminal ID
+[ ] This project only
+[VALIDATE_11]

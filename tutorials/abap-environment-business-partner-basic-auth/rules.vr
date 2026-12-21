@@ -1,0 +1,14 @@
+[VALIDATE_7]
+###Rule
+multiple-choice
+
+
+###Question
+Where do you need to create an user for inbound communication?
+
+###Match
+@stored-in-ims
+[ ] In your SAP S/4HANA Cloud, public edition.
+[ ] In your SAP BTP, ABAP Environment.
+[ ] You do not need to create a user for inbound communication, as you will only use outbound communication for this scenario.
+[VALIDATE_7]

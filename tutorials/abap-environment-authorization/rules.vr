@@ -1,0 +1,13 @@
+[VALIDATE_10]
+###Rule
+single-choice
+
+###Question
+Where do you add your field values, for example like add, create, change, display etc.?
+
+###Match
+@stored-in-ims
+[ ] authorization object
+[ ] IAM App
+[ ] access control
+[VALIDATE_10]

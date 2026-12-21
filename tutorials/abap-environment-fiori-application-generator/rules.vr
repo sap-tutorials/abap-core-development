@@ -1,0 +1,14 @@
+[VALIDATE_5]
+###Rule
+multiple-choice
+
+###Question
+What are the objects that Quick Fiori Application Generator creates
+
+###Match
+@stored-in-ims
+[ ] Odata service
+[ ] BSP Application
+[ ] CDS View Entities
+[ ] Fiori Launchpad App Descriptor item
+[VALIDATE_5]  

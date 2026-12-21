@@ -1,0 +1,12 @@
+[VALIDATE_6]
+###Rule
+single-choice
+
+###Question
+On which user(s) will the UI Adaptation have effect?
+
+###Match
+@stored-in-ims
+[ ] It's a personalization which will have effect on the executing user only
+[ ] It will be visible to all users in the system using the UI
+[VALIDATE_6]

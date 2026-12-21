@@ -1,0 +1,45 @@
+[VALIDATE_3]
+###Rule
+single-choice
+
+###Question
+Which is the deployable rule model in SAP Cloud Platform Business Rules?
+
+###Match
+@stored-in-ims
+[ ] Project
+[ ] Data Object
+[ ] Ruleset
+[ ] Rule
+[ ] Rule service
+[VALIDATE_3]
+
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+What is the annotation defined in rule service for S/4HANA Cloud system?
+
+###Match
+@stored-in-ims
+[ ] HANA Advanced
+[ ] ABAP on HANA
+[ ] HANA XSC
+[ ] None
+[VALIDATE_4]
+
+[VALIDATE_5]
+###Rule
+multiple-choice
+
+###Question
+Which among the following can be configured in ruleset?
+
+###Match
+@stored-in-ims
+[ ] Vocabulary
+[ ] Rules
+[ ] Rule service
+[ ] Annotations
+[VALIDATE_5]

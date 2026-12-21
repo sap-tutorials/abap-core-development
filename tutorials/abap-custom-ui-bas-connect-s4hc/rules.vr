@@ -1,0 +1,13 @@
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+What enables SAP Business Application Studio to get inbound calls to the S/4HANA Cloud tenant answered successfully?
+
+###Match
+@stored-in-ims
+[ ] Business Catalog SAP_CORE_BC_COM - Communication Management
+[ ] Destination of type SAML Assertion in SAP BTP Subaccount
+[ ] Communication System as SAML Assertion Provider in S/4HANA Cloud tenant
+[VALIDATE_5]

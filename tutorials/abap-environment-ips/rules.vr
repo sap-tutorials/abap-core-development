@@ -1,0 +1,14 @@
+[VALIDATE_10]
+###Rule
+single-choice
+
+###Question
+How many users are needed to let the identity provisioning process run?
+
+###Match
+@stored-in-ims
+[ ] 1 user in the source system only
+[ ] 1 user in the target system only
+[ ] 1 user that is available in both the source system and target system
+[ ] 2 users, 1 in the source system and 1 in the target system
+[VALIDATE_10]

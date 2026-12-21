@@ -1,0 +1,12 @@
+[VALIDATE_13]
+###Rule
+multiple-choice
+
+###Question
+What are the main benefits of AMDPs? Choose all that apply. Check the introductory blog cited above for hints:
+
+###Match
+@stored-in-ims
+[ ] Code pushdown: Calculations executed on the database before retrieval can significantly reduce the runtime of an ABAP program
+[ ] Performing complex calculations
+[VALIDATE_13]

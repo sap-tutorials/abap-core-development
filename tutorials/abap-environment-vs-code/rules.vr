@@ -1,0 +1,11 @@
+[VALIDATE_7]
+###Rule
+single-choice
+
+###Question
+Where can commands be executed in VS Code?
+###Match
+@stored-in-ims
+[ ] Yeoman UI generator
+[ ] Integrated terminal
+[VALIDATE_7]
