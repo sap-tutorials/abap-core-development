@@ -1,0 +1,11 @@
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+Where can you create a new transport request?
+###Match
+@stored-in-ims
+[ ] Export Customizing Transports app
+[ ] Custom Business Configurations app
+[VALIDATE_2]

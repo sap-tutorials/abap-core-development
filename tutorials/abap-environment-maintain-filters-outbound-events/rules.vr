@@ -1,0 +1,16 @@
+
+[VALIDATE_4]
+
+###Rule
+single-choice
+
+###Question
+Which annotation is needed in the abstract entity to make a field filterable?
+
+###Match
+@stored-in-ims
+[ ] @event.context.attribute
+[ ] @event.filter.attribute
+[VALIDATE_4]
+
+

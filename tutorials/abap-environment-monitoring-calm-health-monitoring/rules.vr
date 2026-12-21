@@ -1,0 +1,13 @@
+
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+Should you set up your SAP Cloud ALM service within your SAP BTP account of your ABAP environment?
+
+###Match
+@stored-in-ims
+[ ] Yes. The SAP Cloud ALM service and your ABAP environment have to be in the same account.
+[ ] It depends. The SAP Cloud ALM service monitors complete solutions. If you have multiple BTP accounts you should create a dedicated account for SAP Cloud ALM. If you use one BTP account only, you could also deploy SAP Cloud ALM service within the same account.
+[VALIDATE_2]

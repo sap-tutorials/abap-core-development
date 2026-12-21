@@ -1,0 +1,11 @@
+[VALIDATE_6]
+###Rule
+single-choice
+
+###Question
+What is the shortcut to execute ABAP unit tests?
+###Match
+@stored-in-ims
+[ ] Ctrl+Shift+F10
+[ ] Ctrl+Shift+F12
+[VALIDATE_6]

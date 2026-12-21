@@ -1,0 +1,11 @@
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+Where do you add the early numbering statement?
+###Match
+@stored-in-ims
+[ ] Data definition
+[ ] Behavior definition
+[VALIDATE_4]

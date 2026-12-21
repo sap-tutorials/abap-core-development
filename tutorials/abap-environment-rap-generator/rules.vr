@@ -1,0 +1,14 @@
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+Which of the following statements is true? Choose only one.
+
+###Match
+@stored-in-ims
+[ ] The business service creates all relevant development objects for a RAP service but read-only without transactional behaviors
+[ ] The business service creates all relevant development objects for a RAP service, including create, update, and delete operations
+[ ] The business service creates all relevant development objects for a RAP service, including create, update, and delete operations, and draft support
+[ ] The business service creates all relevant development objects for a RAP service, including create, update, and delete operations, draft support, and basic validation
+[VALIDATE_5]

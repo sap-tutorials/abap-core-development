@@ -1,0 +1,11 @@
+[VALIDATE_7]
+###Rule
+single-choice
+
+###Question
+Where do you define the factory action?
+###Match
+@stored-in-ims
+[ ] Data definition
+[ ] Behavior definition
+[VALIDATE_7]

@@ -1,0 +1,11 @@
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+How can you define a dynamic feature control?
+###Match
+@stored-in-ims
+[ ] ( features : instance )
+[ ] ( features : dynamic )
+[VALIDATE_4]

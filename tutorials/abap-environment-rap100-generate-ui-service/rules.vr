@@ -1,0 +1,11 @@
+[VALIDATE_7]
+###Rule
+single-choice
+
+###Question
+How can you generate transactional UI services?
+###Match
+@stored-in-ims
+[ ] Right-click on the database table and select Generate ABAP Repository Objects.
+[ ] Right-click on the service definition and select Generate ABAP Repository Objects.
+[VALIDATE_7]
