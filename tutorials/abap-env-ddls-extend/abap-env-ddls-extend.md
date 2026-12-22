@@ -16,11 +16,11 @@ author_profile: https://github.com/MatthaeusSchuele
 - You have a license for an SAP S/4HANA or SAP S/4HANA Cloud, private edition release 2025 (both referred to as SAP S/4HANA from now on)
 - You have a user in the system with full development authorizations and business role `SAP_BR_SALES_MANAGER`
 - [You are connected to your SAP S/4HANA system in ABAP Development Tools for Eclipse (ADT)](abap-s4hanacloud-login)
-- You understand the Clean Core Extensibility Guide, see SAP blog [ABAP Extensibility Guide – Clean Core for SAP S/4HANA Cloud - August 2025 Update](https://community.sap.com/t5/technology-blog-posts-by-sap/abap-extensibility-guide-clean-core-for-sap-s-4hana-cloud-august-2025/ba-p/14175399)
+- You understand the Clean Core Extensibility Guide, see the [Clean Core Extensibility White Paper](https://www.sap.com/documents/2024/09/20aece06-d87e-0010-bca6-c68f7e60039b.html)
 - You have set up developer extensibility as described in the official documentation [Set Up Developer Extensibility](https://help.sap.com/docs/ABAP_PLATFORM_NEW/b5670aaaa2364a29935f40b16499972d/31367ef6c3e947059e0d7c1cbfcaae93.html?version=202210.000). In particular: the `ZLOCAL` structure package is available.
-- For productive use, you would develop your data source consumption in a development package below the productive structure package `ZCUSTOM_DEVELOPMENT` (ABAP for Cloud Development Language Version, ABAP Cloud Development) in your SAP S/4HANA system as suggested in the Developer Extensibility guidelines to [Create Structure Package](https://help.sap.com/docs/ABAP_PLATFORM_NEW/b5670aaaa2364a29935f40b16499972d/076bbbf3fe584439938b27f49daa6765.html?version=202210.000). Extensions you would develop in a dedicated development package of software component `HOME` (Standard ABAP Language Version, Custom Wrapper), for instance below structure package `ZAPI_ENABLEMENT`. For the scope of this tutorial, we follow a simplified approach using local development packages `ZMYLOCAL` within structure package `ZLOCAL` and `$TMP` rather than productive packages.
+- For productive use, you would develop your data source consumption in a development package below the productive structure package `ZCUSTOM_DEVELOPMENT` (in language version ABAP for Cloud Development) in your SAP S/4HANA system as suggested in the Developer Extensibility guidelines to [Create Structure Package](https://help.sap.com/docs/ABAP_PLATFORM_NEW/b5670aaaa2364a29935f40b16499972d/076bbbf3fe584439938b27f49daa6765.html?version=202210.000). Extensions you would develop in a dedicated development package of software component `HOME` (ABAP Language Version Standard, custom wrapper), for instance below structure package `ZAPI_ENABLEMENT`. For the scope of this tutorial, we follow a simplified approach using local development packages `ZMYLOCAL` within structure package `ZLOCAL` and `$TMP` rather than productive packages.
 
->We suggest following this tutorial using a [Fully-Activated Appliance](https://blogs.sap.com/2018/12/12/sap-s4hana-fully-activated-appliance-create-your-sap-s4hana-1809-system-in-a-fraction-of-the-usual-setup-time) in SAP Cloud Appliance Library for an easy start without the need for system setup, as the `ZLOCAL` structure package is automatically available.
+>We suggest following this tutorial using a [Fully-Activated Appliance](https://help.sap.com/docs/sap-cloud-appliance-library/documentation/documentation) in SAP Cloud Appliance Library for an easy start without the need for system setup, as the `ZLOCAL` structure package is automatically available.
 
 ## You will learn
 - What are the 3 different ways to extend a data source 
@@ -29,19 +29,19 @@ author_profile: https://github.com/MatthaeusSchuele
 - How to extend a data source which is released for extend (case 2)
 - How to extend a data source that is not released for extend (case 3)
 
-**Additional info**
+**Additional information**
 >Tutorial last updated with SAP S/4HANA release 2025, Fully-Activated Appliance.
 
 ---
 
-### Verify that a Data Source is Usable in Cloud Development
+### Verify that a data Source is usable in ABAP for Cloud Development
 Data sources that you want to use in cloud development (ABAP Cloud Development) need to have API State: Use System-Internally (Contract C1): Use in Cloud Development: Yes. This information can be found in the object's properties in ADT as in this example for data definition `I_SalesOrder`.
 
 ![Released for use in cloud development ADT property](ADT_DDLS_API_State_C1_cloud_dev.png)
 
-See also the documentation: [SAP - ABAP Development Tools: User Guide > Released APIs > Use System-Internally (C1)](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/use-system-internally-c1)
+See also the documentation: [Contract C1: Use System-Internally](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/use-system-internally-c1)
 
-### Read a Data Source in Cloud Development (ABAP Cloud Development)
+### Read a data source in ABAP for Cloud Development
 
 To test the consumption of the data source from ABAP Cloud Development we call it in a `classrun`.
 
@@ -71,7 +71,7 @@ To test the consumption of the data source from ABAP Cloud Development we call i
 
     ![Console Output for data source I_SalesOrder in ADT](ADT_CL_Console_Output_I_SalesOrder.png)
  
-### Check if the Field is Actually Missing
+### Check if the field is actually missing
 
 It can happen that you might not find the database field you're looking for immediately. In this example, we use example field `kdgrp` in data source `I_SalesOrder`:
 
@@ -105,13 +105,13 @@ Once you know the association and name to access the field, the code completion 
  
 If neither an association and/or an alias name exposes the field, you must extend the data source. Be aware that this referencing can happen through a huge hierarchy of data source definitions.
 
-### Identify the Extension Case for a Data Source
+### Identify the extension case for a data source
 
 Find out the best of three ways to extend your data source. The three approaches are sorted from simplest to most complex and should be processed in that order if you want to identify the best approach for a data source you want to extend. For an ideal learning experience, please follow all cases.
 
 A data source can be:
 
-- **Case 1: Key User Data Source Extensible** 
+- **Case 1: Key user data source extensible** 
 
     The simplest case to extend a data source is if it's enabled for data source extensibility within key user extensibility. This is the case if the data source can be found in the **Custom Fields** app > **Data Source Extensions**.
 
@@ -125,9 +125,9 @@ A data source can be:
 
     In this case, the solution is to create a data source extension via key user app directly in ABAP Cloud Development. This will be shown in **Step 5: Case 1 - The Data Source is Key User Data Source Extensible (ABAP Cloud Development)**.
 
-- **Case 2: Released for Extend (C0 contract, but not key user data source extensible)**
+- **Case 2: Released for extend (C0 contract, but not key user data source extensible)**
 
-    If the data source is not enabled for key user data source extensibility, but is released for EXTEND (Contract C0) for use in cloud development or key user apps, then you can add the missing database field to the data source by creating a corresponding extension field from ADT in a Custom Wrapper using classic extensibility. 
+    If the data source is not enabled for key user data source extensibility, but is released for EXTEND (Contract C0) for use in cloud development or key user apps, then you can add the missing database field to the data source by creating a corresponding extension field from ADT in a custom wrapper using classic extensibility. 
 
     You can check if the data source is released for extend at the API state of a data source in ADT - as for `I_SalesOrder`.  
 
@@ -137,12 +137,12 @@ A data source can be:
  
     There, you can see if the data source is released for EXTEND (Contract C0) for use in cloud development or key user apps. If at least one is true, then the data source associates a so-called extension data source. 
     
-    The solution is to create an extension for the extension data source and add this as extension to the actual data source in ADT using classic extensibility. This will be shown in **Step 6: Case 2.1 - The Data Source is Released for Extend (Custom Wrapper)** and following steps for case 2.
+    The solution is to create an extension for the extension data source and add this as extension to the actual data source in ADT using classic extensibility. This will be shown in **Step 6: Case 2.1 - The data Source is released for extend (custom wrapper)** and following steps for case 2.
 
     >If you want to freely browse through data sources released for extend, you can create a repository tree view on released data source objects (see [YouTube video: Repository Trees in ADT. Configure your Project Explorer](https://youtu.be/kAilhfl2_Yg&t=190s)).
-    See also the documentation: [SAP - ABAP Development Tools: User Guide > Released APIs > Extend (C0)](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/extend-c0)
+    See also the documentation: [Contract C0: Extend](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/extend-c0)
 
-- **Case 3: Not Released for Extend (no C0 contract)**
+- **Case 3: Not released for extend (no C0 contract)**
 
     In case the required data source has API State Contract C0: Not Released it's not enabled for extensibility.
 
@@ -150,7 +150,7 @@ A data source can be:
 
     ![Not released for extend ADT property](ADT_DDLS_API_State_C0_not_released.png) 
     
-    In this case, the solution is to create a data source in ADT in a Custom Wrapper that is wrapping the database table and exposing its missing field. Release it for usage in ABAP Cloud Development and create another data source in ABAP Cloud Development, which combines the non-extensible data source with the wrapping one. This way the combining data source can be used instead of the non-extensible one. This will be shown in **Step 9: Case 3.1 - The Data Source is not Released for Extend** and following steps of case 3.
+    In this case, the solution is to create a data source in ADT in a custom wrapper that is wrapping the database table and exposing its missing field. Release it for usage in ABAP Cloud Development and create another data source in ABAP Cloud Development, which combines the non-extensible data source with the wrapping one. This way the combining data source can be used instead of the non-extensible one. This will be shown in **Step 9: Case 3.1 - The Data Source is not Released for Extend** and following steps of case 3.
 
 >Be aware that only read access is recommended for the added field as SAP might have determination and validation logic that changes the field again or bypasses needed checks after you changed it. This means that especially data definitions for transactional processing processing like `R_InspectionLotTP` (`@VDM.viewType #TRANSACTIONAL`) must not be extended at all as their main purpose is to offer the entire business object functionality.
 
@@ -159,19 +159,19 @@ A data source can be:
 >For more information, see also the documentation: [SAP - ABAP RESTful Application Programming Model > Extensibility Architecture Overview](https://help.sap.com/docs/abap-cloud/abap-rap/extensibility-architecture-overview?version=s4_hana)
 
 
-**Wrap-Up**
+**Wrap-up**
 
 If a C1-released SAP Data Source (CDS View) does not include a standard field (delivered by SAP) but is required for ABAP Cloud Development, then you have the following options to add the field (in order of recommendation).
 
 | Characteristic of the data source | Recommended Extension Technique | 
 | -------- | -------- | 
 | The data source is enabled for data source extensibility. You can see this in the Custom Fields app. You cannot see in ADT if the data source is enabled for data source extensibility. | Use the Custom Fields app to create a data source extension in ABAP Cloud Development.
-| The data source is enabled for custom field extensibility. You can see this in ADT on the API State tab: the data source needs to be released for Extend (Contract C0) for use in cloud development or use in key user apps | Extend the extension data source (E_) by creating a view extension and add the missing standard field. In Custom Wrapper, create a view extension for the extensible data source and expose the new field that was added to the "Extension data source (E_)". |
+| The data source is enabled for custom field extensibility. You can see this in ADT on the API State tab: the data source needs to be released for Extend (Contract C0) for use in cloud development or use in key user apps | Extend the extension data source (E_) by creating a view extension and add the missing standard field. In custom wrapper, create a view extension for the extensible data source and expose the new field that was added to the "Extension data source (E_)". |
 The data source is neither enabled for data source nor custom field extensibility   | Create a wrapper for the data source that contains the missing field and release it for usage for ABAP Cloud Development, create a new data source combining the non-extensible data source with the wrapper. |
  
 
 
-### Case 1 - The Data Source is Key User Data Source Extensible (ABAP Cloud Development)
+### Case 1 - The data source is key user data dource extensible (ABAP for Cloud Development)
 
 In this example the data source `I_GLAccountingLineItem` is extended by the company's country code.
 
@@ -179,7 +179,7 @@ In this example the data source `I_GLAccountingLineItem` is extended by the comp
 
 1.	Launch the **Custom Fields** app in the SAP Fiori launchpad.
 
-2.	Switch to tab **Data Source Extensions**.
+2.	Switch to the **Data Source Extensions** tab.
 
 3.	Start creating a new data source extension, search for and choose the data source `I_GLAccountingLineItem`.
 
@@ -193,7 +193,7 @@ In this example the data source `I_GLAccountingLineItem` is extended by the comp
  
 Now, you can make use of this field in read operations with the extended data source.
 
-1.	Enhance the ABAP class from **Read a Data Source in Cloud Development (ABAP Cloud Development)** by a read via data source `I_GLAccountLineItem`
+1.	Enhance the ABAP class from **Read a Data Source in Cloud Development (ABAP Cloud Development)** by a read via data source `I_GLAccountLineItem`.
 
    ```ABAP
    out->write( |\nCase 1 - Key User extensibility on I_GLAccountLineItem + ZZ1_CompanyCountry | ).
@@ -210,12 +210,12 @@ Now, you can make use of this field in read operations with the extended data so
 
     ![Console Output for data source I_GLAccountingLineItem in FLP](ADT_CL_Console_Output_ZZ1_GLA_LineItem.png)
  
-For more information, see also the documentation: [Creating Data Source Extensions](https://help.sap.com/docs/SAP_S4HANA_CLOUD/0f69f8fb28ac4bf48d2b57b9637e81fa/04cc9e89e0214fb3b9ae29e3b5854f4e.html).
+For more information, see [Creating Data Source Extensions](https://help.sap.com/docs/SAP_S4HANA_CLOUD/0f69f8fb28ac4bf48d2b57b9637e81fa/04cc9e89e0214fb3b9ae29e3b5854f4e.html).
 
 
-### Case 2.1 - The Data Source is Released for Extend (Custom Wrapper)
+### Case 2.1 - The data source is released for extend (custom wrapper)
 
-In this example the data source `I_SalesOrder` is extended by `vbak` field `gwldt`.
+In this example, the data source `I_SalesOrder` is extended by `vbak` field `gwldt`.
 
 Remember (see **Step 4: Identify the Extension Case for a Data Source**) that a data definition must not appear in the key user app for data source extensions for this to be the best approach. If it does appear there, follow **Step 5: Case 1 - The Data Source is Key User Data Source Extensible (ABAP Cloud Development)**.
 
@@ -232,9 +232,9 @@ Open `E_SalesDocumentBasic`.
 This extension data source is of `@VDM.viewType #EXTENSION`. It exposes the database table `vbak`. You can choose additional fields from this database to extend the extensible data sources. The extension data source defines the alias `Persistence` for `vbak`.
 
 
-### Case 2.2 - Extend the Extension Data Source
+### Case 2.2 - Extend the extension data source
 
-The first step is to extend the extension data source. This has to be done in a Custom Wrapper as database tables like `vbak` are not released for use in cloud development.
+The first step is to extend the extension data source. This has to be done in a custom wrapper as database tables like `vbak` are not released for use in cloud development.
 
 1.	Open the extension data definition `E_SalesDocumentBasic`.
 
@@ -267,12 +267,12 @@ The first step is to extend the extension data source. This has to be done in a 
 
 5.	Save and activate the data source. Note that this may take a few minutes.
 
-For more information, see also the documentation: [CDS Views Extension](https://help.sap.com/docs/SAP_S4HANA_CLOUD/53b14a3c9f7d4837a9c1f271ee3b24a4/cb7a12b0faf44b41b9fc62e57fec55c5.html)
+For more information, see [CDS Views Extension](https://help.sap.com/docs/SAP_S4HANA_CLOUD/53b14a3c9f7d4837a9c1f271ee3b24a4/cb7a12b0faf44b41b9fc62e57fec55c5.html).
 
 
-### Case 2.3 - Extend the Extensible Data Source
+### Case 2.3 - Extend the extensible data source
 
-Follow the same steps as in **Step 7: Case 2.2 - Extend the Extension Data Source** for the extensible data definition.
+Follow the same steps as in **Step 7: Case 2.2 - Extend the extension data source** for the extensible data definition.
 
 1. Right-click the interface data definition `I_SALESORDER` in the navigation tree and choose **New Data Definition** from its context menu.
 
@@ -324,20 +324,20 @@ Now, data source `I_SalesOrder` will also return the database field.
     ![Console Output for extended data source I_SalesOrder](ADT_CL_Console_Output_I_SalesOrder_extended.png)
 
 
-### Case 3.1 - The Data Source is Not Released for Extend
+### Case 3.1 - The data source is not released for extend
 
 In this example the data source `I_SalesOrderPartner` is missing `vbpa` field `knref`.
 
 Although this data source is not released for Extend (no C0 contract), you can still achieve an extension.
 
-The approach is to wrap the database table in our data source in a Custom Wrapper, expose the missing fields in that data source and release it for system-internal usage (Contract C1) for ABAP Cloud Development. Afterwards, an ABAP Cloud Development data source is created which combines the original data source (missing a field) with the wrapper data source (exposing the missing field). With this, you can use the ABAP Cloud Development data source instead of the original one to get all its fields, adding the one that you've put in the wrapper.
+The approach is to wrap the database table in our data source in a custom wrapper, expose the missing fields in that data source and release it for system-internal usage (Contract C1) for ABAP Cloud Development. Afterwards, an ABAP Cloud Development data source is created which combines the original data source (missing a field) with the wrapper data source (exposing the missing field). With this, you can use the ABAP Cloud Development data source instead of the original one to get all its fields, adding the one that you've put in the wrapper.
 
 ![Solution graph for not extensible data sources](Solution_graph_not_extensible_ddls_NEW.png)
  
 This approach may require an object of type access control for the newly created combining data sources.
 
 
-### Case 3.2 - Create the Database Wrapper (Custom Wrapper)
+### Case 3.2 - Create the database wrapper (custom wrapper)
 
 First, we create the data source that wraps the database table and exposes its missing field.
 
@@ -349,7 +349,7 @@ First, we create the data source that wraps the database table and exposes its m
 
     ![Select View Entity data source template](ADT_DDLS_crt_tmpl_view_entity.png)
  
-3.	Adapt the code of the data source by leaving only the key field `vbeln` and the field `knref` in the list of inserted fields. These two fields are the fields that the wrapper should expose to ABAP Cloud Development. Provide them with the human-readable aliases `SalesDocumentID` and `ZZ1_CustDescrOfPartnerPlant`.
+3.	Adapt the code of the data source by leaving only the key field `vbeln` and the field `knref` in the list of inserted fields. These two fields are the fields that the wrapper should expose to ABAP for Cloud Development. Provide them with the human-readable aliases `SalesDocumentID` and `ZZ1_CustDescrOfPartnerPlant`.
 
     ![ZZ1_W_VBPA data source code](ADT_DDLS_Z_W_VBPA_code.png)
 
@@ -374,49 +374,49 @@ First, we create the data source that wraps the database table and exposes its m
 
 5.	Release the data source.
 
-    Go to **Properties**, open **API State** and add a release contract for system-internal usage (Contract C1) for use in Cloud development. Click **Next >**.
+    Go to **Properties**, open **API State** and add a release contract for system-internal usage (Contract C1) for use in ABAP for Cloud Development. Choose **Next**.
 
     ![C1 release ZZ1_W_VBPA](ADT_DDLS_Z_W_VBPA_API_state_add.png)
     <br><br>
 
     ![Confirm C1 release of ZZ1_W_VBPA](ADT_DDLS_Z_W_VBPA_API_state_confirm.png)
  
-    Continue in the wizard and click **Finish**.
+    Continue in the wizard and choose **Finish**.
 
 
-### Case 3.3 - Create the Combining Data Source (ABAP Cloud Development)
+### Case 3.3 - Create the combining data source (ABAP for Cloud Development)
 
 Next, we create the interface data source for ABAP Cloud Development which combines the original and the wrapping/exposing data source and with that, exposes the fields of both.
 
-1.      Select **New Data Definition** from the context menu of the original data source `I_SalesOrderPartner` that's missing the database field we need. 
+1. Select **New Data Definition** from the context menu of the original data source `I_SalesOrderPartner` that's missing the database field we need. 
 
-2.	    Change the package to `ZMYLOCAL` and give the name `ZZ1_I_SO_PARTNER` and the description `comb I_SO_PARTNER+vbpa wrapper/exposure`. 
+2. Change the package to `ZMYLOCAL` and give the name `ZZ1_I_SO_PARTNER` and the description `comb I_SO_PARTNER+vbpa wrapper/exposure`. 
 
     ![Set Attributes at ZZ1_I_SO_PARTNER creation](ADT_DDLS_Z_I_SO_PARTNER_crt_name_pckg.png)
 
-3.	    Continue in the wizard and choose the template **Define View Entity**.
+3. Continue in the wizard and choose the template **Define View Entity**.
 
     ![Select View Entity data source template](ADT_DDLS_crt_tmpl_view_entity.png)
 
-4.	    Adapt the code of the data source:
+4. Adapt the code of the data source:
 
-    4.1.    As this data source should provide the very same protection as the original data source, change the value of the annotation `@AccessControl.authorizationCheck` from `#NOT_REQUIRED` to `#CHECK`.
+    4.1. As this data source should provide the very same protection as the original data source, change the value of the annotation `@AccessControl.authorizationCheck` from `#NOT_REQUIRED` to `#CHECK`.
 
-    4.2.    Add the association for the original data source.
+    4.2. Add the association for the original data source.
 
    ```ABAP
    association to I_SalesOrderPartner as _I_SO_PARTNER on $projection.SalesOrder = _I_SO_PARTNER.SalesOrder
    ```
 
-    4.3.    Define a second association for the wrapper data source.
+    4.3. Define a second association for the wrapper data source.
 
    ```ABAP
    association to ZZ1_W_VBPA as _vbpa_wrapper on $projection.SalesOrder = _vbpa_wrapper.SalesDocumentID
    ```
 
-    4.4.    Add the additional database field that's exposed via the wrapper: `_vbpa_wrapper.ZZ1_CustDescrOfPartnerPlant`
+    4.4. Add the additional database field that's exposed via the wrapper: `_vbpa_wrapper.ZZ1_CustDescrOfPartnerPlant`
 
-    4.5.    Expose the association alias of the original data source: `_I_SO_PARTNER`
+    4.5. Expose the association alias of the original data source: `_I_SO_PARTNER`
 
     ![ZZ1_I_SO_PARTNER data source code](ADT_DDLS_Z_I_SO_PARTNER_code.png)
  
@@ -450,7 +450,7 @@ Next, we create the interface data source for ABAP Cloud Development which combi
 5.	    Save and activate the data definition.
 
 
-### Case 3.4 - Protect the Combining Data Source
+### Case 3.4 - Protect the combining data source
 
 Since the ABAP Cloud Development data source should provide the very same protection as the original data source, we'll now create an access control for it. This access control will simply inherit the access control from the original data source.
 
@@ -488,7 +488,7 @@ Since the ABAP Cloud Development data source should provide the very same protec
 
 The data source `ZZ1_I_SO_PARTNER` will also return the database field. 
 
-1.	Enhance the ABAP class from **Step 2: Read a Data Source in Cloud Development (ABAP Cloud Development)** by a read via data source `ZZ1_I_SO_PARTNER`
+1. Enhance the ABAP class from **Step 2: Read a Data Source in Cloud Development (ABAP Cloud Development)** by a read via data source `ZZ1_I_SO_PARTNER`
 
    ```ABAP
    out->write( |\nCase 3 - ZZ1_I_SO_PARTNER associating I_SO_PARTNER and exposing Wrapper | ).
@@ -499,7 +499,7 @@ The data source `ZZ1_I_SO_PARTNER` will also return the database field.
    out->write( lt_data_case3 ).
    ```
 
-2.	Run the ABAP class as Application and check if the data is retrieved. The data is retrieved even if the requested new field has no data.
+2. Run the ABAP class as Application and check if the data is retrieved. The data is retrieved even if the requested new field has no data.
 
     ![Console Output for custom interface data source ZZ1_I_SO_PARTNER](ADT_CL_Console_Output_ZZ1_I_SO_PARTNER.png)
  
@@ -509,7 +509,7 @@ If the select statement doesn't return any result row at all, your user may be l
 To retrieve data, assign the necessary authorizations. You can do this by assigning the business role `SAP_BR_SALES_MANAGER`, for example. Alternatively, call the select statement `WITH PRIVILEGED ACCESS`.
 
 
-### Case 3.5 (Optional) - Restrict the Use of the Wrapper
+### Case 3.5 (optional) - Restrict the use of the wrapper
 
 If you want to restrict the use of the wrapper data source, you can protect it with an access control as well.
 
