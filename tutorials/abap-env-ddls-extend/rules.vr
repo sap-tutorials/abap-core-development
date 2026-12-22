@@ -1,3 +1,4 @@
+# @ims-stage: 94095534bf4d624f
 [VALIDATE_14]
 ###Rule
 single-choice
@@ -8,7 +9,7 @@ What is the best way to add a missing field to data definition I_Product?
 ###Match
 @stored-in-ims
 [ ] Create a data source extension from Custom Fields app.
-[x] Create a view extension for data definition and associated E_ data source definition.
+[ ] Create a view extension for data definition and associated E_ data source definition.
 [ ] Create a wrapper in tier 2 and release it.
 [ ] Extension is not recommended as this is a transactional view.
 [VALIDATE_14]
