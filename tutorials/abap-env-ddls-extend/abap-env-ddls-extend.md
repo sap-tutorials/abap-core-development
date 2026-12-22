@@ -179,7 +179,7 @@ In this example the data source `I_GLAccountingLineItem` is extended by the comp
 
 1.	Launch the **Custom Fields** app in the SAP Fiori launchpad.
 
-2.	Switch to tab **Data Source Extensions**.
+2.	Switch to the **Data Source Extensions** tab.
 
 3.	Start creating a new data source extension, search for and choose the data source `I_GLAccountingLineItem`.
 
@@ -210,12 +210,12 @@ Now, you can make use of this field in read operations with the extended data so
 
     ![Console Output for data source I_GLAccountingLineItem in FLP](ADT_CL_Console_Output_ZZ1_GLA_LineItem.png)
  
-For more information, see also the documentation: [Creating Data Source Extensions](https://help.sap.com/docs/SAP_S4HANA_CLOUD/0f69f8fb28ac4bf48d2b57b9637e81fa/04cc9e89e0214fb3b9ae29e3b5854f4e.html).
+For more information, see [Creating Data Source Extensions](https://help.sap.com/docs/SAP_S4HANA_CLOUD/0f69f8fb28ac4bf48d2b57b9637e81fa/04cc9e89e0214fb3b9ae29e3b5854f4e.html).
 
 
 ### Case 2.1 - The data source is released for extend (custom wrapper)
 
-In this example the data source `I_SalesOrder` is extended by `vbak` field `gwldt`.
+In this example, the data source `I_SalesOrder` is extended by `vbak` field `gwldt`.
 
 Remember (see **Step 4: Identify the Extension Case for a Data Source**) that a data definition must not appear in the key user app for data source extensions for this to be the best approach. If it does appear there, follow **Step 5: Case 1 - The Data Source is Key User Data Source Extensible (ABAP Cloud Development)**.
 
@@ -349,7 +349,7 @@ First, we create the data source that wraps the database table and exposes its m
 
     ![Select View Entity data source template](ADT_DDLS_crt_tmpl_view_entity.png)
  
-3.	Adapt the code of the data source by leaving only the key field `vbeln` and the field `knref` in the list of inserted fields. These two fields are the fields that the wrapper should expose to ABAP Cloud Development. Provide them with the human-readable aliases `SalesDocumentID` and `ZZ1_CustDescrOfPartnerPlant`.
+3.	Adapt the code of the data source by leaving only the key field `vbeln` and the field `knref` in the list of inserted fields. These two fields are the fields that the wrapper should expose to ABAP for Cloud Development. Provide them with the human-readable aliases `SalesDocumentID` and `ZZ1_CustDescrOfPartnerPlant`.
 
     ![ZZ1_W_VBPA data source code](ADT_DDLS_Z_W_VBPA_code.png)
 
@@ -374,23 +374,23 @@ First, we create the data source that wraps the database table and exposes its m
 
 5.	Release the data source.
 
-    Go to **Properties**, open **API State** and add a release contract for system-internal usage (Contract C1) for use in Cloud development. Click **Next >**.
+    Go to **Properties**, open **API State** and add a release contract for system-internal usage (Contract C1) for use in ABAP for Cloud Development. Choose **Next**.
 
     ![C1 release ZZ1_W_VBPA](ADT_DDLS_Z_W_VBPA_API_state_add.png)
     <br><br>
 
     ![Confirm C1 release of ZZ1_W_VBPA](ADT_DDLS_Z_W_VBPA_API_state_confirm.png)
  
-    Continue in the wizard and click **Finish**.
+    Continue in the wizard and choose **Finish**.
 
 
 ### Case 3.3 - Create the combining data source (ABAP for Cloud Development)
 
 Next, we create the interface data source for ABAP Cloud Development which combines the original and the wrapping/exposing data source and with that, exposes the fields of both.
 
-1.      Select **New Data Definition** from the context menu of the original data source `I_SalesOrderPartner` that's missing the database field we need. 
+1. Select **New Data Definition** from the context menu of the original data source `I_SalesOrderPartner` that's missing the database field we need. 
 
-2.	    Change the package to `ZMYLOCAL` and give the name `ZZ1_I_SO_PARTNER` and the description `comb I_SO_PARTNER+vbpa wrapper/exposure`. 
+2. Change the package to `ZMYLOCAL` and give the name `ZZ1_I_SO_PARTNER` and the description `comb I_SO_PARTNER+vbpa wrapper/exposure`. 
 
     ![Set Attributes at ZZ1_I_SO_PARTNER creation](ADT_DDLS_Z_I_SO_PARTNER_crt_name_pckg.png)
 
