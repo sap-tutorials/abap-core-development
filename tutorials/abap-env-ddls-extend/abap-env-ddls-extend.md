@@ -18,7 +18,7 @@ author_profile: https://github.com/MatthaeusSchuele
 - [You are connected to your SAP S/4HANA system in ABAP Development Tools for Eclipse (ADT)](abap-s4hanacloud-login)
 - You understand the Clean Core Extensibility Guide, see the [Clean Core Extensibility White Paper](https://www.sap.com/documents/2024/09/20aece06-d87e-0010-bca6-c68f7e60039b.html)
 - You have set up developer extensibility as described in the official documentation [Set Up Developer Extensibility](https://help.sap.com/docs/ABAP_PLATFORM_NEW/b5670aaaa2364a29935f40b16499972d/31367ef6c3e947059e0d7c1cbfcaae93.html?version=202210.000). In particular: the `ZLOCAL` structure package is available.
-- For productive use, you would develop your data source consumption in a development package below the productive structure package `ZCUSTOM_DEVELOPMENT` (ABAP for Cloud Development Language Version, ABAP Cloud Development) in your SAP S/4HANA system as suggested in the Developer Extensibility guidelines to [Create Structure Package](https://help.sap.com/docs/ABAP_PLATFORM_NEW/b5670aaaa2364a29935f40b16499972d/076bbbf3fe584439938b27f49daa6765.html?version=202210.000). Extensions you would develop in a dedicated development package of software component `HOME` (ABAP Language Version Standard, custom wrapper), for instance below structure package `ZAPI_ENABLEMENT`. For the scope of this tutorial, we follow a simplified approach using local development packages `ZMYLOCAL` within structure package `ZLOCAL` and `$TMP` rather than productive packages.
+- For productive use, you would develop your data source consumption in a development package below the productive structure package `ZCUSTOM_DEVELOPMENT` (in language version ABAP for Cloud Development) in your SAP S/4HANA system as suggested in the Developer Extensibility guidelines to [Create Structure Package](https://help.sap.com/docs/ABAP_PLATFORM_NEW/b5670aaaa2364a29935f40b16499972d/076bbbf3fe584439938b27f49daa6765.html?version=202210.000). Extensions you would develop in a dedicated development package of software component `HOME` (ABAP Language Version Standard, custom wrapper), for instance below structure package `ZAPI_ENABLEMENT`. For the scope of this tutorial, we follow a simplified approach using local development packages `ZMYLOCAL` within structure package `ZLOCAL` and `$TMP` rather than productive packages.
 
 >We suggest following this tutorial using a [Fully-Activated Appliance](https://help.sap.com/docs/sap-cloud-appliance-library/documentation/documentation) in SAP Cloud Appliance Library for an easy start without the need for system setup, as the `ZLOCAL` structure package is automatically available.
 
@@ -111,7 +111,7 @@ Find out the best of three ways to extend your data source. The three approaches
 
 A data source can be:
 
-- **Case 1: key user data source extensible** 
+- **Case 1: Key user data source extensible** 
 
     The simplest case to extend a data source is if it's enabled for data source extensibility within key user extensibility. This is the case if the data source can be found in the **Custom Fields** app > **Data Source Extensions**.
 
@@ -125,7 +125,7 @@ A data source can be:
 
     In this case, the solution is to create a data source extension via key user app directly in ABAP Cloud Development. This will be shown in **Step 5: Case 1 - The Data Source is Key User Data Source Extensible (ABAP Cloud Development)**.
 
-- **Case 2: released for extend (C0 contract, but not key user data source extensible)**
+- **Case 2: Released for extend (C0 contract, but not key user data source extensible)**
 
     If the data source is not enabled for key user data source extensibility, but is released for EXTEND (Contract C0) for use in cloud development or key user apps, then you can add the missing database field to the data source by creating a corresponding extension field from ADT in a custom wrapper using classic extensibility. 
 
@@ -137,7 +137,7 @@ A data source can be:
  
     There, you can see if the data source is released for EXTEND (Contract C0) for use in cloud development or key user apps. If at least one is true, then the data source associates a so-called extension data source. 
     
-    The solution is to create an extension for the extension data source and add this as extension to the actual data source in ADT using classic extensibility. This will be shown in **Step 6: Case 2.1 - The Data Source is Released for Extend (custom wrapper)** and following steps for case 2.
+    The solution is to create an extension for the extension data source and add this as extension to the actual data source in ADT using classic extensibility. This will be shown in **Step 6: Case 2.1 - The data Source is released for extend (custom wrapper)** and following steps for case 2.
 
     >If you want to freely browse through data sources released for extend, you can create a repository tree view on released data source objects (see [YouTube video: Repository Trees in ADT. Configure your Project Explorer](https://youtu.be/kAilhfl2_Yg&t=190s)).
     See also the documentation: [Contract C0: Extend](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/extend-c0)
@@ -193,7 +193,7 @@ In this example the data source `I_GLAccountingLineItem` is extended by the comp
  
 Now, you can make use of this field in read operations with the extended data source.
 
-1.	Enhance the ABAP class from **Read a Data Source in Cloud Development (ABAP Cloud Development)** by a read via data source `I_GLAccountLineItem`
+1.	Enhance the ABAP class from **Read a Data Source in Cloud Development (ABAP Cloud Development)** by a read via data source `I_GLAccountLineItem`.
 
    ```ABAP
    out->write( |\nCase 1 - Key User extensibility on I_GLAccountLineItem + ZZ1_CompanyCountry | ).
@@ -267,12 +267,12 @@ The first step is to extend the extension data source. This has to be done in a 
 
 5.	Save and activate the data source. Note that this may take a few minutes.
 
-For more information, see also the documentation: [CDS Views Extension](https://help.sap.com/docs/SAP_S4HANA_CLOUD/53b14a3c9f7d4837a9c1f271ee3b24a4/cb7a12b0faf44b41b9fc62e57fec55c5.html)
+For more information, see [CDS Views Extension](https://help.sap.com/docs/SAP_S4HANA_CLOUD/53b14a3c9f7d4837a9c1f271ee3b24a4/cb7a12b0faf44b41b9fc62e57fec55c5.html).
 
 
 ### Case 2.3 - Extend the extensible data source
 
-Follow the same steps as in **Step 7: Case 2.2 - Extend the Extension Data Source** for the extensible data definition.
+Follow the same steps as in **Step 7: Case 2.2 - Extend the extension data source** for the extensible data definition.
 
 1. Right-click the interface data definition `I_SALESORDER` in the navigation tree and choose **New Data Definition** from its context menu.
 
