@@ -29,19 +29,19 @@ author_profile: https://github.com/MatthaeusSchuele
 - How to extend a data source which is released for extend (case 2)
 - How to extend a data source that is not released for extend (case 3)
 
-**Additional info**
+**Additional information**
 >Tutorial last updated with SAP S/4HANA release 2025, Fully-Activated Appliance.
 
 ---
 
-### Verify that a Data Source is Usable in Cloud Development
+### Verify that a data Source is usable in ABAP for Cloud Development
 Data sources that you want to use in cloud development (ABAP Cloud Development) need to have API State: Use System-Internally (Contract C1): Use in Cloud Development: Yes. This information can be found in the object's properties in ADT as in this example for data definition `I_SalesOrder`.
 
 ![Released for use in cloud development ADT property](ADT_DDLS_API_State_C1_cloud_dev.png)
 
 See also the documentation: [Contract C1: Use System-Internally](https://help.sap.com/docs/abap-cloud/abap-development-tools-user-guide/use-system-internally-c1)
 
-### Read a Data Source in Cloud Development (ABAP Cloud Development)
+### Read a data source in ABAP for Cloud Development
 
 To test the consumption of the data source from ABAP Cloud Development we call it in a `classrun`.
 
@@ -71,7 +71,7 @@ To test the consumption of the data source from ABAP Cloud Development we call i
 
     ![Console Output for data source I_SalesOrder in ADT](ADT_CL_Console_Output_I_SalesOrder.png)
  
-### Check if the Field is Actually Missing
+### Check if the field is actually missing
 
 It can happen that you might not find the database field you're looking for immediately. In this example, we use example field `kdgrp` in data source `I_SalesOrder`:
 
@@ -105,13 +105,13 @@ Once you know the association and name to access the field, the code completion 
  
 If neither an association and/or an alias name exposes the field, you must extend the data source. Be aware that this referencing can happen through a huge hierarchy of data source definitions.
 
-### Identify the Extension Case for a Data Source
+### Identify the extension case for a data source
 
 Find out the best of three ways to extend your data source. The three approaches are sorted from simplest to most complex and should be processed in that order if you want to identify the best approach for a data source you want to extend. For an ideal learning experience, please follow all cases.
 
 A data source can be:
 
-- **Case 1: Key User Data Source Extensible** 
+- **Case 1: key user data source extensible** 
 
     The simplest case to extend a data source is if it's enabled for data source extensibility within key user extensibility. This is the case if the data source can be found in the **Custom Fields** app > **Data Source Extensions**.
 
@@ -125,7 +125,7 @@ A data source can be:
 
     In this case, the solution is to create a data source extension via key user app directly in ABAP Cloud Development. This will be shown in **Step 5: Case 1 - The Data Source is Key User Data Source Extensible (ABAP Cloud Development)**.
 
-- **Case 2: Released for Extend (C0 contract, but not key user data source extensible)**
+- **Case 2: released for extend (C0 contract, but not key user data source extensible)**
 
     If the data source is not enabled for key user data source extensibility, but is released for EXTEND (Contract C0) for use in cloud development or key user apps, then you can add the missing database field to the data source by creating a corresponding extension field from ADT in a Custom Wrapper using classic extensibility. 
 
@@ -159,7 +159,7 @@ A data source can be:
 >For more information, see also the documentation: [SAP - ABAP RESTful Application Programming Model > Extensibility Architecture Overview](https://help.sap.com/docs/abap-cloud/abap-rap/extensibility-architecture-overview?version=s4_hana)
 
 
-**Wrap-Up**
+**Wrap-up**
 
 If a C1-released SAP Data Source (CDS View) does not include a standard field (delivered by SAP) but is required for ABAP Cloud Development, then you have the following options to add the field (in order of recommendation).
 
@@ -171,7 +171,7 @@ The data source is neither enabled for data source nor custom field extensibilit
  
 
 
-### Case 1 - The Data Source is Key User Data Source Extensible (ABAP Cloud Development)
+### Case 1 - The data source is key user data dource extensible (ABAP for Cloud Development)
 
 In this example the data source `I_GLAccountingLineItem` is extended by the company's country code.
 
@@ -213,7 +213,7 @@ Now, you can make use of this field in read operations with the extended data so
 For more information, see also the documentation: [Creating Data Source Extensions](https://help.sap.com/docs/SAP_S4HANA_CLOUD/0f69f8fb28ac4bf48d2b57b9637e81fa/04cc9e89e0214fb3b9ae29e3b5854f4e.html).
 
 
-### Case 2.1 - The Data Source is Released for Extend (Custom Wrapper)
+### Case 2.1 - The data source is released for extend (custom wrapper)
 
 In this example the data source `I_SalesOrder` is extended by `vbak` field `gwldt`.
 
@@ -232,7 +232,7 @@ Open `E_SalesDocumentBasic`.
 This extension data source is of `@VDM.viewType #EXTENSION`. It exposes the database table `vbak`. You can choose additional fields from this database to extend the extensible data sources. The extension data source defines the alias `Persistence` for `vbak`.
 
 
-### Case 2.2 - Extend the Extension Data Source
+### Case 2.2 - Extend the extension data source
 
 The first step is to extend the extension data source. This has to be done in a Custom Wrapper as database tables like `vbak` are not released for use in cloud development.
 
@@ -270,7 +270,7 @@ The first step is to extend the extension data source. This has to be done in a 
 For more information, see also the documentation: [CDS Views Extension](https://help.sap.com/docs/SAP_S4HANA_CLOUD/53b14a3c9f7d4837a9c1f271ee3b24a4/cb7a12b0faf44b41b9fc62e57fec55c5.html)
 
 
-### Case 2.3 - Extend the Extensible Data Source
+### Case 2.3 - Extend the extensible data source
 
 Follow the same steps as in **Step 7: Case 2.2 - Extend the Extension Data Source** for the extensible data definition.
 
@@ -324,7 +324,7 @@ Now, data source `I_SalesOrder` will also return the database field.
     ![Console Output for extended data source I_SalesOrder](ADT_CL_Console_Output_I_SalesOrder_extended.png)
 
 
-### Case 3.1 - The Data Source is Not Released for Extend
+### Case 3.1 - The data source is not released for extend
 
 In this example the data source `I_SalesOrderPartner` is missing `vbpa` field `knref`.
 
@@ -337,7 +337,7 @@ The approach is to wrap the database table in our data source in a Custom Wrappe
 This approach may require an object of type access control for the newly created combining data sources.
 
 
-### Case 3.2 - Create the Database Wrapper (Custom Wrapper)
+### Case 3.2 - Create the database wrapper (custom wrapper)
 
 First, we create the data source that wraps the database table and exposes its missing field.
 
@@ -384,7 +384,7 @@ First, we create the data source that wraps the database table and exposes its m
     Continue in the wizard and click **Finish**.
 
 
-### Case 3.3 - Create the Combining Data Source (ABAP Cloud Development)
+### Case 3.3 - Create the combining data source (ABAP for Cloud Development)
 
 Next, we create the interface data source for ABAP Cloud Development which combines the original and the wrapping/exposing data source and with that, exposes the fields of both.
 
@@ -450,7 +450,7 @@ Next, we create the interface data source for ABAP Cloud Development which combi
 5.	    Save and activate the data definition.
 
 
-### Case 3.4 - Protect the Combining Data Source
+### Case 3.4 - Protect the combining data source
 
 Since the ABAP Cloud Development data source should provide the very same protection as the original data source, we'll now create an access control for it. This access control will simply inherit the access control from the original data source.
 
@@ -509,7 +509,7 @@ If the select statement doesn't return any result row at all, your user may be l
 To retrieve data, assign the necessary authorizations. You can do this by assigning the business role `SAP_BR_SALES_MANAGER`, for example. Alternatively, call the select statement `WITH PRIVILEGED ACCESS`.
 
 
-### Case 3.5 (Optional) - Restrict the Use of the Wrapper
+### Case 3.5 (optional) - Restrict the use of the wrapper
 
 If you want to restrict the use of the wrapper data source, you can protect it with an access control as well.
 
