@@ -7,8 +7,8 @@ What is the best way to add a missing field to data definition I_Product?
 
 ###Match
 @stored-in-ims
-[ ] create a data source extension from Custom Fields app
-[ ] create a view extension for data definition and associated E_ data source definition
-[ ] create a wrapper in tier 2 and release it
-[ ] extension is not recommended as this is a transactional view
+[ ] Create a data source extension from Custom Fields app.
+[ ] Create a view extension for data definition and associated E_ data source definition.
+[ ] Create a wrapper in tier 2 and release it.
+[ ] Extension is not recommended as this is a transactional view.
 [VALIDATE_14]
