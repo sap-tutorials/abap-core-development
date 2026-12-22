@@ -183,7 +183,7 @@ In this example the data source `I_GLAccountingLineItem` is extended by the comp
 
 3.	Start creating a new data source extension, search for and choose the data source `I_GLAccountingLineItem`.
 
-4.	Give the **Description** and the **Extension ID** `GEN_LEDGER_ACC_LITM` and click **Create**.
+4.	Give the **Description** and the **Extension ID** `GEN_LEDGER_ACC_LITM` and click :ui[Create]{type=button}.
 
     ![Create Extension for data source I_GLAccountingLineItem in FLP](FLP_ddls_ext_crt_GLA_LineItem.png)
  
@@ -238,19 +238,19 @@ The first step is to extend the extension data source. This has to be done in a 
 
 1.	Open the extension data definition `E_SalesDocumentBasic`.
 
-2.	Right-click the extension data definition in the navigation tree and choose **New Data Definition** from its context menu.
+2.	Right-click the extension data definition in the navigation tree and choose :ui[New Data Definition]{type=button} from its context menu.
 
     ![Create new data source from I_SalesDOcumentBasic](ADT_DDLS_E_SD_Basic_New_DDLS.png)
  
-    Give the package `$TMP`, the name `ZZ1_E_SALES_DOC_BASIC`, the description `I_SALESDOCUMENTBASIC extension` and click **Next**.
+    Give the package `$TMP`, the name `ZZ1_E_SALES_DOC_BASIC`, the description `I_SALESDOCUMENTBASIC extension` and click :ui[Next]{type=button}.
 
     ![Set Attributes at ZZ1_E_SALES_DOC_BASIC creation](ADT_DDLS_Z_E_SD_Basic_crt_name_pckg.png)
  
-3.	Continue in the wizard until the **Templates** selection dialog and choose **Extend View Entity**.
+3.	Continue in the wizard until the **Templates** selection dialog and choose :ui[Extend View Entity]{type=button}.
 
     ![Select DDLS template Extend View Entity](ADT_DDLS_crt_tmpl_extend_view_entity.png)
  
-    >Hint: If in contrast to `E_SalesDocumentBasic`, the extension data definition was a view and not a view entity, you could also choose **Extend View** instead. Be aware that a view can still be migrated to a view entity by SAP. Migrate an existing Extend View to an Extend View Entity to avoid issues.
+    >Hint: If in contrast to `E_SalesDocumentBasic`, the extension data definition was a view and not a view entity, you could also choose :ui[Extend View]{type=button} instead. Be aware that a view can still be migrated to a view entity by SAP. Migrate an existing Extend View to an Extend View Entity to avoid issues.
 
 4.	Complete the code of the data source by adding the field that you want to extend your extensible data source with.
 
@@ -274,7 +274,7 @@ For more information, see also the documentation: [CDS Views Extension](https://
 
 Follow the same steps as in **Step 7: Case 2.2 - Extend the Extension Data Source** for the extensible data definition.
 
-1. Right-click the interface data definition `I_SALESORDER` in the navigation tree and choose **New Data Definition** from its context menu.
+1. Right-click the interface data definition `I_SALESORDER` in the navigation tree and choose :ui[New Data Definition]{type=button} from its context menu.
 
     ![Create new data source from I_SalesOrder](ADT_DDLS_I_SO_New_DDLS.png)
 
@@ -284,11 +284,11 @@ Follow the same steps as in **Step 7: Case 2.2 - Extend the Extension Data Sourc
  
     >Hint: If in contrast to `I_SALESORDER` the extensible data definition was released for extend (C0) in Cloud Development, the extending data definition of this step should be created in an ABAP Cloud Development package.
 
-3.	Continue in the wizard until the **Templates** selection dialog and choose **Extend View**.
+3.	Continue in the wizard until the **Templates** selection dialog and choose :ui[Extend View]{type=button}.
 
     ![Select DDLS template Extend View](ADT_DDLS_crt_tmpl_extend_view.png)
 
-    >Hint: If in contrast to `I_SALESORDER` the extensible data definition was a view entity, you had to choose **Extend View Entity** instead. Be aware that a view can still be migrated to a view entity by SAP. Migrate the existing Extend View to an Extend View Entity to avoid issues.
+    >Hint: If in contrast to `I_SALESORDER` the extensible data definition was a view entity, you had to choose :ui[Extend View Entity]{type=button} instead. Be aware that a view can still be migrated to a view entity by SAP. Migrate the existing Extend View to an Extend View Entity to avoid issues.
 
 4.	Complete the code of the data source by providing a value for annotation `@AbapCatalog.sqlViewAppendName`. Define the field that the interface data source should get extended by. 
 
@@ -345,7 +345,7 @@ First, we create the data source that wraps the database table and exposes its m
 
     ![Set Attributes at ZZ1_W_VBPA creation](ADT_DDLS_Z_W_VBPA_crt_name_pckg.png)
  
-2.	Continue in the wizard until the **Templates** selection dialog and choose **Define View Entity**.
+2.	Continue in the wizard until the **Templates** selection dialog and choose :ui[Define View Entity]{type=button}.
 
     ![Select View Entity data source template](ADT_DDLS_crt_tmpl_view_entity.png)
  
@@ -374,21 +374,21 @@ First, we create the data source that wraps the database table and exposes its m
 
 5.	Release the data source.
 
-    Go to **Properties**, open **API State** and add a release contract for system-internal usage (Contract C1) for use in Cloud development. Click **Next >**.
+    Go to **Properties**, open :ui[API State]{type=button} and add a release contract for system-internal usage (Contract C1) for use in Cloud development. Click :ui[Next >]{type=button}.
 
     ![C1 release ZZ1_W_VBPA](ADT_DDLS_Z_W_VBPA_API_state_add.png)
     <br><br>
 
     ![Confirm C1 release of ZZ1_W_VBPA](ADT_DDLS_Z_W_VBPA_API_state_confirm.png)
  
-    Continue in the wizard and click **Finish**.
+    Continue in the wizard and click :ui[Finish]{type=button}.
 
 
 ### Case 3.3 - Create the Combining Data Source (ABAP Cloud Development)
 
 Next, we create the interface data source for ABAP Cloud Development which combines the original and the wrapping/exposing data source and with that, exposes the fields of both.
 
-1.      Select **New Data Definition** from the context menu of the original data source `I_SalesOrderPartner` that's missing the database field we need. 
+1.      Select :ui[New Data Definition]{type=button} from the context menu of the original data source `I_SalesOrderPartner` that's missing the database field we need. 
 
 2.	    Change the package to `ZMYLOCAL` and give the name `ZZ1_I_SO_PARTNER` and the description `comb I_SO_PARTNER+vbpa wrapper/exposure`. 
 
@@ -462,7 +462,7 @@ Since the ABAP Cloud Development data source should provide the very same protec
 
     ![Set Attributes at ACL ZZ1_I_SO_PARTNER_ACL creation](ADT_ACL_Z_I_SO_PARTNER_crt_name_pckg.png)
  
-3.	Continue in the wizard until the **Templates** selection dialog and choose **Define Role with Inheriting Conditions**:
+3.	Continue in the wizard until the **Templates** selection dialog and choose :ui[Define Role with Inheriting Conditions]{type=button}:
 
     ![Select Template at ACL ZZ1_I_SO_PARTNER_ACL creation](ADT_ACL_crt_tmpl_inherited.png)
 
@@ -518,11 +518,11 @@ If you want to restrict the use of the wrapper data source, you can protect it w
 
 2.	Save and activate the data source.
 
-3.	Right-click the data source `ZZ1_W_VBPA` in the navigation tree and select **New Access Control** from the context menu.
+3.	Right-click the data source `ZZ1_W_VBPA` in the navigation tree and select :ui[New Access Control]{type=button} from the context menu.
 
 4.	Give the name `ZZ1_W_VBPA_ACL` and the description `ACL for vbpa wrapping + exposing DDLS`.
 
-5.  Continue in the wizard until the **Templates** selection dialog and choose **Define Role with Simple Condition** and select Finish.
+5.  Continue in the wizard until the **Templates** selection dialog and choose :ui[Define Role with Simple Condition]{type=button} and select Finish.
 
     ![Select ACL Template at ZZ1_W_VBPA_ACL creation](ADT_ACL_crt_tmpl_simple.png)
  
