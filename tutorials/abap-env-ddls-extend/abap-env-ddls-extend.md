@@ -394,29 +394,29 @@ Next, we create the interface data source for ABAP Cloud Development which combi
 
     ![Set Attributes at ZZ1_I_SO_PARTNER creation](ADT_DDLS_Z_I_SO_PARTNER_crt_name_pckg.png)
 
-3.	    Continue in the wizard and choose the template **Define View Entity**.
+3. Continue in the wizard and choose the template **Define View Entity**.
 
     ![Select View Entity data source template](ADT_DDLS_crt_tmpl_view_entity.png)
 
-4.	    Adapt the code of the data source:
+4. Adapt the code of the data source:
 
-    4.1.    As this data source should provide the very same protection as the original data source, change the value of the annotation `@AccessControl.authorizationCheck` from `#NOT_REQUIRED` to `#CHECK`.
+    4.1. As this data source should provide the very same protection as the original data source, change the value of the annotation `@AccessControl.authorizationCheck` from `#NOT_REQUIRED` to `#CHECK`.
 
-    4.2.    Add the association for the original data source.
+    4.2. Add the association for the original data source.
 
    ```ABAP
    association to I_SalesOrderPartner as _I_SO_PARTNER on $projection.SalesOrder = _I_SO_PARTNER.SalesOrder
    ```
 
-    4.3.    Define a second association for the wrapper data source.
+    4.3. Define a second association for the wrapper data source.
 
    ```ABAP
    association to ZZ1_W_VBPA as _vbpa_wrapper on $projection.SalesOrder = _vbpa_wrapper.SalesDocumentID
    ```
 
-    4.4.    Add the additional database field that's exposed via the wrapper: `_vbpa_wrapper.ZZ1_CustDescrOfPartnerPlant`
+    4.4. Add the additional database field that's exposed via the wrapper: `_vbpa_wrapper.ZZ1_CustDescrOfPartnerPlant`
 
-    4.5.    Expose the association alias of the original data source: `_I_SO_PARTNER`
+    4.5. Expose the association alias of the original data source: `_I_SO_PARTNER`
 
     ![ZZ1_I_SO_PARTNER data source code](ADT_DDLS_Z_I_SO_PARTNER_code.png)
  
@@ -488,7 +488,7 @@ Since the ABAP Cloud Development data source should provide the very same protec
 
 The data source `ZZ1_I_SO_PARTNER` will also return the database field. 
 
-1.	Enhance the ABAP class from **Step 2: Read a Data Source in Cloud Development (ABAP Cloud Development)** by a read via data source `ZZ1_I_SO_PARTNER`
+1. Enhance the ABAP class from **Step 2: Read a Data Source in Cloud Development (ABAP Cloud Development)** by a read via data source `ZZ1_I_SO_PARTNER`
 
    ```ABAP
    out->write( |\nCase 3 - ZZ1_I_SO_PARTNER associating I_SO_PARTNER and exposing Wrapper | ).
@@ -499,7 +499,7 @@ The data source `ZZ1_I_SO_PARTNER` will also return the database field.
    out->write( lt_data_case3 ).
    ```
 
-2.	Run the ABAP class as Application and check if the data is retrieved. The data is retrieved even if the requested new field has no data.
+2. Run the ABAP class as Application and check if the data is retrieved. The data is retrieved even if the requested new field has no data.
 
     ![Console Output for custom interface data source ZZ1_I_SO_PARTNER](ADT_CL_Console_Output_ZZ1_I_SO_PARTNER.png)
  
